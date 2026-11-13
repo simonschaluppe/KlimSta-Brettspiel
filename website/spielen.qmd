@@ -16,13 +16,13 @@ subtitle: "Die Regeln auf einen Blick – für Smartphone und Spieltisch"
 
 ## 2. Maßnahmen einbauen
 
-Einigt euch auf eine Karte. Prüft zuerst **Voraussetzungen**, **Gebäudeplatz** und **Kosten**. Nur wenn genügend Geld vorhanden ist, dürft ihr sie einbauen. Bezahlt die Karte vollständig und legt sie auf den Gebäudeplan.
+Einigt euch auf eine Karte. Prüft zuerst **Voraussetzungen**, **Gebäudeplatz** und **Kosten**. Nur wenn genügend Geld vorhanden ist, dürft ihr sie einbauen. Bezahlt die Karte vollständig (notiert das ausgegeben Budget) und legt sie auf den Gebäudeplan.
 
 Danach verändert ihr die angezeigten Marker und notiert gegebenenfalls **Sofortemissionen**. Auf manchen Gebäudeplätzen kann nur eine Karte liegen; eine neue Karte darf die alte ersetzen. Vergleicht beim Tausch die laufenden Effekte und bewegt die Marker **nur um die Differenz**. Bereits entstandene Sofortemissionen bleiben erhalten.
 
 ![](assets/img/beispielkarten.webp){.example-cards fig-alt="Vier Original-Maßnahmenkarten als Beispiele aus den Bereichen Dämmung, Nutzungsqualität und Wärmeerzeugung."}
 
-Ihr könnt weitere bezahlbare Karten spielen oder die Renovierungsphase beenden. **Nicht verwendete Karten werden am Ende der Runde abgelegt.** In der nächsten Runde werden wieder 12 neue Karten gezogen.
+Ihr könnt jetzt weitere bezahlbare Karten spielen oder die Renovierungsphase beenden. **Nicht verwendete Karten werden am Ende der Runde abgelegt.** In der nächsten Runde werden wieder 12 neue Karten gezogen.
 
 ## 3. Das Haus werten
 

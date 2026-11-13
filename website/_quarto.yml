@@ -47,6 +47,7 @@ format:
       margin-width: 0px
     title-block-banner: false
     html-math-method: katex
+    lightbox: auto
 
 execute:
   echo: false

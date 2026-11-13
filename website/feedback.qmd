@@ -7,7 +7,9 @@ subtitle: "Hilf uns, das Spiel und seine Lernwirkung zu untersuchen"
 
 Die Rückmeldungen helfen bei der **Weiterentwicklung des Spiels**. Im Rahmen begleitender wissenschaftlicher Untersuchungen wird außerdem erforscht, ob und wie das Spiel das Verständnis von Gebäudesanierung, Energie- und CO₂-Zusammenhängen verbessert. Dazu können beispielsweise Fragen vor und nach einem Spiel eingesetzt werden.
 
-<div class="note warning"><strong>Feedbackformular noch nicht verlinkt.</strong> Die Adresse wird vor der Freischaltung ergänzt. Die Teilnahme ist freiwillig. Hinweise zu Datenerhebung, Verarbeitung, Aufbewahrung und Kontakt müssen vor der tatsächlichen Befragung beim Formular bereitgestellt werden.</div>
+
+[Feedback geben](https://forms.cloud.microsoft/e/FMbJumRG4W){.btn-game .alt}
+
 
 <!-- REDAKTION: Die folgende Platzhalter-Box durch den echten Befragungslink ersetzen.
 Beispiel: [Zum Feedbackfragebogen](https://...){.btn-game}

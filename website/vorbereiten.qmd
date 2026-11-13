@@ -44,10 +44,10 @@ Pro Spielgruppe wird **ein Satz Spielmaterialien** benötigt. Für den Unterrich
 
 ## Wertungsbogen und Gebäudeplan
 
-<div class="split">
- <div>![](assets/img/wertungsbogen.webp){.board-preview fig-alt="Wertungsbogen mit Heiztabelle, Gebäudeeigenschaften und vier Runden."}<small>Wertungsbogen – A3 quer</small></div>
- <div>![](assets/img/gebaeudeplan.webp){.board-preview fig-alt="Gebäudeplan mit farbigen Kategorien zum Ablegen der Karten."}<small>Gebäudeplan – A3 quer</small></div>
-</div>
+![](assets/img/wertungsbogen.webp){.board-preview fig-alt="Wertungsbogen mit Heiztabelle, Gebäudeeigenschaften und vier Runden."}<small>Wertungsbogen – A3 quer</small>
+
+![](assets/img/gebaeudeplan.webp){.board-preview fig-alt="Gebäudeplan mit farbigen Kategorien zum Ablegen der Karten."}<small>Gebäudeplan – A3 quer</small></div>
+
 
 Im Originalformat A3 lassen sich die Wertungsleisten gut ablesen. Wenn nur A4 verfügbar ist, kann verkleinert gedruckt werden; die Beschriftungen werden dann entsprechend kleiner.
 
