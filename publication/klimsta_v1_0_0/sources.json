@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "baseline": "22c02ca3f53b8a4e1beac78d12b115dadcbc57e8",
+  "sha256": {
+    "Versionen/brettspiel-sept-final/game_data.xlsx": "c4d2e3600056332531e1edd751171704a27bc68b0d928f67ef3040184aa10de4",
+    "website/assets/downloads/druckpaket-komplett.zip": "35701a78abc60171ce06e9a433418fd6957663ef44a4e2be080372e75c351400",
+    "website/assets/downloads/karten-a4-duplex-1mm.pdf": "7859bd718205b4ee3f3563c316d95ee3444aaabcc0b5e034bb43c2e3adca770a",
+    "website/assets/downloads/wertungsbogen-a3.pdf": "fadbd8460a2fe450e08dea82dddbadb72417ca075a70b574f8edb7d9470bf8e1",
+    "website/assets/downloads/regelheft.pdf": "fa167916de708b7847c03393f119793eb8981b030ad9fb329263e9d13bff4d90",
+    "website/assets/downloads/gebaeudeplan-a3.pdf": "0f0adff6f67956dd5626ecf355092d32a72d3518c08113bd05d8879872c8243f",
+    "model/game.py": "834e304b4a191cddf8ad815dd2a2eb5b519cd36c5b7b8196f5ebca8f3678ad87",
+    "model/rules.py": "67e2e504b40c8eb6abfdce93a53f8fe12de2849057202d235ebc8dc03616bdf3",
+    "model/simulate.py": "c4fb4b27949fc6ecbf4c9f8f170fde3e32c16cafdb975c2fe70c6acd3c790a0b"
+  }
+}
