@@ -1,0 +1,54 @@
+{
+  "version": "1.1.0",
+  "python": "3.13.6",
+  "seed_start": 1100000,
+  "design": [
+    [
+      "cooperative",
+      200,
+      0.05
+    ],
+    [
+      "cooperative",
+      200,
+      0.0
+    ],
+    [
+      "cooperative",
+      200,
+      0.25
+    ],
+    [
+      "creative",
+      50,
+      0.05
+    ],
+    [
+      "expert",
+      50,
+      0.05
+    ]
+  ],
+  "strategies": [
+    "random",
+    "decarbonizer",
+    "insulator",
+    "electrician",
+    "people_pleaser"
+  ],
+  "games": 3700,
+  "exploratory": "budget_check on cooperative p=0.05 only, added after initial pilot",
+  "inputs": {
+    "board.json": "5230757f696fd0b62f1b4092ea199112138d2a5b59a88ab5cebf1441908f1981",
+    "cards.csv": "3f61215014fe3b839300052d8ee320b486be5fa30f1aa073ef541d2b1e67bd6d",
+    "sources.json": "14c6ad7aef5537b370d249065b0585324feb7eb2bde2042224fa1f028d31ceae",
+    "game.py": "81d0cd72137c6909dd7e3bd87478b3a292c9e029364c69025aec1943be463d15",
+    "strategies.py": "81ef03bbb1454a536662918130cf173d8bb2b648ef3579d8bc0e9e1137e30570",
+    "modes.py": "095b9b92e9462d6f7a94d8e2efda4a97bace5945c09fea15d400b6991040d512",
+    "pilot.py": "eb1c6215a2424e94df3de52a1afc16d7cda924c64b83a1d4c293946a970c2627"
+  },
+  "outputs": {
+    "games.csv": "6788ef77a4cda8b25519dea3615820014fc8112b16b7c87ae43659f5dee64ae5",
+    "summary.csv": "1ffd14dcdd1b75d9c713ce523bb9f1d5fb7f2efef8bad766a5edc6c8f3bc95c3"
+  }
+}
