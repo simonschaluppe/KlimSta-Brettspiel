@@ -1,70 +1,148 @@
-"""Generate print figures from the protocol, scoring equations and tables."""
+"""Generate manuscript figures from archived source artwork and study tables."""
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.colors import LinearSegmentedColormap,ListedColormap
 from matplotlib.patches import Rectangle
-from pathlib import Path
-import pandas as pd
+from matplotlib.lines import Line2D
 import numpy as np
-plt.rcParams.update({'font.size':9,'text.color':'#142E46','axes.labelcolor':'#142E46','xtick.color':'#142E46','ytick.color':'#142E46','font.family':'DejaVu Sans','axes.spines.top':False,'axes.spines.right':False,'axes.spines.left':False,'axes.spines.bottom':False,'axes.axisbelow':True})
+import pandas as pd
+from pathlib import Path
+from visual_analysis import names,policies,short,V,groups
+
+ink='#172F47';blue='#195985';green='#00776D';red='#B2491D';light='#CCD9E4';faint='#DEE6EB';muted='#465D70'
+cmap=LinearSegmentedColormap.from_list('teal',['#F1F5F7','#B9DFDB','#489B99','#005C5A'])
+plt.rcParams.update({'font.size':9.2,'text.color':ink,'axes.labelcolor':ink,'xtick.color':ink,'ytick.color':ink,
+    'font.family':'DejaVu Sans','axes.axisbelow':True,'xtick.major.size':0,'ytick.major.size':0,
+    'axes.spines.top':False,'axes.spines.right':False,'axes.spines.left':False,'axes.spines.bottom':False,
+    'axes.titlelocation':'left','axes.titleweight':'bold','axes.titlesize':10.2,'pdf.fonttype':42})
 out=Path('figures')
 out.mkdir(exist_ok=True)
-ink='#142E46';blue='#145D8A';green='#067468';red='#AF4525';light='#CEDDE7'
-def save(i):
-    plt.savefig(out/f'fig{i}.png',dpi=420,bbox_inches='tight',pad_inches=.05)
-    plt.close()
-def canvas(h):
-    fig,ax=plt.subplots(figsize=(7,h))
-    ax.set(xlim=(0,100),ylim=(0,100)); ax.axis('off')
-    return ax
-def box(x1,x2,y,h,head,sub,color=blue):
-    ax.add_patch(Rectangle((x1,y-h/2),x2-x1,h,facecolor=color,alpha=.085))
-    ax.plot([x1,x2],[y+h/2]*2,color=color,lw=1.6)
-    ax.text((x1+x2)/2,y+h*.23,head,ha='center',va='center',color=color,weight='bold',size=9.6)
-    ax.text((x1+x2)/2,y-h*.15,sub,ha='center',va='center',size=8.6)
-def arrow(x1,y1,x2,y2):
-    ax.annotate('',xy=(x2,y2),xytext=(x1,y1),arrowprops=dict(arrowstyle='-|>',lw=1,color=ink,shrinkA=1,shrinkB=1))
-ax=canvas(1.70)
-for i,(head,sub,col) in enumerate([('Offer','Reveal 12 cards\nfrom one deck',blue),('Purchase','Check conditions\nand pay now',blue),('Score','Count installation\nand operation',green),('Settle','Apply heat, grid\nand satisfaction',green)]):
-    box(i*26,i*26+22,72,49,head,sub,col)
-    if i:arrow(i*26-4,72,i*26,72)
-ax.text(0,30,'Budget ≥ 0',color=green,weight='bold')
-ax.text(18,30,'Carry funds and building forward. Finish after round 4.')
-ax.text(0,8,'Budget < 0',color=red,weight='bold')
-ax.text(18,8,'Stop at this settlement. No final score enters the comparison.')
-save(1)
-ax=canvas(2.4)
-for i,(title,sub,col) in enumerate([('Insulation','Protection rises\nfrom 0 to 3',blue),('Heat demand','200 → 140\nkWh/m² per year',blue),('Gas heating','140 × 0.20 × 5\n= 140 points',green),('Round total','140 + 20 grid\n+ 20 install = 180',green),('Small PV','Generation rises\nfrom 0 to 2',blue),('Direct use','2 ÷ 2 = 1 unit\nof grid relief',blue),('Grid imports','7 × 0.10 × 5 × 5\n= 17.5 → 18 points',green),('Round total','200 gas + 18 grid\n= 218',green)]):
-    y=77 if i<4 else 32
-    x=i%4*26
-    box(x,x+22,y,36,title,sub,col)
-    if x:arrow(x-4,y,x,y)
-ax.text(0,2,'Without either purchase the same building scores 200 for gas and 20 for electricity.',size=8.5)
-save(2)
-t=pd.read_csv('results/timing.csv')
-fig,ax=plt.subplots(figsize=(6.8,2.38))
-ax.set(xlim=(.94,4.7),ylim=(20,355),xticks=[1,2,3,4],xticklabels=['Round 1','Round 2','Round 3','Round 4'],yticks=[100,200,300],ylabel='Cumulative points')
-ax.grid(axis='y',color='#DBE3E9',lw=.8)
-ax.axhline(300,color=ink,ls='--',lw=1)
-for case,col,m,label in [('AB',red,'o','Insulation first'),('BA',blue,'s','Biomass first')]:
-    a=t[(t.pair=='heat')&(t['case']==case)]
-    ax.plot(a['round'],a.cumulative,marker=m,color=col,lw=2,ms=5)
-    for x,y in zip(a['round'],a.cumulative):
-        if x<4: ax.text(x,y+(13 if case=='AB' else -16),str(y),color=col,ha='center',va='bottom' if case=='AB' else 'top',weight='bold')
-        else: ax.text(4.09,y+(24 if case=='AB' else 0),str(y),weight='bold',color=col,va='center',size=11)
-    ax.text(1.02,243 if case=='AB' else 117,label,color=col,weight='bold')
-ax.tick_params(length=0,pad=6)
-save(3)
-a=pd.read_csv('results/summary.csv').iloc[:6].iloc[[5,1,0,2,3,4]]
-fig,ax=plt.subplots(figsize=(6.8,2.4))
-left=np.zeros(len(a))
-for series,label,color,col in [(a.target,'Below 300',green,'white'),(a.completed-a.target,'300 or more',light,ink),(a.n-a.completed,'Insolvent',red,'white')]:
-    val=series.to_numpy()/100
-    ax.barh(range(6),val,left=left,color=color,height=.68,label=label)
-    for i,x in enumerate(val):
-        if x>8:ax.text(left[i]+x/2,i,f'{x:.1f}%',ha='center',va='center',color=col,weight='bold',size=8.5)
-    left+=val
-ax.set(yticks=range(6),yticklabels=['Screened carbon','Carbon','Random','Protection','Grid','Satisfaction'],xlim=(0,100),xticks=[])
-ax.invert_yaxis(); ax.tick_params(length=0)
-ax.legend(ncol=3,loc='lower center',bbox_to_anchor=(.5,.965),frameon=False)
-save(4)
+def save(fig,i):
+    fig.savefig(out/f'fig{i}.png',dpi=380,bbox_inches='tight',pad_inches=.05)
+    fig.savefig(out/f'fig{i}.pdf',bbox_inches='tight',pad_inches=.05)
+    plt.close(fig)
+def matrix(ax,m,cols,rows,fmt,colors=cmap,lo=0,hi=100,fs=9):
+    ax.imshow(m,cmap=colors,vmin=lo,vmax=hi,aspect='auto',interpolation='nearest')
+    ax.set_xticks(range(len(cols)),cols,fontsize=fs)
+    ax.xaxis.tick_top()
+    ax.set_yticks(range(len(rows)),rows,fontsize=fs)
+    for (i,j),v in np.ndenumerate(m):
+        ax.text(j,i,fmt(v),ha='center',va='center',fontsize=fs,color='white' if (v-lo)/(hi-lo)>.62 else ink)
+    ax.set_xticks(np.arange(.5,len(cols)-.5),minor=True)
+    ax.set_yticks(np.arange(.5,len(rows)-.5),minor=True)
+    ax.tick_params(which='minor',length=0)
+    ax.grid(which='minor',color='white',linewidth=1.2)
+def first():
+    fig=plt.figure(figsize=(7.1,3.8))
+    for x,w,title,src in [(.005,.656,'A   Building board','board'),(.703,.28,'B   Standard insulation','standard')]:
+        ax=fig.add_axes([x,.32,w,.605])
+        ax.imshow(plt.imread('print_assets/'+src+'.png'));ax.axis('off')
+        ax.set_title(title,pad=7)
+    fig.text(.005,.267,'Six single slots at left, three stackable groups at right.',fontsize=8.7)
+    fig.text(.636,.267,'Cost 1   •   +3 protection   •   +20 points',color='#6C3883',weight='bold',fontsize=8.7)
+    for j,(label,sub) in enumerate([('1   Reveal','12 fresh cards'),('2   Install','Pay for each card'),('3   Score','Add one-off and\nrecurring points'),('4   Settle','Carry funds forward\nor stop if negative')]):
+        x=.006+j*.25
+        fig.add_artist(Line2D([x,x+.23],[.21,.21],transform=fig.transFigure,color=blue if j<2 else green,lw=2))
+        fig.text(x,.144,label,weight='bold',color=blue if j<2 else green,fontsize=10)
+        fig.text(x,.106,sub,va='top',fontsize=9)
+    save(fig,1)
+def technical():
+    fig,(a,b)=plt.subplots(1,2,figsize=(7.25,2.95),gridspec_kw={'wspace':.31})
+    h=pd.read_csv('results/hp.csv').query('e==1')
+    a.set_title('A   Pump electricity at COP 2',pad=12)
+    a.plot(h.w,h.nominal,color=blue,lw=1.7,marker='o',ms=4,label='Common demand')
+    a.plot(h.w,h.board,color=red,lw=1.7,marker='s',ms=4,ls='--',label='Board')
+    a.set(xlim=(-.28,9.3),ylim=(-.6,21),xticks=range(10),yticks=range(0,21,5),xlabel='Thermal protection',ylabel='Grid units')
+    a.legend(frameon=False,loc='upper right',fontsize=8.5,handlelength=1.5,borderpad=.15)
+    a.grid(axis='y',color=faint)
+    a.annotate('2 units lower',xy=(3,12),xytext=(.15,4.6),color=red,arrowprops=dict(arrowstyle='->',color=red,lw=1.2))
+    t=pd.read_csv('results/pv.csv').query('flexible==0').pivot(index='storage',columns='pv',values='exceeds_pv')
+    b.set_title('B   Credit beyond PV output',pad=12)
+    m=t.values
+    b.imshow(m,origin='lower',aspect='auto',cmap=ListedColormap(['#EEF2F5','#F7D6BD','#EEA270','#BC511C','#82320F']),vmin=0,vmax=4)
+    for (y,x),v in np.ndenumerate(m):
+        if v:b.text(x,y,str(v),ha='center',va='center',fontsize=8.5,color=ink if v<3 else 'white')
+    b.add_patch(Rectangle((1.5,1.5),1,1,ec=ink,fc='none',lw=1.7))
+    b.set(xticks=range(10),yticks=range(10),xlabel='PV level',ylabel='Storage level')
+    b.tick_params(pad=4)
+    save(fig,2)
+def timing():
+    t=pd.read_csv('results/timing.csv')
+    fig,ax=plt.subplots(figsize=(6.8,2.28))
+    ax.set(xlim=(.9,4.6),ylim=(20,355),xticks=[1,2,3,4],xticklabels=['Round 1','Round 2','Round 3','Round 4'],yticks=[100,200,300],ylabel='Cumulative points')
+    ax.grid(axis='y',color=faint,lw=.8)
+    ax.axhline(300,color=ink,ls='--',lw=1)
+    for case,col,m,label in [('AB',red,'o','Insulation first'),('BA',blue,'s','Biomass first')]:
+        a=t[(t.pair=='heat')&(t['case']==case)]
+        ax.plot(a['round'],a.cumulative,marker=m,color=col,lw=2,ms=5)
+        for x,y in zip(a['round'],a.cumulative):
+            if x<4: ax.text(x,y+(13 if case=='AB' else -16),str(y),color=col,ha='center',va='bottom' if case=='AB' else 'top',weight='bold')
+            else: ax.text(4.09,y+(24 if case=='AB' else 0),str(y),weight='bold',color=col,va='center',size=11)
+        ax.text(1.02,243 if case=='AB' else 117,label,color=col,weight='bold')
+    ax.tick_params(length=0,pad=6)
+    save(fig,3)
+def outcomes():
+    summary=pd.read_csv('results/summary.csv')
+    a=summary[(summary['mode']=='cooperative') & summary.p.eq(.05)].set_index('policy').loc[policies]
+    fig,(ax,b)=plt.subplots(1,2,figsize=(7.5,2.85),gridspec_kw={'wspace':.13})
+    left=np.zeros(len(a))
+    for series,label,color,col in [(a.target,'<300',green,'white'),(a.completed-a.target,'≥300',light,ink),(a.n-a.completed,'Failed',red,'white')]:
+        val=series.to_numpy()/100
+        ax.barh(range(6),val,left=left,color=color,height=.61,label=label)
+        for i,x in enumerate(val):
+            if x>16:ax.text(left[i]+x/2,i,f'{x:.1f}',ha='center',va='center',color=col,weight='bold',size=8.4)
+        left+=val
+    ax.set(yticks=range(6),yticklabels=names,xlim=(0,100),xticks=[0,25,50,75,100],xlabel='Share of starts (%)')
+    ax.legend(ncol=3,loc='lower center',bbox_to_anchor=(.5,.995),frameon=False,handlelength=1,columnspacing=1.1,fontsize=8.6)
+    p=pd.read_csv(V/'profiles.csv').query('metric=="score"').set_index('policy').loc[policies]
+    for i,r in enumerate(p.itertuples()):
+        b.plot([r.q5,r.q95],[i,i],color=blue,lw=1.45)
+        b.plot([r.q25,r.q75],[i,i],color=blue,lw=7,solid_capstyle='butt')
+        b.plot(r.q50,i,'o',mec=blue,mfc='white',ms=4,zorder=3)
+    b.axvline(300,color=red,lw=1.2,ls='--');b.axvline(0,color=light,lw=1)
+    b.set(yticks=[],xticks=[0,300,600,900],xlim=(-80,925),xlabel='Final points  (lower is better)')
+    b.text(.5,1.047,'5th–95th   ▬  IQR   ○  Median',transform=b.transAxes,ha='center',fontsize=8.6)
+    for i,(axis,title) in enumerate([(ax,'A   All 10,000 starts per rule'),(b,'B   Completed games only')]):
+        axis.set_ylim(5.5,-.5)
+        axis.set_title(title,y=1.14,pad=0)
+        axis.grid(axis='x',color=faint)
+    save(fig,4)
+def pairs():
+    f=pd.read_csv(V/'failures.csv')
+    fig,(a,b)=plt.subplots(1,2,figsize=(7.25,2.75),gridspec_kw={'wspace':.49,'width_ratios':[1.28,1]})
+    for k,color,marker,label in zip(policies[:3],[green,red,blue],['s','o','^'],['Screened','Carbon','Random']):
+        y=np.r_[10000,f[f.policy.eq(k)].solvent.values]/100
+        a.plot(range(5),y,lw=2,marker=marker,color=color,ms=4.5)
+        a.text(4.13,y[-1],f'{y[-1]:.1f}',va='center',color=color,weight='bold')
+        a.text(2.7,92 if k==policies[0] else (36 if k==policies[1] else 70),label,color=color,weight='bold',ha='center')
+    a.set(xlim=(-.1,4.92),xticks=range(5),xticklabels=['Start','1','2','3','4'],ylim=(22,104),yticks=[25,50,75,100],ylabel='Still solvent (%)',xlabel='Round just settled')
+    a.grid(axis='y',color=faint)
+    a.set_title('A   Solvency after each round',y=1.12)
+    t=pd.read_csv(V/'transitions.csv').query('endpoint=="complete"').pivot(index='carbon',columns='screened',values='n').values
+    b.set(xlim=(-.5,1.5),ylim=(1.5,-.5),xticks=[0,1],xticklabels=['Failed','Finished'],yticks=[0,1],yticklabels=['Failed','Finished'],ylabel='Carbon',xlabel='Screened carbon')
+    for (i,j),v in np.ndenumerate(t):
+        color=[['#E6EDF2',green],['#F6DCCF','#C4DFEC']][i][j]
+        b.add_patch(Rectangle((j-.49,i-.49),.98,.98,fc=color))
+        b.text(j,i-.09,f'{v:,}',va='center',ha='center',weight='bold',size=14,color='white' if color==green else ink)
+        b.text(j,i+.16,[['Neither','Screened only'],['Carbon only','Both']][i][j],va='center',ha='center',size=8.4,color='white' if color==green else ink)
+    b.set_title('B   Same 10,000 deals',y=1.12)
+    save(fig,5)
+def choices():
+    a=pd.read_csv(V/'categories.csv').pivot(index='category',columns='policy',values='any_pct')
+    fig=plt.figure(figsize=(7.2,4.85))
+    ax=fig.add_axes([.16,.39,.84,.49])
+    ax.set_title('A   At least one purchase in the category (% of starts)',pad=10)
+    cats=['Heat supply','Heat emitters','Insulation','Windows','Ventilation','Roof use','Flexibility','Efficiency','Satisfaction']
+    matrix(ax,a.loc[cats,policies].values,short,cats,lambda x:('>99.9' if x>99.95 else format(x,'.1f')) if x else '–',fs=8.6)
+    b=fig.add_axes([.16,.018,.84,.22])
+    b.set_title('B   Green gas purchased at any point (%)',pad=8)
+    gas=pd.read_csv(V/'cards.csv').query('id=="green_gas"').set_index('policy').loc[policies[:3]]
+    for i,(key,label,col,dy) in enumerate([('occurrence','All starts',blue,-.17),('occurrence_finished','Completions',red,.17)]):
+        b.barh(np.arange(3)+dy,gas[key]*100,color=col,height=.29,label=label)
+        for j,v in enumerate(gas[key]*100):b.text(v+.7,j+dy,f'{v:.2f}',va='center',color=col,fontsize=8.4,weight='bold')
+    b.set(xlim=(0,76),ylim=(2.49,-.49),yticks=range(3),yticklabels=short[:3],xticks=[])
+    b.legend(loc='lower right',fontsize=8.5,frameon=False,handlelength=1.2)
+    save(fig,6)
+if __name__=='__main__':
+    first();technical();timing();outcomes();pairs();choices()

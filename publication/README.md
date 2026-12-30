@@ -1,8 +1,14 @@
 # IJSG • The Renovation Game
 
-**Stand 30. Dezember 2026.** [Aktuelles Manuskript](study_1/Renovation_Game_IJSG.docx) · [Textquelle](study_1/manuscript.md) · [Protokoll](study_1/protocol.md) · [Supplement und Reproduktion](study_1/README.md) · [Tabelle S1](study_1/Table_S1.csv) · [Hauptergebnisse](study_1/results/summary.csv) · [Gepaarte Vergleiche](study_1/results/paired.csv)
+**Stand 30. Dezember 2026.** [Aktuelles Manuskript](study_1/Renovation_Game_IJSG_Visual.docx) · [Textquelle](study_1/manuscript.md) · [Protokoll](study_1/protocol.md) · [Supplement und Reproduktion](study_1/README.md) · [Tabelle S1](study_1/Table_S1.csv) · [Hauptergebnisse](study_1/results/summary.csv) · [Gepaarte Vergleiche](study_1/results/paired.csv)
 
 Die englische Fassung *From Building-Energy Models to Game Mechanics: The Renovation Game* ist zur Autorenprüfung fertig. Keine Einreichung und keine Veröffentlichung. Die ältere DOCX, die Journalvorlage, Modell 1.1.0, Pilot und Website bleiben unverändert. Geändert wurden dieser Index und die neuen Dateien unter study_1/. Das Protokoll wurde nach dem Pilot und vor den Hauptläufen lokal festgehalten. Der Vergleich mit angepassten Stromwerten bei festgehaltenen Aktionen sowie die zwei Gegenbeispiele sind nachträgliche Analysen.
+
+## Grafische Überarbeitung
+
+[Redaktionelle Prüfung](study_1/review.md) · [Analyse-Notebook](study_1/06_visual_analysis.ipynb) · [Zusatzabbildungen S1–S6](study_1/Renovation_Game_Visual_Supplement.pdf) · [Vorige Fassung](study_1/Renovation_Game_IJSG.docx)
+
+Sechs Abbildungen im Artikel verbinden Spielmaterial, physikalische Grenzen, Reihenfolge, Punktestreuung, Zahlungsfähigkeit und Kartenwahl. Das Supplement zeigt zusätzlich alle 56 Karten und die Abhängigkeit der Rangfolge vom Grenzwert. Dafür wurden die 60.000 kooperativen Hauptspiele mit unveränderten Entscheidungen erneut protokolliert. Die nachträgliche Auswertung verwendet keine historischen Notebook-Ergebnisse. Vor der Weitergabe insbesondere die Abbildungsrechte für Plan und Karte in Abb. 1 klären.
 
 ## Ergebnisse und Modellentscheidungen
 
@@ -19,9 +25,9 @@ Die englische Fassung *From Building-Energy Models to Game Mechanics: The Renova
 
 ## Prüfung und Übergabe
 
-Der vollständige Pilotabgleich mit CPython 3.13.6 und den Abhängigkeiten aus requirements-audit.txt lief erfolgreich. 17 Tests, 3.700 reproduzierte Pilotspiele und der Quellenvergleich mit acht historischen Hashes und November-Anleitung bestanden. Ein sauberer Checkout reproduzierte die 246.000 Hauptspiele und alle zugehörigen Tabellen bytegleich. Die nachträglichen Einzelprotokolle wurden separat erneut erzeugt und mit compare.py geprüft. Alle zwölf gerenderten Manuskriptseiten wurden visuell geprüft.
+Der vollständige Pilotabgleich mit CPython 3.13.6 und den Abhängigkeiten aus requirements-audit.txt lief erfolgreich. 17 Tests, 3.700 reproduzierte Pilotspiele und der Quellenvergleich mit acht historischen Hashes und November-Anleitung bestanden. Ein sauberer Checkout reproduzierte die 246.000 Hauptspiele und alle zugehörigen Tabellen bytegleich. Die nachträglichen Einzelprotokolle wurden separat erneut erzeugt und mit compare.py geprüft. Alle 14 Manuskriptseiten und sechs Seiten der Zusatzabbildungen wurden visuell geprüft. Die acht Dateien in visual_data ließen sich bytegleich reproduzieren. Alle sieben Codezellen des Notebooks wurden der Reihe nach in IPython ausgeführt. Der lokale Jupyter-Kernel konnte hier keine Socket-Verbindung herstellen.
 
-Im Repo-Stamm zuerst `python publication/verify.py --replay --audit` ausführen. Für Hauptlauf, Diagnosen, Auswertung und Dateivergleich die [Befehle im Supplement](study_1/README.md) verwenden. In study_1 erzeugen `python figures.py`, `python cards_en.py` und `python build.py` die vier Abbildungen, Tabelle S1 und das DOCX. Die Zwischenausgaben von LibreOffice und erneute Laufverzeichnisse gehören nicht in Git.
+Im Repo-Stamm zuerst `python publication/verify.py --replay --audit` ausführen. Für Hauptlauf, Diagnosen, Auswertung und Dateivergleich die [Befehle im Supplement](study_1/README.md) verwenden. In study_1 erzeugen `python -B trace_play.py` und `python -B visual_analysis.py` die zusätzlichen Tabellen. Anschließend erzeugen `python figures.py`, `python visual_supplement.py` und `python build.py` die Abbildungen, das Supplement und die DOCX. Die Zwischenausgaben von LibreOffice und erneute Laufverzeichnisse gehören nicht in Git.
 
 ---
 

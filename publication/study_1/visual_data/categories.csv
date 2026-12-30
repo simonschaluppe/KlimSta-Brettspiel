@@ -1,0 +1,55 @@
+policy,category,any_pct,purchases,share
+budget_check,Insulation,78.360000,10553,0.125677
+budget_check,Windows,30.180000,3027,0.036049
+budget_check,Ventilation,24.700000,2474,0.029463
+budget_check,Heat emitters,39.690000,4082,0.048613
+budget_check,Satisfaction,88.350000,12537,0.149305
+budget_check,Roof use,68.790000,7786,0.092725
+budget_check,Flexibility,70.710000,12791,0.152330
+budget_check,Heat supply,99.960000,11649,0.138730
+budget_check,Efficiency,87.400000,19070,0.227108
+decarbonizer,Insulation,47.240000,6095,0.102706
+decarbonizer,Windows,16.820000,1684,0.028377
+decarbonizer,Ventilation,13.180000,1324,0.022311
+decarbonizer,Heat emitters,18.230000,1863,0.031393
+decarbonizer,Satisfaction,66.350000,8506,0.143334
+decarbonizer,Roof use,43.340000,4721,0.079553
+decarbonizer,Flexibility,50.080000,8083,0.136206
+decarbonizer,Heat supply,99.980000,14631,0.246546
+decarbonizer,Efficiency,70.310000,12437,0.209575
+random,Insulation,53.500000,7196,0.067611
+random,Windows,60.790000,8737,0.082090
+random,Ventilation,53.250000,7098,0.066690
+random,Heat emitters,40.720000,5238,0.049215
+random,Satisfaction,78.070000,15448,0.145144
+random,Roof use,66.370000,10307,0.096841
+random,Flexibility,92.540000,22893,0.215095
+random,Heat supply,84.130000,14151,0.132958
+random,Efficiency,84.530000,15364,0.144355
+insulator,Insulation,99.930000,13957,0.353987
+insulator,Windows,98.960000,12643,0.320660
+insulator,Ventilation,86.760000,9321,0.236406
+insulator,Heat emitters,0.000000,0,0.000000
+insulator,Satisfaction,0.000000,0,0.000000
+insulator,Roof use,35.070000,3507,0.088947
+insulator,Flexibility,0.000000,0,0.000000
+insulator,Heat supply,0.000000,0,0.000000
+insulator,Efficiency,0.000000,0,0.000000
+electrician,Insulation,0.000000,0,0.000000
+electrician,Windows,0.000000,0,0.000000
+electrician,Ventilation,0.000000,0,0.000000
+electrician,Heat emitters,0.000000,0,0.000000
+electrician,Satisfaction,26.550000,2655,0.065011
+electrician,Roof use,97.900000,12664,0.310096
+electrician,Flexibility,98.600000,16575,0.405862
+electrician,Heat supply,0.000000,0,0.000000
+electrician,Efficiency,66.810000,8945,0.219031
+people_pleaser,Insulation,0.000000,0,0.000000
+people_pleaser,Windows,0.000000,0,0.000000
+people_pleaser,Ventilation,73.810000,7381,0.153694
+people_pleaser,Heat emitters,0.000000,0,0.000000
+people_pleaser,Satisfaction,99.960000,35295,0.734945
+people_pleaser,Roof use,53.480000,5348,0.111361
+people_pleaser,Flexibility,0.000000,0,0.000000
+people_pleaser,Heat supply,0.000000,0,0.000000
+people_pleaser,Efficiency,0.000000,0,0.000000

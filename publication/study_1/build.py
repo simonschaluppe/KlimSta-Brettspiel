@@ -102,16 +102,21 @@ tab1=[['A and B','Neither','A only','B only','Both','A → B','B → A']]
 for key,label in [('heat','Insulation and biomass'),('pv','PV and battery'),('pump','Pump and radiator')]:
     tab1.append([label]+[str(g.loc[(key,k),'cumulative']) for k in ('none','A','B','both','AB','BA')])
 s=pd.read_csv('results/summary.csv')
-tab2=[['Decision rule','Finished','Target','Buys','Mean','Median','Q1 to Q3']]
-for (_,r),name in zip(s.iloc[:6].iloc[[5,1,0,2,3,4]].iterrows(),['Screened carbon','Carbon','Random','Protection','Grid','Satisfaction']):
-    tab2.append([name,f'{r.completed:,}',f'{r.target:,}',f'{r.purchases:.2f}',f'{r["mean"]:.2f}',f'{r["median"]:.0f}',f'{r.q25:.0f} to {r.q75:.0f}'.replace('-','−')])
 pairs=pd.read_csv('results/paired.csv')
+shared=pairs.query("mode=='cooperative' and p==0.05 and base=='random' and metric=='score'").set_index('policy')
+tab2=[['Decision rule','Finished','Target','Buys','Mean','Paired n','Δ vs Random']]
+for (_,r),name in zip(s.iloc[:6].iloc[[5,1,0,2,3,4]].iterrows(),['Screened carbon','Carbon','Random','Protection','Grid','Satisfaction']):
+    comparison=['—','—']
+    if r.policy!='random':
+        c=shared.loc[r.policy]
+        comparison=[f'{int(c.n):,}',f'{c.difference:+.2f}'.replace('-','−')]
+    tab2.append([name,f'{r.completed:,}',f'{r.target:,}',f'{r.purchases:.2f}',f'{r["mean"]:.2f}',*comparison])
 tab3=[['Condition','Carbon','Screened','Difference','95% interval']]
 for m,p,label in [('cooperative',0,'No random pass'),('cooperative',.05,'5% pass'),('cooperative',.25,'25% pass'),('cap',.05,'5% pass, one purchase max.')]:
     a=s[(s['mode']==m)&(s.p==p)].set_index('policy')
     r=pairs[(pairs['mode']==m)&(pairs.p==p)&(pairs.base=='decarbonizer')&(pairs.metric=='target')].iloc[0]
     tab3.append([label]+[f'{a.loc[k,"target"]/100:.2f}%' for k in ('decarbonizer','budget_check')]+[f'{r.difference:.2f}',f'{r.lo:.2f} to {r.hi:.2f}'])
-tabs=[(tab1,[4.9,1.8,1.7,1.7,1.4,1.8,1.8]),(tab2,[3.36,1.93,1.7,1.42,1.74,1.85,3.1]),(tab3,[5.15,2,2.18,2.33,3.44])]
+tabs=[(tab1,[4.9,1.8,1.7,1.7,1.4,1.8,1.8]),(tab2,[3.36,1.93,1.7,1.42,1.74,2.13,2.82]),(tab3,[5.15,2,2.18,2.33,3.44])]
 first=True
 refs=False
 for line in parts[2:]:
@@ -119,7 +124,6 @@ for line in parts[2:]:
         lev=2 if line.startswith('##') else 1
         txt=line.lstrip('# ')
         p=d.add_paragraph(txt,style='Heading '+str(lev))
-        if txt=='References':p.paragraph_format.page_break_before=True
         if txt in ('Acknowledgments','Data and computational tools','References'):reset(p)
         refs=txt=='References'
         first=True
@@ -165,5 +169,5 @@ for line in parts[2:]:
         first=False
 for key,r in list(d.part.rels.items()):
     if r.reltype in [RT.IMAGE,RT.HYPERLINK] and key not in d._element.xml:d.part.drop_rel(key)
-d.save('Renovation_Game_IJSG.docx')
+d.save('Renovation_Game_IJSG_Visual.docx')
 print('abstract',len(parts[1].split()),'body',sum(len(p.split()) for p in parts[2:parts.index('# Acknowledgments')] if p[0].isalpha()))

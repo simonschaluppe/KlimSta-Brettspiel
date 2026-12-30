@@ -1,6 +1,6 @@
 # The Renovation Game • Supplement to the computational study
 
-Release 1, 30 December 2026. All outcomes are simulations. The primary condition is cooperative play at p = 0.05, with twelve fresh cards per round. This study uses the unmodified KlimSta 1.1.0 game. The archived source revision is [e4aece7](https://github.com/simonschaluppe/KlimSta-Brettspiel/tree/e4aece7ea2dd3221d57c9b1fed2a9cb90e23b991). The release contains the model inputs needed to execute the study. The linked repository also contains the manual, historical sources, pilot and template. Use the November print file for gameplay.
+Visual revision of release 1, 30 December 2026. All outcomes are simulations. The primary condition is cooperative play at p = 0.05, with twelve fresh cards per round. This study uses the unmodified KlimSta 1.1.0 game. The archived source revision is [e4aece7](https://github.com/simonschaluppe/KlimSta-Brettspiel/tree/e4aece7ea2dd3221d57c9b1fed2a9cb90e23b991). The release contains the model inputs needed to execute the study. The linked repository also contains the manual, historical sources, pilot and template. Use the November print file for gameplay.
 
 ## Reproduction
 
@@ -59,6 +59,35 @@ All data tables below are in results. Each starts.csv.gz row is one start, keyed
 | heat.csv, grid.csv, hp.csv, pv.csv | checks.py enumerates the scoring domains. The PV bound is evaluated before the grid floor. Restrict flexible to 0 for the ordinary rule. Combinations are equally enumerated, without frequency weights |
 | diagnostic.csv | exposure.py replays all 13,209 Carbon and Screened carbon completions in the primary condition. Post hoc deltas add to score separately. No actions, budgets or pass decisions change. flex_rounds counts rounds exempt from the PV adjustment |
 | exceptions.csv | exceptions.py replays both policies on the two primary seeds where only Carbon completes. Each row gives the hypothetical immediate settlement after a purchase or a round without purchases. Final balances are repeated within rounds |
-| Figures 1–4 | figures.py renders the cooperative rules and two initial moves in figures/fig1.png and fig2.png. Check the latter against timing.csv, pair heat or pv, case A, round 1. Figure 3 uses pair heat, cases AB and BA. Figure 4 uses the Table 2 groups, partitioned into below 300, other completions and failures. The Word tables are populated in build.py |
+| Figures 1–3 | Archived print material, hp.csv, pv.csv and the AB/BA heat trajectories in timing.csv. The ordinary PV check precedes the grid floor |
+| Figures 4–6 | summary.csv gives the all-start breakdown and score distribution. failures.csv, transitions.csv, categories.csv and cards.csv supply the settlement and purchase panels. Table 2 also uses paired.csv for common finishes vs Random |
 
-The file protocol.md records the plan made after the pilot. The fixed-action rescoring and the exception traces were added after seeing results. There is no human sample. None of the scoring tables constitute a certified building assessment.
+## Visual analysis
+
+From study_1, open [06_visual_analysis.ipynb](06_visual_analysis.ipynb) to explore any card ID or change the score threshold. The saved inputs suffice. The notebook requires IPython, pandas, NumPy and Matplotlib. The script sequence below rebuilds the figures without Jupyter. Only the first command requires CPython 3.13.6. It replays the original primary starts and writes paths and opportunities. Skip it to work directly with the supplied traces.
+
+```sh
+python -B trace_play.py
+python -B visual_analysis.py
+python -B figures.py
+python -B visual_supplement.py
+python -B build.py
+```
+
+The last step builds Renovation_Game_IJSG_Visual.docx using the parent IJSGtemplate.docx. Figures are supplied as PNGs and PDFs. Print extracts are cached under print_assets. With Git history and Poppler installed, run `sh print_assets.sh` to re-extract the original German board and card from revision 22c02ca. The diagrams identify the prices and markers in English.
+
+The following files are in visual_data. No extra starts enter the analysis.
+
+| File | Meaning |
+|---|---|
+| paths.csv.gz | One row per primary start keyed by policy and seed. Budget fields after failure are blank. grid_to_stop is the last import, which is the round-four value only on completion. card_rounds starts with x followed by 56 digits in Table S1 order. Zero means no purchase, 1–4 record the purchase round even for later replacements |
+| opportunities.csv | Counts legal availability immediately before actual purchases. A legal card can count repeatedly until bought or discarded. No entry means no opportunity. Passes and stops do not enter this denominator |
+| profiles.csv, failures.csv | Final distributions for completed games (S1–S2), plus solvent counts and newly failed games per round across all starts (Figure 5). Heating at failure is the active system |
+| pairs.csv, transitions.csv | Scores on paired deals and separate 2 × 2 tables for completion and completion below 300. Missing scores remain undefined. Delta is screened minus unscreened |
+| categories.csv, cards.csv | Any purchase per category, card counts by round, purchase rates over starts and completions, and purchases per legal step (Figure 6, S3). Fractions are 0–1 except any_pct, which is 0–100 |
+| cards.csv, score associations | vp_lift is mean points without minus mean with the card among completions. Figure S4 requires 50 per group for that contrast. Enrichment divides prevalence in the lowest 1%, 5% or 10% of scores by prevalence in all completions of the same policy. Ties at the cutoff are included. S4 shows these ratios for Random. Rare purchases can produce unstable ratios |
+| S5 and S6 | S5 compares conditions in results/summary.csv. S6 counts completed primary scores strictly below each integer threshold per 10,000 starts, with actions fixed. Only 300 was the planned benchmark |
+
+The earlier rule-sensitivity notebooks (02), strategy comparison (04), context analysis (05) and exploratory card notebooks motivated distributions, component breakdowns, availability, prevalence, enrichment and scenario comparisons. Their historical results use different assumptions. S5 shows only conditions actually run in this study. No office-building or alternative carbon scenarios were imported.
+
+The file protocol.md records the plan made after the pilot. Fixed-action rescoring, exception traces, the purchase and failure profiles and the threshold sweep are post hoc. There is no human sample. None of the scoring tables constitute a certified building assessment.
