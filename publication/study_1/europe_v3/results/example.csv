@@ -1,0 +1,17 @@
+seed,iso,pace,cell,rule,round,played,points,budget,heat,protection
+2100022,DE,slow,neither,horizon,1,wastewater_heat_pump,206,4,WP,0
+2100022,DE,slow,neither,horizon,2,pv_large led_lighting,341,4,WP,0
+2100022,DE,slow,neither,horizon,3,biomass_boiler BESS_large decentralized_comfort_ventilation,379,3,BIO,1
+2100022,DE,slow,neither,horizon,4,conventional_facade_insulation_2,390,4,BIO,5
+2100022,DE,slow,neither,fabric,1,insulation_standard_eco,198,4,Gas,3
+2100022,DE,slow,neither,fabric,2,window_repl_wood_alu solar_thermal,336,4,Gas,6
+2100022,DE,slow,neither,fabric,3,biomass_boiler decentralized_comfort_ventilation,394,6,BIO,7
+2100022,DE,slow,neither,fabric,4,insulation_passivehouse_eco ev_wallboxes,400,6,BIO,9
+2100022,DE,slow,pump,horizon,1,wastewater_heat_pump,206,4,WP,0
+2100022,DE,slow,pump,horizon,2,pv_large led_lighting,341,4,WP,0
+2100022,DE,slow,pump,horizon,3,biomass_boiler BESS_large decentralized_comfort_ventilation,379,3,BIO,1
+2100022,DE,slow,pump,horizon,4,conventional_facade_insulation_2,390,4,BIO,5
+2100022,DE,slow,pump,fabric,1,insulation_standard_eco,198,4,Gas,3
+2100022,DE,slow,pump,fabric,2,decentralized_air_source_heat_pump pv_large,325,3,WP,3
+2100022,DE,slow,pump,fabric,3,biomass_boiler BESS_large,355,4,BIO,3
+2100022,DE,slow,pump,fabric,4,insulation_passivehouse_eco,356,4,BIO,5

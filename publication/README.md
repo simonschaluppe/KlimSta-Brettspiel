@@ -2,6 +2,14 @@
 
 **Stand 30. Dezember 2026.** [Aktuelles Manuskript (PDF)](study_1/Renovation_Game_IJSG_National.pdf) · [Word](study_1/Renovation_Game_IJSG_National.docx) · [Textquelle](study_1/manuscript.md) · [Protokoll](study_1/protocol.md) · [Supplement und Reproduktion](study_1/README.md) · [Tabelle S1](study_1/Table_S1.csv) · [Hauptergebnisse](study_1/results/summary.csv) · [Gepaarte Vergleiche](study_1/results/paired.csv)
 
+## When should a player wait for insulation? · follow-up
+
+[Notebook 11](study_1/11_heat_pump_decisions.ipynb) · [Methods and replay](study_1/europe_v3/README.md) · [Controlled offers](study_1/europe_v3/figures/03_offers.png) · [Worked German example](study_1/europe_v3/figures/05_example.png) · [Policy results](study_1/europe_v3/results/pooled.csv)
+
+Requiring a dedicated insulation card before a pump costs 50.06 CO₂ points on average across the 50 original settings and 48.73 on fresh deals. The rule helps in Czechia and Poland on both grid paths and in Germany on the slow path. Enforcing the prerequisite in the opening round alone costs 40.88 points on the original deals. Among affected openings, bringing another pump and insulation forward from round 3 to round 2 reduces the average disadvantage by 20.39 points. These conditional results use a different denominator from the ordinary full-game comparison.
+
+The separate English study preserves the manuscript and all prior analyses. The controlled example exchanges a pump with a window card and is suitable for discussing future availability with players. No human learning effect was measured. From `publication/study_1`, run `python -B europe_v3/check.py` for the offline checks. The complete simulation reproduced all six output tables, matched 150 prior digests and passed 1,592 independent Python replays. The 17 baseline tests passed.
+
 ## Heating decisions across 25 EU countries · exploratory analysis
 
 [Notebook 10](study_1/10_european_transferability.ipynb) · [Design, data and reproduction](study_1/europe_v2/README.md) · [Map](study_1/europe_v2/figures/05_map.png) · [Purchase order](study_1/europe_v2/figures/03_order.png) · [Strategies](study_1/europe_v2/figures/06_strategies.png) · [Score components](study_1/europe_v2/figures/08_components.png) · [Previous EU-27 notebook](https://github.com/simonschaluppe/KlimSta-Brettspiel/blob/704f958be0e4f3f646cc2c3b986ff2ca14c30dd3/publication/study_1/10_european_transferability.ipynb)

@@ -1,0 +1,80 @@
+{
+  "version": "europe_v3",
+  "model": "1.1.0",
+  "python": "CPython 3.13.6",
+  "n": 10000,
+  "starts": 8000000,
+  "controlled_replays": 4600976,
+  "seeds": {
+    "original": 2100000,
+    "fresh": 6100000
+  },
+  "fields": [
+    "points",
+    "complete",
+    "buys",
+    "budget",
+    "heat",
+    "pump_round",
+    "rounds",
+    "peak",
+    "imports",
+    "heating",
+    "grid",
+    "operating",
+    "instant",
+    "first_gate",
+    "reason",
+    "first_buy",
+    "first_ins",
+    "r1_points",
+    "r1_budget",
+    "r1_heat"
+  ],
+  "rules": [
+    "horizon",
+    "fabric",
+    "opening",
+    "protection",
+    "visible",
+    "running",
+    "pair",
+    "pair_gate"
+  ],
+  "pass_probability": 0.05,
+  "cop": [
+    2,
+    2.5,
+    3.333,
+    4.54545,
+    6.66
+  ],
+  "input_hashes": {
+    "decisions.cpp": "96bf846eff97828f14044294ada927ac9b783f1f6bbc21ef32d507a76bf41e56",
+    "experiment.py": "a0965132d2bd35c4cdcb40524f4d0465db5c8c8a6551df2dbbddc76fc8459102",
+    "simulate.py": "084540899a20b75129a641f49e7279d77823921ab4847b21cef992bd9bcad937",
+    "example.py": "ba29c1f2a2aa2176718df226274a01d0d5d1aba8f4fe654f43d7f576f0824093",
+    "audit_decisions.py": "26984676fac2cfe19df5747a3cbcdcb2305f1590faaedf6e7164704f6229e6ba",
+    "../europe_v2/engine.py": "f21687873ee7b558dc77e10ef64b3566bf455e2d1d15bdf21cbc423aac2f0dcb",
+    "../europe_v2/strategies.cpp": "89ad27448b1bc963484210b34010caa32edfe9b00253b7db2925ec7641194172",
+    "../europe_v2/inputs/cdd.csv": "3764bee16b333aa4586c8d6022d161ed87a2b1fb4381c94454ac598b1fcb4bf5",
+    "../europe_v2/results/runs.csv": "a963d5b4afe3db71fb386acfe8ebea3d32fba423e9a5cbd07abcff13b3936e89",
+    "../europe_v1/replay.py": "b3b55d97dbebafb0c23a5e8781f9ecf920fa621fb9b46b4ff8fe001b8b81cb1c",
+    "../europe_v1/replay.cpp": "dc169bf6176264275177063ed6e225ad5e894f8e8003ddacc80ecc444b46ab4f",
+    "../europe_v1/inputs/countries.csv": "509a685a196dc82c3087602c5d9d437eb3140b6e58cac21b0c58b95679bc94d3",
+    "../europe_v1/results/orders.csv.gz": "a92b55299bde294cbf18c87b1ca80473d16dcebb4f924fa874a566e157c87628",
+    "../../klimsta_v1_1_0/cards.csv": "3f61215014fe3b839300052d8ee320b486be5fa30f1aa073ef541d2b1e67bd6d",
+    "../../klimsta_v1_1_0/board.json": "5230757f696fd0b62f1b4092ea199112138d2a5b59a88ab5cebf1441908f1981",
+    "../../klimsta_v1_1_0/game.py": "81d0cd72137c6909dd7e3bd87478b3a292c9e029364c69025aec1943be463d15",
+    "../../klimsta_v1_1_0/modes.py": "095b9b92e9462d6f7a94d8e2efda4a97bace5945c09fea15d400b6991040d512",
+    "../../klimsta_v1_1_0/strategies.py": "81ef03bbb1454a536662918130cf173d8bb2b648ef3579d8bc0e9e1137e30570"
+  },
+  "results": {
+    "example.csv": "d2e497c907585d6f3f16e1019553d242a28b831bff87f3112314dbd7030e3c30",
+    "interventions.csv": "5c6932d8ba1580f1ff3d5b1c790b5161c8885f3215cfcea2d6c8159765f9ffa2",
+    "offers.csv": "7df1fb9ddae5b5b7e15a912cf5c4af8c6a84e180b0d19584fce8c4c557db38f6",
+    "pathways.csv": "1a61994672cc72005175b5a934cd58a89969d59fbf1af1ef9326edc1d3efc194",
+    "pooled.csv": "6b9becce3f8c1a7c35028662ce395523a1ea50ca99a870984e2296f5f067567e",
+    "scores.csv": "1cd6f3a5e0a3f314c96568e269a6abade99823b4aec8ec439b8e7ab20ba63e1a"
+  }
+}
