@@ -176,5 +176,5 @@ for line in parts[2:]:
         first=False
 for key,r in list(d.part.rels.items()):
     if r.reltype in [RT.IMAGE,RT.HYPERLINK] and key not in d._element.xml:d.part.drop_rel(key)
-d.save('Renovation_Game_IJSG_Grid.docx')
+d.save('Renovation_Game_IJSG_National.docx')
 print('abstract',len(parts[1].split()),'body',sum(len(p.split()) for p in parts[2:parts.index('# Acknowledgments')] if p[0].isalpha()))

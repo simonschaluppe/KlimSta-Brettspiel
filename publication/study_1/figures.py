@@ -368,10 +368,10 @@ def gas():
 
 def electricity(write=True):
     """Figure 8. Pair adjacent rounds and keep card identities fixed within a reversal."""
-    src = Path(__file__).resolve().parent/'grid_v1/results'
+    src = Path(__file__).resolve().parent/'grid_v2/results'
     factors = pd.read_csv(src/'lookup.csv').pivot(index='path',columns='round',values='intensity')
-    paths = ['board','AT_fast','AT_slow','PL_fast','PL_slow']
-    labels = ['Printed','AT · fast','AT · slow','PL · fast','PL · slow']
+    paths = ['board','AT_fast','AT_slow','DE_fast','DE_slow','PL_fast','PL_slow']
+    labels = ['Printed','AT · fast','AT · slow','DE · fast','DE · slow','PL · fast','PL · slow']
     data = pd.read_csv(src/'orders.csv')
     valid = data[(data.second==data['first']+1)&data.demand.eq('printed')].dropna(subset=['saved'])
     pair = "pump=='decentralized_air_source_heat_pump' and insulation=='insulation_passivehouse_fossil'"
@@ -379,24 +379,24 @@ def electricity(write=True):
     initial = pd.read_csv(src.parents[1]/'heat_pump_v1/results/orders_printed.csv').query(pair+' and first_round==1')
     freq = valid.groupby('path').saved.agg(['count',lambda x:(x>0).sum(),lambda x:(x<0).sum()]).loc[paths]
     assert (freq['count']==85).all() and (freq.iloc[:,1]+freq.iloc[:,2]==85).all()
-    fig=plt.figure(figsize=(7.42,4.76))
+    fig=plt.figure(figsize=(7.42,5.25))
     for x,y,title in [(.008,.965,'A   Grid intensity (g CO₂e/kWh)'),(.525,.965,'B   Points saved by fitting the pump first'),
                       (.008,.461,'C   Same cards on the printed grid'),(.525,.461,'D   Lower score across 85 comparisons')]:
         fig.text(x,y,title,fontsize=10.15,weight='bold')
-    a=fig.add_axes([.108,.591,.36,.299])
+    a=fig.add_axes([.108,.577,.36,.317])
     matrix(a,factors.loc[paths].values,['R1','R2','R3','R4'],labels,lambda n:str(int(n)),
            colors=LinearSegmentedColormap.from_list('grid',['#eef3f8','#96b6cf','#20517b']),hi=640,fs=9.35)
-    b=fig.add_axes([.528,.591,.464,.299])
-    b.set(ylim=(4.5,-.5),xlim=(-.5,2.5),yticks=[],xticks=[0,1,2],xticklabels=['R1 → R2','R2 → R3','R3 → R4'])
+    b=fig.add_axes([.528,.577,.464,.317])
+    b.set(ylim=(6.5,-.5),xlim=(-.5,2.5),yticks=[],xticks=[0,1,2],xticklabels=['R1 → R2','R2 → R3','R3 → R4'])
     b.xaxis.tick_top()
     for (i,j),v in np.ndenumerate(delta.values):
         colour = green if v>0 else red
         b.add_patch(Rectangle((j-.5,i-.5),1,1,facecolor=colour,alpha=.07+.24*abs(v)/183,
                               edgecolor='white',linewidth=1.7))
         b.text(j,i,f'{v:+.0f}'.replace('-','−'),va='center',ha='center',weight='bold',color='#00524C' if v>0 else '#89320D')
-    fig.text(.009,.536,'R1 → R2 means one purchase per round.',size=8.8,color=muted)
-    fig.text(.529,.536,'+   Pump first',color=green,weight='bold',size=9.2)
-    fig.text(.751,.536,'−   Insulation first',color=red,weight='bold',size=9.2)
+    fig.text(.009,.528,'R1 → R2 means one purchase per round.',size=8.8,color=muted)
+    fig.text(.529,.528,'+   Pump first',color=green,weight='bold',size=9.2)
+    fig.text(.751,.528,'−   Insulation first',color=red,weight='bold',size=9.2)
     c=fig.add_axes([.073,.115,.39,.255])
     for key,col,offset,name in [('pump_first',green,-10,'Pump first'),('insulation_first',red,9,'Insulation first')]:
         c.plot(initial.initial,initial[key],marker='o' if key=='pump_first' else 's',lw=1.8,color=col,ms=4.2,label=name)
@@ -404,16 +404,16 @@ def electricity(write=True):
             c.text(x,v+offset*(1 if x!=4 else -1.28),f'{v:.0f}',color=col,weight='bold',va='center',ha='center',size=8.7)
     c.set(xlim=(-.25,4.25),ylim=(78,217),yticks=[100,150,200],xticks=range(5),xlabel='Starting protection')
     c.grid(axis='y',color=faint)
-    fig.text(.008,.406,'Four-round totals for purchases in R1 and R2',size=8.8,color=muted)
-    d=fig.add_axes([.632,.105,.36,.269])
+    fig.text(.008,.400,'Four-round totals for purchases in R1 and R2',size=8.8,color=muted)
+    d=fig.add_axes([.632,.088,.36,.29])
     for i,(_,pump,ins) in enumerate(freq.values):
         d.barh(i,pump,height=.7,color=green)
         d.barh(i,ins,left=pump,height=.7,color=red)
         for count,start in [(pump,0),(ins,pump)]:
             if count:
                 d.text(start+count/2,i,str(count),weight='bold',color='white',size=9.1,va='center',ha='center')
-    d.set(yticks=range(5),yticklabels=labels,xticks=[],xlim=(0,85),ylim=(4.5,-.5))
-    fig.text(.526,.406,'All card pairs and consecutive purchase rounds',size=8.8,color=muted)
+    d.set(yticks=range(7),yticklabels=labels,xticks=[],xlim=(0,85),ylim=(6.5,-.5))
+    fig.text(.526,.400,'All card pairs and consecutive purchase rounds',size=8.8,color=muted)
     d.legend([Rectangle((0,0),1,1,color=c) for c in [green,red]],['Pump first','Insulation first'],
              ncol=2,frameon=False,loc='upper right',bbox_to_anchor=(1.04,-.05),handlelength=1,fontsize=9.25)
     if write:

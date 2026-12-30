@@ -50,6 +50,14 @@ Verwendet die [Anleitung vom November](print/261121-FHTW-Brettspiel-Anleitung.pd
 Für den Ausdruck sollten PDF-Dateien möglichst in Originalgröße und ohne automatische Seitenanpassung gedruckt werden.
 <img width="879" height="636" alt="image" src="https://github.com/user-attachments/assets/7ab8637c-1678-4bd8-9f8b-935383563b2b" />
 
+## Spielvariante mit drei Stromnetzen
+
+Macht es einen Unterschied, ob ihr zuerst dämmt oder die Wärmepumpe kauft? Probiert dieselben Karten mit dem deutschen Stromnetz in Runde 2 und 3 aus. Bei schnellem und langsamem Rückgang der Stromemissionen gewinnt jeweils eine andere Reihenfolge.
+
+[Stromnetz_A4.pdf](print/Stromnetz/Stromnetz_A4.pdf) enthält Anleitung, Rechenbeispiel und sechs Streifen zum Zusammenkleben. [Stromnetz_A3.pdf](print/Stromnetz/Stromnetz_A3.pdf) enthält die sechs Streifen in voller Länge. Druckt bei 100 % und legt einen Streifen über die vier unteren CO₂-Zeilen des [A3-Wertungsbogens](website/assets/downloads/wertungsbogen-a3.pdf). Die grünen Stromkosten bleiben sichtbar und unverändert.
+
+Österreich, Deutschland und Polen liefern die Startwerte. Die beiden Verläufe pro Land sind Annahmen. Die aufgedruckten Wahlziele gelten für die gesamte Partie. Alle anderen Regeln und die ursprüngliche Marke von 300 Punkten bleiben für das Grundspiel erhalten. [Zur Herleitung der Spielziele](publication/study_1/grid_v2/design.md).
+
 ## Einsatz in Workshops
 
 

@@ -1,4 +1,4 @@
-"""Nine additional publication plates. Run in study_1 after visual_analysis.py."""
+"""Ten additional publication plates. Run in study_1 after visual_analysis.py."""
 from figures import plt, np, pd, ink, green, red, blue, faint, muted, cmap, Line2D, matrix, LinearSegmentedColormap
 from visual_analysis import dataset, policies, short, names, V, groups
 from matplotlib.backends.backend_pdf import PdfPages
@@ -14,13 +14,13 @@ tints=[green,red,blue,'#675185','#9C6010','#316F91']
 def sheet(i,heading,deck):
     f=plt.figure(figsize=(8.27,11.69))
     f.text(.058,.957,'THE RENOVATION GAME     /     SUPPLEMENTARY FIGURES',weight='bold',color=green,size=9)
-    f.text(.943,.957,f'S{i}   /   S9',ha='right',size=9,color=green,weight='bold')
+    f.text(.943,.957,f'S{i}   /   S10',ha='right',size=9,color=green,weight='bold')
     f.add_artist(Line2D([.058,.943],[.944,.944],transform=f.transFigure,lw=.9,color=green))
     f.text(.057,.905,heading,weight='bold',size=17)
     f.text(.058,.875,deck,size=10.4,linespacing=1.42,va='top')
     f.add_artist(Line2D([.058,.943],[.056,.056],transform=f.transFigure,lw=.8,color=faint))
     f.text(.058,.033,'KLIMSTA    /    MODEL 1.1.0',size=8,weight='bold',color=muted)
-    f.text(.943,.033,('Cooperative game     •     p = 0.05' if i in (1,2,3,4,6,7) else {5:'Rule and access comparisons',8:'Restricted purchases',9:'Electricity scenarios'}[i]),ha='right',size=8.5,color=muted)
+    f.text(.943,.033,('Cooperative game     •     p = 0.05' if i in (1,2,3,4,6,7) else {5:'Rule and access comparisons',8:'Restricted purchases',9:'Electricity scenarios',10:'Held-out deals'}[i]),ha='right',size=8.5,color=muted)
     return f
 def score_shapes():
     fig=sheet(1,'How much do scores vary within a strategy?',
@@ -219,19 +219,19 @@ def prices():
 def grids():
     from matplotlib.patches import Rectangle
     f=sheet(9,'Can the full deck still reach the target?',
-            'Each row uses the same 10,000 deals. AT and PL refer to electricity starting values only.\n'
+            'Each row uses the same 10,000 deals. AT, DE and PL set the initial intensity.\n'
             'Fast and slow denote assumed declines. Prices stay fixed. All rates use all starts.')
-    src=Path('grid_v1/results')
-    full=pd.read_csv(src/'full_summary.csv')
+    src=Path('grid_v2/results')
+    full=pd.read_csv(src/'full_summary.csv').query("sample=='original'")
     scores=pd.read_csv(src/'summary.csv')
-    paths=['board','AT_fast','AT_slow','PL_fast','PL_slow']
-    labels=['Printed','AT fast','AT slow','PL fast','PL slow']
+    paths=['board','AT_fast','AT_slow','DE_fast','DE_slow','PL_fast','PL_slow']
+    labels=['Printed','AT fast','AT slow','DE fast','DE slow','PL fast','PL slow']
     def table(top,columns,rows):
         x=[.069,.263,.421,.582,.748,.926]
         for j,vals in enumerate([columns]+rows):
-            y=top-j*.03
+            y=top-j*.025
             fc=ink if j==0 else ('#e9f2f5' if j%2 else '#f7f9fa')
-            f.add_artist(Rectangle((.058,y-.014),.884,.029,facecolor=fc,transform=f.transFigure))
+            f.add_artist(Rectangle((.058,y-.012),.884,.024,facecolor=fc,transform=f.transFigure))
             for k,(l,v) in enumerate(zip(x,vals)):
                 f.text(l,y,str(v),size=9.3,color='white' if j==0 else ink,ha='left' if k==0 else 'right',
                        va='center',weight='bold' if j==0 or k==0 else 'normal')
@@ -242,33 +242,76 @@ def grids():
     table(.772,['Grid','Carbon','Screened','Difference','95% interval','Solvent¹'],
           [[name,rate(c.loc[k,'target']),rate(r.target),f'{r.difference_pp:.2f}',f'{r.lo:.2f} – {r.hi:.2f}',rate(r.finished)]
            for name,(k,r) in zip(labels,sc.iterrows())])
-    f.text(.059,.582,'Carbon and Screened give solvent finishes below 300. Differences and paired Monte Carlo\n'
+    f.text(.059,.568,'Carbon and Screened give solvent finishes below 300. Differences and paired Monte Carlo\n'
            'intervals use percentage points. ¹ Solvent includes every Screened carbon finish at any score.',
            fontsize=9.9,va='top',linespacing=1.4)
-    f.text(.059,.508,'B    Restricted purchases with the original decisions held fixed',weight='bold',size=11.4)
+    f.text(.059,.501,'B    Restricted purchases with the original decisions held fixed',weight='bold',size=11.4)
     s=scores[scores.rule=='early'].set_index('path').loc[paths]
     q=scores[scores.rule=='insulate'].set_index('path').loc[paths]
-    table(.476,['Grid','Pump first','Insulate first','Saving','95% interval','Pump wins'],
+    table(.469,['Grid','Pump first','Insulate first','Saving','95% interval','Pump wins'],
           [[name,f'{r["mean"]:.2f}',f'{q.loc[k,"mean"]:.2f}',f'{r.mean_saved:+.2f}'.replace('-','−'),
             f'{r.lo:.2f} to {r.hi:.2f}'.replace('-','−'),f'{int(r.lower):,}'] for name,(k,r) in zip(labels,s.iterrows())])
-    f.text(.059,.284,'The first two columns are mean scores by purchase priority. Positive savings favour pump\n'
+    f.text(.059,.265,'The first two columns are mean scores by purchase priority. Positive savings favour pump\n'
            'priority. The final column counts strictly lower scores for that rule. The cards may differ.\n'
            'The better mean score need not imply more wins on individual deals.',fontsize=9.9,va='top',linespacing=1.4)
-    f.text(.059,.201,'C    Sensitivity to two accounting conventions',weight='bold',size=11.4)
-    f.text(.059,.173,
+    f.text(.059,.186,'C    Sensitivity to two accounting conventions',weight='bold',size=11.4)
+    f.text(.059,.158,
            'Keep the full-deck purchases and budgets from A. Recalculate both the heat demand for\n'
            'pumps and the cap on ordinary PV shifting. The Screened carbon success rates become\n'
-           +', '.join(rate(v) for v in sc.adjusted_target)+' in row order. Under PL slow, 650 starts\n'
-           'had a pump at the first settlement, compared with 6,839 on the printed grid. Notebook 09\n'
-           'provides all counts, including the additional waiting rule and longer purchase gaps.',
+           +', '.join(rate(v) for v in sc.adjusted_target)+' in row order.\n'
+           'Under PL slow, 650 starts had a pump at the first settlement, compared with 6,839 on the\n'
+           'printed grid. Notebook 09 includes the additional waiting rule and longer purchase gaps.',
+           fontsize=9.9,va='top',linespacing=1.4)
+    return f
+
+
+def challenges():
+    from matplotlib.patches import Rectangle
+    f=sheet(10,'What changes when the target moves?',
+            'Optional targets were set using the original 10,000 deals. All success rates below use a\n'
+            'separate set of 10,000 paired deals per rule at p = 0.05. Insolvent starts always fail.')
+    src=Path('grid_v2/results')
+    t=pd.read_csv(src/'targets.csv').set_index('path')
+    u=pd.read_csv(src/'performance.csv').query("sample=='new'")
+    labels=['Printed','AT fast','AT slow','DE fast','DE slow','PL fast','PL slow']
+    types=['printed','relative','matched']
+    random=u[u.rule=='random'].pivot(index='path',columns='criterion',values='hit').loc[t.index,types]/100
+    matched=u[u.criterion=='matched'].pivot(index='path',columns='rule',values='hit').loc[t.index]/100
+    f.text(.059,.806,'A    Three ways to set a challenge',weight='bold',size=11.4)
+    f.text(.059,.778,'Scores must fall below the target',size=10,weight='bold',color=muted)
+    f.text(.523,.778,'Random successes on new deals (%)',size=10,weight='bold',color=muted)
+    cols=[.068,.252,.366,.49,.617,.764,.914]
+    rows=[['Grid','Fixed','Relative','Matched','Fixed','Relative','Matched']]
+    for name,k in zip(labels,t.index):
+        rows.append([name,*map(str,t.loc[k,types]),*[f'{x:.2f}' for x in random.loc[k]]])
+    for i,vals in enumerate(rows):
+        y=.748-i*.026
+        f.add_artist(Rectangle((.058,y-.0125),.884,.025,facecolor=ink if i==0 else
+                     ('#e9f2f5' if i%2 else '#f7f9fa'),transform=f.transFigure))
+        for j,(x,v) in enumerate(zip(cols,vals)):
+            f.text(x,y,v,size=9.6,weight='bold' if i==0 or j in (0,3,6) else 'normal',
+                   color='white' if i==0 else green if j in (3,6) else ink,ha='left' if j==0 else 'right',va='center')
+    f.text(.059,.531,'Relative preserves approximately 300/839 of the untouched building’s score. Matched selects\n'
+           'the multiple of ten closest in Random successes to the printed game’s 3,242 on the original\n'
+           'deals. No other strategy entered this choice. Neither target changes what the rules buy.',
+           fontsize=9.9,va='top',linespacing=1.4)
+    f.text(.059,.45,'B    Does matching Random also match the other strategies?',weight='bold',size=11.3)
+    f.text(.059,.421,'Share of all starts finishing below the matched target on the new deals (%)',size=10,color=muted)
+    ax=f.add_axes([.197,.186,.738,.182])
+    matrix(ax,matched[['random','insulator','decarbonizer','budget_check']].values,
+           ['Random','Protection','Carbon','Screened'],labels,lambda n:f'{n:.2f}',fs=9.6)
+    f.text(.059,.147,'In Germany the matched targets give Random similar rates on both paths. Protection reaches\n'
+           '42.11% and 55.90%, compared with 23.48% on the printed grid. Even a close match in total\n'
+           'success can mask changed outcomes. On DE slow, Random gained 774 successes and lost\n'
+           '792 relative to the printed game on the same deals. These are simulated choices.',
            fontsize=9.9,va='top',linespacing=1.4)
     return f
 
 
 if __name__=='__main__':
-    dest=Path(sys.argv[1]) if len(sys.argv)>1 else Path('Renovation_Game_Supplement.pdf')
-    with PdfPages(dest,metadata={'Title':'The Renovation Game | Supplementary Figures S1–S9'}) as pdf:
-        for plot in [score_shapes,profile,cardpage,lambda:cardpage(True),context,thresholds,purchases,prices,grids]:
+    dest=Path(sys.argv[1]) if len(sys.argv)>1 else Path('Renovation_Game_National_Supplement.pdf')
+    with PdfPages(dest,metadata={'Title':'The Renovation Game | Supplementary Figures S1–S10'}) as pdf:
+        for plot in [score_shapes,profile,cardpage,lambda:cardpage(True),context,thresholds,purchases,prices,grids,challenges]:
             f=plot()
             pdf.savefig(f)
             plt.close(f)

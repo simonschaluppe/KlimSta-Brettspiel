@@ -1,8 +1,8 @@
 # The Renovation Game • Supplement to the computational study
 
-Electricity scenarios for release 1, 30 December 2026. [Manuscript](Renovation_Game_IJSG_Grid.pdf) · [Word](Renovation_Game_IJSG_Grid.docx) · [Notebook 09](09_grid_sensitivity.ipynb) · [Supplement S1–S9](Renovation_Game_Supplement.pdf) · [Grid sheet](grid_v1/Grid_Scenarios.pdf) · [Figure 8](figures/fig8.pdf)
+National electricity scenarios for release 1, 30 December 2026. [Manuscript](Renovation_Game_IJSG_National.pdf) · [Word](Renovation_Game_IJSG_National.docx) · [Notebook 09](09_grid_sensitivity.ipynb) · [Supplement S1–S10](Renovation_Game_National_Supplement.pdf) · [A4 kit](../../print/Stromnetz/Stromnetz_A4.pdf) · [A3 overlays](../../print/Stromnetz/Stromnetz_A3.pdf) · [Figure 8](figures/fig8.pdf)
 
-All outcomes are simulations. The primary condition is cooperative play at p = 0.05, with twelve fresh cards per round. The original study uses the unmodified KlimSta 1.1.0 game. Separate exploratory extensions examine four contexts in context_v1, heat-pump timing in heat_pump_v1 and alternative electricity tables in [grid_v1](#electricity-system). The archived source revision is [e4aece7](https://github.com/simonschaluppe/KlimSta-Brettspiel/tree/e4aece7ea2dd3221d57c9b1fed2a9cb90e23b991). The release contains the model inputs needed to execute the study. The linked repository also contains the manual, historical sources, pilot and template. Use the November print file for gameplay.
+All outcomes are simulations. The primary condition is cooperative play at p = 0.05, with twelve fresh cards per round. The original study uses the unmodified KlimSta 1.1.0 game. Separate exploratory extensions examine four contexts in context_v1, heat-pump timing in heat_pump_v1 and electricity scenarios in [grid_v1](#electricity-system) and [grid_v2](#national-grids-and-targets). The archived source revision is [e4aece7](https://github.com/simonschaluppe/KlimSta-Brettspiel/tree/e4aece7ea2dd3221d57c9b1fed2a9cb90e23b991). The release contains the model inputs needed to execute the study. The linked repository also contains the manual, historical sources, pilot and template. Use the November print file for gameplay.
 
 ## Reproduction
 
@@ -76,7 +76,7 @@ python -B visual_supplement.py
 python -B build.py
 ```
 
-The last step builds Renovation_Game_IJSG_Grid.docx using the parent IJSGtemplate.docx. Figures are supplied as PNGs and PDFs. Print extracts are cached under print_assets. With Git history and Poppler installed, run `sh print_assets.sh` to re-extract the original German building board, scoring board and card from revision 22c02ca. The annotations in [Figure 1](figures/fig1.pdf) follow the gas-heated example with standard insulation. The A3 scoring sheet comes from website/assets/downloads/wertungsbogen-a3.pdf in the source manifest. Black dots are the printed starting positions. The numbered boxes identify the values read after the purchase. Run `python -B -c "from figures import first; first()"` from study_1 to regenerate just this figure. The script checks the score and budget against Table_S1.csv, board.json and the first round of heat/A in results/timing.csv. The overlay positions refer to this print layout.
+The last step builds Renovation_Game_IJSG_National.docx using the parent IJSGtemplate.docx. Figures are supplied as PNGs and PDFs. Print extracts are cached under print_assets. With Git history and Poppler installed, run `sh print_assets.sh` to re-extract the original German building board, scoring board and card from revision 22c02ca. The annotations in [Figure 1](figures/fig1.pdf) follow the gas-heated example with standard insulation. The A3 scoring sheet comes from website/assets/downloads/wertungsbogen-a3.pdf in the source manifest. Black dots are the printed starting positions. The numbered boxes identify the values read after the purchase. Run `python -B -c "from figures import first; first()"` from study_1 to regenerate just this figure. The script checks the score and budget against Table_S1.csv, board.json and the first round of heat/A in results/timing.csv. The overlay positions refer to this print layout.
 
 The following files are in visual_data. No extra starts enter the analysis.
 
@@ -134,7 +134,7 @@ python -B heat_pump_v1/analyze.py fresh_heat
 python -B heat_pump_v1/check.py fresh_heat
 python -B visual_supplement.py
 python -B build.py
-soffice --headless --convert-to pdf --outdir . Renovation_Game_IJSG_Grid.docx
+soffice --headless --convert-to pdf --outdir . Renovation_Game_IJSG_National.docx
 ```
 
 | File in heat_pump_v1/results | Interpretation |
@@ -148,21 +148,16 @@ soffice --headless --convert-to pdf --outdir . Renovation_Game_IJSG_Grid.docx
 
 ## Electricity system
 
-[Notebook 09](09_grid_sensitivity.ipynb) · [Design and source](grid_v1/design.md) · [Manifest](grid_v1/results/manifest.json) · [Figure 8](figures/fig8.pdf) · [Optional sheet](grid_v1/Grid_Scenarios.pdf) · [Supplement S9](Renovation_Game_Supplement.pdf#page=9)
+[Historical Notebook 09](https://github.com/simonschaluppe/KlimSta-Brettspiel/blob/0581664/publication/study_1/09_grid_sensitivity.ipynb) · [Design and source](grid_v1/design.md) · [Manifest](grid_v1/results/manifest.json) · [Previous Figure 8](Renovation_Game_IJSG_Grid.pdf#page=12) · [Optional sheet](grid_v1/Grid_Scenarios.pdf) · [Supplement S9](Renovation_Game_Supplement.pdf#page=9)
 
-The notebook reads the archived data and supports user-defined intensities for the three restricted rules. These rules ignore emissions when choosing cards. The full-deck rules use the emissions tables in their rankings and require a new simulation if the path changes. Start from the repository root or study_1 with IPython, pandas, NumPy and Matplotlib. The simulation changes only a process-local copy of the grid lookup. Do not mix simulations of different versions in a running notebook kernel.
+The previous notebook reads the archived data and supports user-defined intensities for the three restricted rules. These rules ignore emissions when choosing cards. The full-deck rules use the emissions tables in their rankings and require a new simulation if the path changes. Start from the repository root or study_1 with IPython, pandas, NumPy and Matplotlib. The simulation changes only a process-local copy of the grid lookup. Do not mix simulations of different versions in a running notebook kernel.
 
-For a fresh replay, run the first two commands below in separate CPython 3.13.6 processes from study_1, passing the same new output path to both. The first command requires an unused destination. The second extends that directory. Use the analysis environment for the remaining commands. The comparison checks the seven files including the manifest. Without an argument the check validates the archived inputs, outputs, paired contrasts and reference results. Both notebooks 08 and 09 have stored outputs.
+For a replay of grid_v1, use the three commands below. The third compares all seven files after decompression. For the historical build of the article and figures use revision 0581664. The current build is documented below.
 
 ```sh
 python -B grid_v1/run_grid.py fresh_grid
 python -B grid_v1/full_deck.py fresh_grid
 python -B grid_v1/check.py fresh_grid
-python -B grid_v1/sheet.py
-python -B -c "from figures import gas, electricity; gas(); electricity()"
-python -B visual_supplement.py
-python -B build.py
-soffice --headless --convert-to pdf --outdir . Renovation_Game_IJSG_Grid.docx
 ```
 
 | File in grid_v1/results | Interpretation |
@@ -174,4 +169,39 @@ soffice --headless --convert-to pdf --outdir . Renovation_Game_IJSG_Grid.docx
 | full.csv.gz | Adaptive choices by seed, rule and path. Includes 20,000 reference replays and 80,000 additional starts. Points to stop include partial failures. Only completed games can qualify. Pump round is the first settlement with a pump in service, or zero. Adjusted is a fixed-action diagnostic using both the common pump demand and a cap on ordinary PV use. |
 | full_summary.csv | Full-deck comparison at p = 0.05. Target counts solvent finishes below 300. Paired percentage-point differences use Screened carbon minus Carbon. Supplement S9 shows both rules, restricted priorities and the joint diagnostic. |
 
-Across the study 616,000 starts reuse many of the same deals. This includes 246,000 in the original protocol, 240,000 context starts, 50,000 heat-pump starts and 80,000 new adaptive starts. Replays, rescoring and constructed reversals add no sampled starts. The electricity paths are exploratory sensitivity assumptions. The printed game is unchanged. No player data are included.
+Before the German extension 616,000 starts reuse many of the same deals. This includes 246,000 in the original protocol, 240,000 context starts, 50,000 heat-pump starts and 80,000 new adaptive starts. Replays, rescoring and constructed reversals add no sampled starts. The electricity paths are exploratory sensitivity assumptions. The printed game is unchanged. No player data are included.
+
+## National grids and targets
+
+[Notebook 09](09_grid_sensitivity.ipynb) · [Figure 8](figures/fig8.pdf) · [Design](grid_v2/design.md) · [Manifest](grid_v2/results/manifest.json) · [Supplement S9–S10](Renovation_Game_National_Supplement.pdf#page=9)
+
+Open Notebook 09 in the repository root or study_1. Run all eight code cells. Section 3 changes the four electricity intensities for the two fixed cards and the three restricted strategies. Section 6 changes a challenge threshold on new deals. A different grid for the full-deck carbon strategies requires a new simulation because electricity points affect their decisions.
+
+Run the simulation from study_1 with CPython 3.13.6 without optimisation. The script imports the frozen grid_v1 functions in a separate process, verifies the original manifests and extends the lookup in memory. Give it a new output directory. Use the analysis environment above for the other commands. Printing additionally uses ReportLab 4.4.10, Matplotlib’s DejaVu Sans fonts and Poppler. The two optional PDFs are in print/Stromnetz at the repository root.
+
+```sh
+python -B grid_v2/simulate.py fresh_national
+python -B grid_v2/analyze.py fresh_national
+python -B grid_v2/check.py fresh_national
+python -B grid_v2/print_tables.py
+python -B grid_v2/check_print.py
+python -B -c "from figures import electricity; electricity()"
+python -B visual_supplement.py
+python -B build.py
+soffice --headless --convert-to pdf --outdir . Renovation_Game_IJSG_National.docx
+```
+
+| File in grid_v2/results | Unit and use |
+|---|---|
+| lookup.csv | 0–35 grid units by round for the printed board and six scenarios. DE starts at 103.8 × 3.6 g CO₂e/kWh before rounding. |
+| orders.csv | Fixed building and identical card IDs within each reversal. Two demand assumptions × seven paths × six date pairs × 30 card pairs. Of 2,520 reversals, 2,310 were possible both ways. Figure 8 uses the 85 consecutive pairs on each printed-demand grid. Panel C still uses heat_pump_v1. |
+| scores.csv.gz, summary.csv | The same 30,000 restricted starts and sign convention as grid_v1. All seven paths are scored on the same realised schedules. |
+| fixed.csv.gz | Random and Protection on 10,000 original and 10,000 new deals each. These rules ignore emissions points. Unplayed intervals after insolvency have zero imports, and failed starts never meet a threshold. |
+| full.csv.gz, full_summary.csv | Full deck for Carbon and Screened carbon. The first 100,000 rows reuse grid_v1, including 20,000 reference replays. The other 180,000 runs cover the two additional paths and seven paths on new deals. Differences compare the screened and unscreened policies at 300 within each path. |
+| targets.csv | Printed threshold, target proportional to the untreated score, and optional game target fitted to Random on the original deals only. Smaller totals are better. Equality fails. |
+| performance.csv | Seven paths × four policies × three thresholds × two sets of deals. Gains, losses and paired percentage-point differences compare each condition with the same rule on the printed board at 300 on the same seeds. |
+| manifest.json | Parameter values, seed ranges, hashes and source dependencies. The clock-independent replay compares the output files after decompression. |
+
+The two deal sets start at 2,100,000 and 5,100,000. The second set was used only after choosing the calibration method. The national extension adds 180,000 adaptive and 20,000 new Random and Protection starts to the previous 616,000. Controlled comparisons, fixed-action rescoring and reference replays are excluded. Results describe the game and do not validate learning or national trajectories.
+
+The German overlays use the 9 mm column spacing of the A3 [scoring sheet](../../website/assets/downloads/wertungsbogen-a3.pdf) at revision 22c02ca. Print at actual size. Only the four rows of grid points change. Leave the green monetary charges exposed. The optional target printed on the left applies to the cumulative score. The fixed 300 comparison and the original rules remain available.

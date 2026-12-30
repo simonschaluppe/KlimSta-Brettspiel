@@ -1,0 +1,93 @@
+{
+  "version": "grid_v2",
+  "model": "1.1.0",
+  "python": "3.13.6",
+  "anchors_g_MJ": {
+    "AT": 43.8,
+    "DE": 103.8,
+    "PL": 174.8
+  },
+  "fractions_percent": {
+    "fast": [
+      100,
+      50,
+      30,
+      15
+    ],
+    "slow": [
+      100,
+      80,
+      60,
+      40
+    ]
+  },
+  "factors_g_kWh": {
+    "board": [
+      100,
+      50,
+      30,
+      15
+    ],
+    "AT_fast": [
+      158,
+      79,
+      47,
+      24
+    ],
+    "AT_slow": [
+      158,
+      126,
+      95,
+      63
+    ],
+    "DE_fast": [
+      374,
+      187,
+      112,
+      56
+    ],
+    "DE_slow": [
+      374,
+      299,
+      224,
+      149
+    ],
+    "PL_fast": [
+      629,
+      315,
+      189,
+      94
+    ],
+    "PL_slow": [
+      629,
+      503,
+      378,
+      252
+    ]
+  },
+  "first_seeds": {
+    "original": 2100000,
+    "new": 5100000
+  },
+  "deals_per_set": 10000,
+  "pass_probability": 0.05,
+  "new_adaptive_starts": 180000,
+  "new_fixed_starts": 20000,
+  "inputs": {
+    "grid_v2/design.md": "f2f7bca99ebb5f5486bd7fe8301863650927f01f036637c5f0864e96f8eaa4fb",
+    "grid_v2/simulate.py": "7ccf537d585456a8276a59b1d481870f9dc2828559f74749798a96b1d80cf335",
+    "grid_v1/results/manifest.json": "b7446fa3ea6e5bee503f74a24a19728c350c8dc5ca049bf721910abb0ccbab36",
+    "grid_v2/analyze.py": "099bcd6ba0480d0d053ac58203458d99300f6d669bdd143521b755e44fb406a5"
+  },
+  "outputs": {
+    "fixed.csv.gz": "a135159ec9379ae9259efa8258a5314e1ce1960162ee695b1904dd4fc5ca9f9b",
+    "full.csv.gz": "300ff400faa1086fc5e619cfb3091e50692392daae0bb6896b6d816ec3ea237a",
+    "lookup.csv": "3a5456cbc9e109a91e54e4b30ba8d5b614fc4d868d457269704b775ae4dbf5c2",
+    "orders.csv": "716e412f4523c4bec61b483a2b9dbdb038f8cc678794425fdd64bd010f598a7f",
+    "scores.csv.gz": "3fdc7a64d161d74b9f485782d1f4d985e165bd5060126b6ccdafc3cd232a0870",
+    "summary.csv": "c1188a7f1e6c19d05337ee2cdd6bc14bc3cb21ed0297fa792799a5adcb9401fb",
+    "targets.csv": "9eebdfbd03793f9ad14e03849df5a8a5c037046122d04b5ad63b41c8dd734237",
+    "performance.csv": "90032a7418ac4768521e6ce4c25b08e0c7aa885f4bf183fd6ebba9dea02959b9",
+    "full_summary.csv": "9825d580fd470c8e8f08cc7871361abe4944ea3973cf6fdaf438351d7ba6fa27"
+  }
+}

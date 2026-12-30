@@ -1,0 +1,8 @@
+path,untouched,printed,relative,matched,training_hits
+board,839,300,300,300,3242
+AT_fast,862,300,310,330,3299
+AT_slow,889,300,320,360,3178
+DE_fast,945,300,340,440,3297
+DE_slow,1010,300,360,530,3315
+PL_fast,1046,300,370,590,3363
+PL_slow,1153,300,410,710,3278
