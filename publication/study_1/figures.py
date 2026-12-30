@@ -48,24 +48,43 @@ def first():
         fig.text(x,.106,sub,va='top',fontsize=9)
     save(fig,1)
 def technical():
-    fig,(a,b)=plt.subplots(1,2,figsize=(7.25,2.95),gridspec_kw={'wspace':.31})
-    h=pd.read_csv('results/hp.csv').query('e==1')
-    a.set_title('A   Pump electricity at COP 2',pad=12)
-    a.plot(h.w,h.nominal,color=blue,lw=1.7,marker='o',ms=4,label='Common demand')
-    a.plot(h.w,h.board,color=red,lw=1.7,marker='s',ms=4,ls='--',label='Board')
-    a.set(xlim=(-.28,9.3),ylim=(-.6,21),xticks=range(10),yticks=range(0,21,5),xlabel='Thermal protection',ylabel='Grid units')
-    a.legend(frameon=False,loc='upper right',fontsize=8.5,handlelength=1.5,borderpad=.15)
-    a.grid(axis='y',color=faint)
-    a.annotate('2 units lower',xy=(3,12),xytext=(.15,4.6),color=red,arrowprops=dict(arrowstyle='->',color=red,lw=1.2))
-    t=pd.read_csv('results/pv.csv').query('flexible==0').pivot(index='storage',columns='pv',values='exceeds_pv')
-    b.set_title('B   Credit beyond PV output',pad=12)
-    m=t.values
-    b.imshow(m,origin='lower',aspect='auto',cmap=ListedColormap(['#EEF2F5','#F7D6BD','#EEA270','#BC511C','#82320F']),vmin=0,vmax=4)
+    fig,axes=plt.subplots(2,2,figsize=(7.55,5.55))
+    fig.subplots_adjust(hspace=.60,wspace=.36)
+    a,b,c,d=axes.ravel()
+    heat=pd.read_csv('results/heat.csv')
+    hp=pd.read_csv('results/hp.csv')
+    grid=pd.read_csv('results/grid.csv').pivot(index='imports',columns='round',values='board').sum(axis=1)
+    w=np.arange(10)
+    a.set_title('A   Useful heat demand',pad=8)
+    a.plot(w,200-20*w,lw=1.6,color=blue,label='Common equation')
+    h=hp[hp.e.eq(1)]
+    a.plot(w,h.sheet*10,color=red,ls='--',marker='s',ms=3,label='Pump worksheet')
+    a.set(ylabel='kWh per m² per year',ylim=(-6,211),yticks=range(0,201,50))
+    b.set_title('B   Heating over four rounds',pad=8)
+    for fuel,col,marker,label in [('gas',blue,'o','Fossil gas'),('biomass',green,'s','Biomass / district')]:
+        b.plot(w,4*heat.loc[heat.fuel.eq(fuel),'board'],color=col,marker=marker,ms=3,label=label)
+    pump=grid.loc[8+h.board].values-grid.loc[8]
+    b.plot(w,pump,color=red,marker='^',ms=4,ls='--',label='Pump (COP 2)')
+    b.set(ylabel='Heating points',ylim=(-27,830),yticks=range(0,801,200))
+    for ax in (a,b):
+        ax.set(xlabel='Thermal protection',xlim=(-.2,9.25),xticks=w)
+    c.set_title('C   Pump at protection level 3',pad=8)
+    z=hp[hp.w.eq(3)]
+    x=np.linspace(2,6.66,100)
+    c.plot(x,140/(5*x),color=blue,lw=1.6,label='Common equation')
+    c.scatter(z.cop,z.board,color=red,marker='s',s=24,label='Board lookup',zorder=4)
+    c.set(xlim=(1.8,6.92),ylim=(0,15),yticks=range(0,16,3),xticks=range(2,7),
+          xlabel='Coefficient of performance',ylabel='Grid units for heating')
+    for ax in (a,b,c):
+        ax.grid(axis='y',color=faint)
+        ax.legend(loc='upper right',frameon=False,borderaxespad=.12,fontsize=8.5,handlelength=1.6)
+    d.set_title('D   Credit beyond PV output',pad=8)
+    m=pd.read_csv('results/pv.csv').query('flexible==0').pivot(index='storage',columns='pv',values='exceeds_pv').values
+    d.imshow(m,origin='lower',aspect='auto',cmap=ListedColormap(['#EEF2F5','#F7D6BD','#EEA270','#BC511C','#82320F']),vmin=0,vmax=4)
     for (y,x),v in np.ndenumerate(m):
-        if v:b.text(x,y,str(v),ha='center',va='center',fontsize=8.5,color=ink if v<3 else 'white')
-    b.add_patch(Rectangle((1.5,1.5),1,1,ec=ink,fc='none',lw=1.7))
-    b.set(xticks=range(10),yticks=range(10),xlabel='PV level',ylabel='Storage level')
-    b.tick_params(pad=4)
+        if v:d.text(x,y,str(v),ha='center',va='center',fontsize=8.5,color=ink if v<3 else 'white')
+    d.add_patch(Rectangle((1.5,1.5),1,1,ec=ink,fc='none',lw=1.7))
+    d.set(xticks=w,yticks=w,xlabel='PV level',ylabel='Storage level')
     save(fig,2)
 def timing():
     t=pd.read_csv('results/timing.csv')
@@ -144,5 +163,32 @@ def choices():
     b.set(xlim=(0,76),ylim=(2.49,-.49),yticks=range(3),yticklabels=short[:3],xticks=[])
     b.legend(loc='lower right',fontsize=8.5,frameon=False,handlelength=1.2)
     save(fig,6)
+def contexts():
+    src=Path('context_v1/results')
+    summary=pd.read_csv(src/'summary.csv')
+    ctx=['reference','protected','clean_grid','gas_cost','tight']
+    labels=['Reference','Protection\nstarts at 3','Low grid\nintensity','Fossil gas\nsurcharge','Opening\nbudget of 2']
+    fig=plt.figure(figsize=(7.35,4.35))
+    a=fig.add_axes([.18,.505,.80,.343])
+    a.set_title('A   Solvent finishes below 300 (% of starts)',pad=34)
+    vals=summary.assign(rate=100*summary.target/summary.starts).pivot(index='policy',columns='context',values='rate').loc[policies,ctx]
+    matrix(a,vals.values,labels,short,lambda v:f'{v:.2f}',fs=9.0)
+    for j,k in enumerate(ctx):
+        rank=vals[k].rank(ascending=False,method='min')
+        i=np.where(rank.eq(2))[0][0]
+        a.add_patch(Rectangle((j-.47,i-.45),.94,.90,fill=False,lw=1.6,ec=ink))
+    b=fig.add_axes([.18,.04,.80,.297])
+    b.set_title('B   Screened carbon minus Carbon (percentage points)',pad=10)
+    r=pd.read_csv(src/'paired.csv').query("metric=='target' and base=='decarbonizer'").set_index('context').loc[ctx]
+    x=np.arange(len(ctx))
+    b.set(xlim=(-.5,4.5),ylim=(39,74),xticks=[],yticks=[40,50,60,70])
+    b.grid(axis='y',color=faint)
+    b.axhline(r.difference_pp.iloc[0],color=muted,lw=1,ls='--')
+    b.errorbar(x,r.difference_pp,yerr=[r.difference_pp-r.lo,r.hi-r.difference_pp],fmt='o',ms=4,capsize=5,lw=1.5,color=blue)
+    for i,v in enumerate(r.difference_pp):
+        b.text(i,v+2.6,f'{v:.2f}',color=blue,weight='bold',ha='center',va='bottom',fontsize=9)
+    for xx in np.arange(.5,4.5):b.axvline(xx,color=faint,lw=.6)
+    save(fig,7)
+
 if __name__=='__main__':
-    first();technical();timing();outcomes();pairs();choices()
+    first();technical();timing();outcomes();pairs();choices();contexts()

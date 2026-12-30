@@ -88,7 +88,7 @@ def table(rows,widths):
             c.width=Cm(w)
             c.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.CENTER
             c._tc.get_or_add_tcPr().append(tag('w:shd',fill='214866' if i==0 else ('EAF1F5' if i%2 else 'F8FAFC')))
-            p=c.paragraphs[0];p.style='Table Text';p.alignment=2 if j else 0
+            p=c.paragraphs[0];p.style='Table Text';p.alignment=2 if j and rows[0][0]!="Mechanic" else 0
             f=p.paragraph_format
             f.keep_with_next=i<len(rows)-1;f.keep_together=True
             f.space_before=f.space_after=Pt(3)
@@ -117,6 +117,14 @@ for m,p,label in [('cooperative',0,'No random pass'),('cooperative',.05,'5% pass
     r=pairs[(pairs['mode']==m)&(pairs.p==p)&(pairs.base=='decarbonizer')&(pairs.metric=='target')].iloc[0]
     tab3.append([label]+[f'{a.loc[k,"target"]/100:.2f}%' for k in ('decarbonizer','budget_check')]+[f'{r.difference:.2f}',f'{r.lo:.2f} to {r.hi:.2f}'])
 tabs=[(tab1,[4.9,1.8,1.7,1.7,1.4,1.8,1.8]),(tab2,[3.36,1.93,1.7,1.42,1.74,2.13,2.82]),(tab3,[5.15,2,2.18,2.33,3.44])]
+tab4=[
+    ['Mechanic','Ask the player','What to look for'],
+    ['Budget settlement','Can we buy green gas? Can we pay the next bill?', 'Separates the card price from the running charge and computes the balance.'],
+    ['Cumulative points','If we finish with the same building, why does order matter?', 'Identifies which heating system runs in the first interval.'],
+    ['Installation points','How much does insulation save this round and next round?', 'Subtracts the one-off cost only once and holds the fuel fixed.'],
+    ['Linked measures','What can the battery shift if there is no PV?', 'Identifies the electricity source and checks how much remains after direct use.'],
+    ['Limited offers','What if we defer the only heating card on the table?', 'Explains why the discarded card cannot be assumed to return.']]
+tabs.append((tab4,[3.2,5.55,6.35]))
 first=True
 refs=False
 for line in parts[2:]:
@@ -169,5 +177,5 @@ for line in parts[2:]:
         first=False
 for key,r in list(d.part.rels.items()):
     if r.reltype in [RT.IMAGE,RT.HYPERLINK] and key not in d._element.xml:d.part.drop_rel(key)
-d.save('Renovation_Game_IJSG_Visual.docx')
+d.save('Renovation_Game_IJSG_Context.docx')
 print('abstract',len(parts[1].split()),'body',sum(len(p.split()) for p in parts[2:parts.index('# Acknowledgments')] if p[0].isalpha()))

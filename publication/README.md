@@ -1,10 +1,22 @@
 # IJSG • The Renovation Game
 
-**Stand 30. Dezember 2026.** [Aktuelles Manuskript (PDF)](study_1/Renovation_Game_IJSG_Visual.pdf) · [Word](study_1/Renovation_Game_IJSG_Visual.docx) · [Textquelle](study_1/manuscript.md) · [Protokoll](study_1/protocol.md) · [Supplement und Reproduktion](study_1/README.md) · [Tabelle S1](study_1/Table_S1.csv) · [Hauptergebnisse](study_1/results/summary.csv) · [Gepaarte Vergleiche](study_1/results/paired.csv)
+**Stand 30. Dezember 2026.** [Aktuelles Manuskript (PDF)](study_1/Renovation_Game_IJSG_Context.pdf) · [Word](study_1/Renovation_Game_IJSG_Context.docx) · [Textquelle](study_1/manuscript.md) · [Protokoll](study_1/protocol.md) · [Supplement und Reproduktion](study_1/README.md) · [Tabelle S1](study_1/Table_S1.csv) · [Hauptergebnisse](study_1/results/summary.csv) · [Gepaarte Vergleiche](study_1/results/paired.csv)
 
-Die englische Fassung *From Building-Energy Models to Game Mechanics: The Renovation Game* ist zur Autorenprüfung fertig. Noch nicht bei der Zeitschrift eingereicht. Die ältere DOCX, die Journalvorlage, Modell 1.1.0, Pilot und Website bleiben unverändert. Geändert wurden dieser Index und die neuen Dateien unter study_1/. Das Protokoll wurde nach dem Pilot und vor den Hauptläufen lokal festgehalten. Der Vergleich mit angepassten Stromwerten bei festgehaltenen Aktionen sowie die zwei Gegenbeispiele sind nachträgliche Analysen.
+Die englische Fassung *Computational Playtesting of The Renovation Game: Engineering Fidelity, Strategic Trade-offs and Learning Objectives* ist zur Autorenprüfung fertig. Noch nicht bei der Zeitschrift eingereicht. Die ältere DOCX, die Journalvorlage, Modell 1.1.0, Pilot und Website bleiben unverändert. Geändert wurden dieser Index und die neuen Dateien unter study_1/. Das Protokoll wurde nach dem Pilot und vor den Hauptläufen lokal festgehalten. Der Vergleich mit angepassten Stromwerten bei festgehaltenen Aktionen sowie die zwei Gegenbeispiele sind nachträgliche Analysen.
 
-## Grafische Überarbeitung
+## Aktuelle Fassung · Lernziele und Kontextvergleich
+
+[Abb. 2](study_1/figures/fig2.pdf) · [Abb. 7](study_1/figures/fig7.pdf) · [Kontext-Notebook](study_1/07_context_sensitivity.ipynb) · [Versuchsplan](study_1/context_v1/design.md) · [Ergebnisse](study_1/context_v1/results/summary.csv) · [Aufgaben und Lösungsschlüssel](study_1/context_v1/Renovation_Game_Player_Exercise.pdf)
+
+Das teure grüne Gas ist eine bewusste didaktische Entscheidung. Kaufpreis, laufende Belastung und direkte Emissionspunkte sollen getrennt beurteilt werden. Die Karte und alle zugehörigen Tabellen bleiben unverändert. Lernziele und mögliche Beobachtungen stehen in Tabelle 4. Für den Lernerfolg liegen keine Daten vor.
+
+Die 246.000 bisherigen Spiele bleiben unverändert. Der separate Versuch context_v1 ergänzt 240.000 Starts auf denselben 10.000 kooperativen Stapeln bei p = 0,05. Die 60.000 Referenzspiele werden nur einmal gezählt. Variiert werden jeweils einzeln der anfängliche Wärmeschutz, die Netzintensität, die laufenden Kosten des fossilen Ausgangskessels und das Startbudget. Die Werte sind explorative Annahmen.
+
+Aus study_1 die [Reproduktionsschritte](study_1/README.md#context-experiment) verwenden. Der zweite Lauf reproduzierte Panel und Manifest bytegleich. Die vier Codezellen des Kontext-Notebooks wurden in IPython ausgeführt. Alle 16 Manuskriptseiten und beide Übungsseiten wurden visuell geprüft. Technische Freigabe und Angaben vor Einreichung bleiben offen.
+
+## Grafische Überarbeitung · vorige Fassung
+
+[Vorige PDF](study_1/Renovation_Game_IJSG_Visual.pdf) · [Vorige Word-Datei](study_1/Renovation_Game_IJSG_Visual.docx)
 
 [Redaktionelle Prüfung](study_1/review.md) · [Analyse-Notebook](study_1/06_visual_analysis.ipynb) · [Zusatzabbildungen S1–S6](study_1/Renovation_Game_Visual_Supplement.pdf) · [Vorige Fassung](study_1/Renovation_Game_IJSG.docx)
 

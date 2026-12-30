@@ -1,0 +1,35 @@
+{
+  "version": "context_v1",
+  "model": "1.1.0",
+  "python": "3.13.6",
+  "conditions": [
+    "reference",
+    "protected",
+    "clean_grid",
+    "gas_cost",
+    "tight"
+  ],
+  "policies": [
+    "random",
+    "decarbonizer",
+    "insulator",
+    "electrician",
+    "people_pleaser",
+    "budget_check"
+  ],
+  "seeds": [
+    2100000,
+    2109999
+  ],
+  "p": 0.05,
+  "reference_replays": 60000,
+  "additional_starts": 240000,
+  "inputs": {
+    "context_v1/design.md": "217ed341bd08d9a6ba808247ccf54da3cbb8e55dbd5cbecdb855737c8ff415b0",
+    "context_v1/simulate_contexts.py": "08507fb8898f767267a5bba942e8a7995701bf8bf1dc3f595dfb1bdc7ef4b8df",
+    "results/starts.csv.gz": "f7c5307ab29c5728fd0f9724140ab4bb9262c769abb2c2101b1a02b2d04e0c70",
+    "results/manifest.json": "d2af785c3de78be563649215d37cd181a56d886f518bd47d9faed8da69019617",
+    "run.py": "38834c8bd99d637d4c41147412d34a35ec88f6747f742e62a8457ae2fc3d25d0"
+  },
+  "panel_sha256": "503570fff2d1e30ebbdfcd186e6727431c75ad22ca2f8f2673808d82eed1da43"
+}

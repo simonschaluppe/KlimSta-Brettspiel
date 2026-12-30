@@ -1,6 +1,6 @@
 # The Renovation Game • Supplement to the computational study
 
-Visual revision of release 1, 30 December 2026. All outcomes are simulations. The primary condition is cooperative play at p = 0.05, with twelve fresh cards per round. This study uses the unmodified KlimSta 1.1.0 game. The archived source revision is [e4aece7](https://github.com/simonschaluppe/KlimSta-Brettspiel/tree/e4aece7ea2dd3221d57c9b1fed2a9cb90e23b991). The release contains the model inputs needed to execute the study. The linked repository also contains the manual, historical sources, pilot and template. Use the November print file for gameplay.
+Context extension of release 1, 30 December 2026. All outcomes are simulations. The primary condition is cooperative play at p = 0.05, with twelve fresh cards per round. The original study uses the unmodified KlimSta 1.1.0 game. The exploratory extension isolates four changes in context_v1. The archived source revision is [e4aece7](https://github.com/simonschaluppe/KlimSta-Brettspiel/tree/e4aece7ea2dd3221d57c9b1fed2a9cb90e23b991). The release contains the model inputs needed to execute the study. The linked repository also contains the manual, historical sources, pilot and template. Use the November print file for gameplay.
 
 ## Reproduction
 
@@ -59,7 +59,7 @@ All data tables below are in results. Each starts.csv.gz row is one start, keyed
 | heat.csv, grid.csv, hp.csv, pv.csv | checks.py enumerates the scoring domains. The PV bound is evaluated before the grid floor. Restrict flexible to 0 for the ordinary rule. Combinations are equally enumerated, without frequency weights |
 | diagnostic.csv | exposure.py replays all 13,209 Carbon and Screened carbon completions in the primary condition. Post hoc deltas add to score separately. No actions, budgets or pass decisions change. flex_rounds counts rounds exempt from the PV adjustment |
 | exceptions.csv | exceptions.py replays both policies on the two primary seeds where only Carbon completes. Each row gives the hypothetical immediate settlement after a purchase or a round without purchases. Final balances are repeated within rounds |
-| Figures 1–3 | Archived print material, hp.csv, pv.csv and the AB/BA heat trajectories in timing.csv. The ordinary PV check precedes the grid floor |
+| Figures 1–3 | Archived print material, heat.csv, grid.csv, hp.csv, pv.csv and the AB/BA heat trajectories in timing.csv. The ordinary PV check precedes the grid floor |
 | Figures 4–6 | summary.csv gives the all-start breakdown and score distribution. failures.csv, transitions.csv, categories.csv and cards.csv supply the settlement and purchase panels. Table 2 also uses paired.csv for common finishes vs Random |
 
 ## Visual analysis
@@ -74,7 +74,7 @@ python -B visual_supplement.py
 python -B build.py
 ```
 
-The last step builds Renovation_Game_IJSG_Visual.docx using the parent IJSGtemplate.docx. Figures are supplied as PNGs and PDFs. Print extracts are cached under print_assets. With Git history and Poppler installed, run `sh print_assets.sh` to re-extract the original German board and card from revision 22c02ca. The diagrams identify the prices and markers in English.
+The last step builds Renovation_Game_IJSG_Context.docx using the parent IJSGtemplate.docx. Figures are supplied as PNGs and PDFs. Print extracts are cached under print_assets. With Git history and Poppler installed, run `sh print_assets.sh` to re-extract the original German board and card from revision 22c02ca. The diagrams identify the prices and markers in English.
 
 The following files are in visual_data. No extra starts enter the analysis.
 
@@ -91,3 +91,29 @@ The following files are in visual_data. No extra starts enter the analysis.
 The earlier rule-sensitivity notebooks (02), strategy comparison (04), context analysis (05) and exploratory card notebooks motivated distributions, component breakdowns, availability, prevalence, enrichment and scenario comparisons. Their historical results use different assumptions. S5 shows only conditions actually run in this study. No office-building or alternative carbon scenarios were imported.
 
 The file protocol.md records the plan made after the pilot. Fixed-action rescoring, exception traces, the purchase and failure profiles and the threshold sweep are post hoc. There is no human sample. None of the scoring tables constitute a certified building assessment.
+
+## Context experiment
+
+[Design](context_v1/design.md) · [Notebook](07_context_sensitivity.ipynb) · [Proposed player exercise](context_v1/Renovation_Game_Player_Exercise.pdf)
+
+The comparison revisits the ranking question in notebook 05 using the November game. The panel contains 60,000 verified reference starts and 240,000 additional starts in four settings. Together with the original 246,000 this gives 486,000 distinct simulated starts across conditions. The 10,000 deal identifiers are paired within the cooperative comparisons. Keep the two archives separate or drop context=reference before appending. The intervention changes one condition at a time. No green-gas value is varied.
+
+Run these commands from study_1 in a fresh process. For simulation use CPython 3.13.6 without optimisation. The first two commands verify the panel against the archived gzip file on the same Python and zlib build. Use a new directory each time. The remaining commands use the supplied panel and standard analysis environment. The exercise additionally uses ReportLab 4.4.10 and Matplotlib's DejaVu Sans fonts.
+
+```sh
+python -B context_v1/simulate_contexts.py fresh_context
+python -c "from pathlib import Path as P; assert all((P('fresh_context')/n).read_bytes()==(P('context_v1/results')/n).read_bytes() for n in ('panel.csv.gz','manifest.json'))"
+python -B context_v1/analyze.py
+python -B context_v1/exercise.py
+python -B figures.py
+python -B build.py
+```
+
+| File in context_v1/results | Interpretation |
+|---|---|
+| manifest.json and panel.csv.gz | Input hashes, seeds, conditions, one record per context, policy and seed. bought_gg records any purchase. heat is the active system at termination. A score at failure is incomplete |
+| summary.csv | Figure 7A uses target / starts. Rank one has the highest proportion of solvent finishes below 300. Ties share the lowest numerical rank. Medians use solvent finishes |
+| paired.csv | Figure 7B selects metric=target and base=decarbonizer. Rows with base=reference compare the same rule across contexts. Differences and 95% Monte Carlo intervals use percentage points |
+| outcomes.csv | Reference cross-tabulation by deal for Carbon and Screened carbon. GG and FW indicate failure with green gas and district heating respectively. The 6,328 and 107 newly successful deals in the below_300 column describe the states at failure |
+
+Figure 2B sums four rounds at fixed protection. For the heat pump it subtracts points for the base load of eight units from points for the base load plus the pump. The calculation isolates operating points and does not model four solvent purchases. Table 4 and the two-part exercise are proposals for a feasibility check. There are no participant observations.
