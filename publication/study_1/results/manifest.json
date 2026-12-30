@@ -1,0 +1,62 @@
+{
+  "python": "3.13.6",
+  "model": "1.1.0",
+  "design": [
+    [
+      "cooperative",
+      2100000,
+      10000,
+      0.05
+    ],
+    [
+      "cooperative",
+      2100000,
+      10000,
+      0.0
+    ],
+    [
+      "cooperative",
+      2100000,
+      10000,
+      0.25
+    ],
+    [
+      "cap",
+      2100000,
+      10000,
+      0.05
+    ],
+    [
+      "creative",
+      3100000,
+      500,
+      0.05
+    ],
+    [
+      "expert",
+      4100000,
+      500,
+      0.05
+    ]
+  ],
+  "policies": [
+    "random",
+    "decarbonizer",
+    "insulator",
+    "electrician",
+    "people_pleaser",
+    "budget_check"
+  ],
+  "starts": 246000,
+  "inputs": {
+    "board.json": "5230757f696fd0b62f1b4092ea199112138d2a5b59a88ab5cebf1441908f1981",
+    "cards.csv": "3f61215014fe3b839300052d8ee320b486be5fa30f1aa073ef541d2b1e67bd6d",
+    "game.py": "81d0cd72137c6909dd7e3bd87478b3a292c9e029364c69025aec1943be463d15",
+    "modes.py": "095b9b92e9462d6f7a94d8e2efda4a97bace5945c09fea15d400b6991040d512",
+    "strategies.py": "81ef03bbb1454a536662918130cf173d8bb2b648ef3579d8bc0e9e1137e30570",
+    "sources.json": "14c6ad7aef5537b370d249065b0585324feb7eb2bde2042224fa1f028d31ceae",
+    "protocol.md": "239b6ab554431e6986a59756e4a709b632af78389e9aee4cb32b4e7f646c5e5c",
+    "run.py": "38834c8bd99d637d4c41147412d34a35ec88f6747f742e62a8457ae2fc3d25d0"
+  },
+  "uncompressed_sha256": "4bb333263357b724d07ba95b87413d45954f06758bd036d9b9d7e20de4fcdcd4"
+}
