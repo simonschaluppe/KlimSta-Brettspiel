@@ -1,0 +1,9 @@
+seed,rule,round,played,protection,budget,heating,grid,operating,instant,points_to_date,iso,pace,step
+2100003,horizon,1,insulation_passivehouse_fossil,5,4,84,75,0,40,199,DE,slow,pv
+2100003,horizon,2,wastewater_heat_pump window_repl_plastic,7,5,0,90,0,30,319,DE,slow,pv
+2100003,horizon,3,pv_large district_heating_connection decentralized_comfort_ventilation,8,4,8,28,0,0,355,DE,slow,pv
+2100003,horizon,4,insulation_passivehouse_eco balcony_pv,8,4,8,15,0,-20,358,DE,slow,pv
+2100003,pair,1,window_repl_passivehouse insulation_standard_fossil,6,4,68,75,0,40,183,DE,slow,pv
+2100003,pair,2,pv_medium,6,6,68,45,0,0,296,DE,slow,pv
+2100003,pair,3,district_heating_connection BIPV intensive_roof_greening,6,3,17,22,-5,0,330,DE,slow,pv
+2100003,pair,4,ev_wallboxes,6,7,17,11,-20,0,338,DE,slow,pv
