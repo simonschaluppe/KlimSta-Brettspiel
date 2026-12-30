@@ -1,10 +1,24 @@
 # IJSG • The Renovation Game
 
-**Stand 30. Dezember 2026.** [Aktuelles Manuskript (PDF)](study_1/Renovation_Game_IJSG_Context.pdf) · [Word](study_1/Renovation_Game_IJSG_Context.docx) · [Textquelle](study_1/manuscript.md) · [Protokoll](study_1/protocol.md) · [Supplement und Reproduktion](study_1/README.md) · [Tabelle S1](study_1/Table_S1.csv) · [Hauptergebnisse](study_1/results/summary.csv) · [Gepaarte Vergleiche](study_1/results/paired.csv)
+**Stand 30. Dezember 2026.** [Aktuelles Manuskript (PDF)](study_1/Renovation_Game_IJSG_Heat_Pump.pdf) · [Word](study_1/Renovation_Game_IJSG_Heat_Pump.docx) · [Textquelle](study_1/manuscript.md) · [Protokoll](study_1/protocol.md) · [Supplement und Reproduktion](study_1/README.md) · [Tabelle S1](study_1/Table_S1.csv) · [Hauptergebnisse](study_1/results/summary.csv) · [Gepaarte Vergleiche](study_1/results/paired.csv)
 
 Die englische Fassung *Computational Playtesting of The Renovation Game: Engineering Fidelity, Strategic Trade-offs and Learning Objectives* ist zur Autorenprüfung fertig. Noch nicht bei der Zeitschrift eingereicht. Die ältere DOCX, die Journalvorlage, Modell 1.1.0, Pilot und Website bleiben unverändert. Geändert wurden dieser Index und die neuen Dateien unter study_1/. Das Protokoll wurde nach dem Pilot und vor den Hauptläufen lokal festgehalten. Der Vergleich mit angepassten Stromwerten bei festgehaltenen Aktionen sowie die zwei Gegenbeispiele sind nachträgliche Analysen.
 
-## Aktuelle Fassung · Lernziele und Kontextvergleich
+## Aktuelle Fassung · Wärmepumpe oder Dämmung zuerst?
+
+[Notebook 08](study_1/08_heat_pump_timing.ipynb) · [Abb. 8](study_1/figures/fig8.pdf) · [Versuchsplan](study_1/heat_pump_v1/design.md) · [Kontrollierte Vergleiche](study_1/heat_pump_v1/results/order_summary.csv) · [Strategien](study_1/heat_pump_v1/results/summary.csv) · [Reproduktion](study_1/README.md#heat-pump-timing)
+
+Der neue Abschnitt 2.6 beschreibt den Versuch, Abschnitt 3.7 die Ergebnisse. Im Ausgangsgebäude erzielt der frühere Wärmepumpeneinbau in allen 85 beidseitig finanzierbaren Vergleichen 55–130 Punkte weniger, trotz höheren Strombezugs. Bei anfänglichem Wärmeschutz 4 und einer Dämmung um fünf Stufen kann sich die Reihenfolge umkehren. Die Abbildung zeigt, bei welcher Netzintensität beide Reihenfolgen gleichauf liegen. Die Frage zur Wärmepumpe in Tabelle 4 soll zeigen, ob die Spielenden diesen Zusammenhang erklären können.
+
+Der gesonderte Versuch heat_pump_v1 ergänzt 30.000 Spiele mit drei Kaufregeln sowie 20.000 Spiele mit hypothetischem Aufpreis vor Dämmung. Die 536.000 Starts insgesamt nutzen zum Teil dieselben Kartenstapel. Die zusätzlich konstruierten Reihenfolgen sind darin nicht enthalten. Die Preissensitivität ist keine Änderung des gedruckten Spiels. Der ursprüngliche Versuchsplan, die bisherigen Ergebnisse und die Modellversion 1.1.0 bleiben unverändert.
+
+Für die Übergabe aus study_1 die [Befehle zur Reproduktion](study_1/README.md#heat-pump-timing) verwenden. Die neue Fassung entsteht aus manuscript.md, build.py, figures.py und den Ergebnissen in heat_pump_v1/results. Offene Punkte bleiben die fachliche Bewertung von Vorlauftemperatur, Dimensionierung und Kosten sowie die Frage, wie Spielende die Reihenfolge begründen. Veröffentlichungsfragen bleiben zurückgestellt.
+
+**Prüfung.** Alle 17 Modelltests, der Pilotlauf mit 3.700 Spielen und der Quellenvergleich bestanden. Eine saubere Kopie der vorgemerkten Dateien reproduzierte alle neun Ergebnisdateien des neuen Versuchs nach Dekompression bytegleich, ebenso die PNG-Datei von Abbildung 8. Alle sieben Codezellen des Notebooks liefen in IPython. Für die direkte Ansicht sind die Tabellen und Grafiken eingebettet. Alle 18 Seiten der neuen Fassung wurden nach dem PDF-Export visuell geprüft.
+
+## Vorige Fassung · Lernziele und Kontextvergleich
+
+[Vorige PDF](study_1/Renovation_Game_IJSG_Context.pdf) · [Vorige Word-Datei](study_1/Renovation_Game_IJSG_Context.docx)
 
 [Abb. 2](study_1/figures/fig2.pdf) · [Abb. 7](study_1/figures/fig7.pdf) · [Kontext-Notebook](study_1/07_context_sensitivity.ipynb) · [Versuchsplan](study_1/context_v1/design.md) · [Ergebnisse](study_1/context_v1/results/summary.csv) · [Aufgaben und Lösungsschlüssel](study_1/context_v1/Renovation_Game_Player_Exercise.pdf)
 

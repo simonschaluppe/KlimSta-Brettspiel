@@ -121,6 +121,7 @@ tab4=[
     ['Mechanic','Ask the player','What to look for'],
     ['Budget settlement','Can we buy green gas? Can we pay the next bill?', 'Separates the card price from the running charge and computes the balance.'],
     ['Cumulative points','If we finish with the same building, why does order matter?', 'Identifies which heating system runs in the first interval.'],
+    ['Heat pump timing','When would you insulate first? What changes if the grid is cleaner?', 'Compares the extra electricity points with the gas points left after insulation.'],
     ['Installation points','How much does insulation save this round and next round?', 'Subtracts the one-off cost only once and holds the fuel fixed.'],
     ['Linked measures','What can the battery shift if there is no PV?', 'Identifies the electricity source and checks how much remains after direct use.'],
     ['Limited offers','What if we defer the only heating card on the table?', 'Explains why the discarded card cannot be assumed to return.']]
@@ -177,5 +178,5 @@ for line in parts[2:]:
         first=False
 for key,r in list(d.part.rels.items()):
     if r.reltype in [RT.IMAGE,RT.HYPERLINK] and key not in d._element.xml:d.part.drop_rel(key)
-d.save('Renovation_Game_IJSG_Context.docx')
+d.save('Renovation_Game_IJSG_Heat_Pump.docx')
 print('abstract',len(parts[1].split()),'body',sum(len(p.split()) for p in parts[2:parts.index('# Acknowledgments')] if p[0].isalpha()))

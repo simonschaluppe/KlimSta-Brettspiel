@@ -17,8 +17,8 @@ plt.rcParams.update({'font.size':9.2,'text.color':ink,'axes.labelcolor':ink,'xti
     'axes.spines.top':False,'axes.spines.right':False,'axes.spines.left':False,'axes.spines.bottom':False,
     'axes.titlelocation':'left','axes.titleweight':'bold','axes.titlesize':10.2,'pdf.fonttype':42})
 out=Path('figures')
-out.mkdir(exist_ok=True)
 def save(fig,i):
+    out.mkdir(exist_ok=True)
     fig.savefig(out/f'fig{i}.png',dpi=380,bbox_inches='tight',pad_inches=.05)
     fig.savefig(out/f'fig{i}.pdf',bbox_inches='tight',pad_inches=.05)
     plt.close(fig)
@@ -190,5 +190,81 @@ def contexts():
     for xx in np.arange(.5,4.5):b.axvline(xx,color=faint,lw=.6)
     save(fig,7)
 
+def heat_pumps(write=True):
+    """Figure 8. Separate fixed purchases, continuous scores and expiring hands."""
+    from heat_pump_v1.analyze import RESULTS
+    scores = pd.read_csv(RESULTS/'example_printed.csv').groupby('path').sum(numeric_only=True)
+    stats = pd.read_csv(RESULTS/'summary.csv')
+    grid = pd.read_csv(RESULTS/'grid.csv').query("table == 'printed'")
+    fig = plt.figure(figsize=(7.6, 5.25))
+    a = fig.add_axes([.154,.622,.314,.273])
+    b = fig.add_axes([.624,.622,.362,.273])
+    c = fig.add_axes([.067,.109,.399,.317])
+    d = fig.add_axes([.711,.109,.274,.317])
+    for x, y, title in [(.005,.967,'A   Four-round score'), (.535,.967,'B   Grid intensity at the tie'),
+                        (.005,.458,'C   Points saved by switching first'), (.535,.458,'D   Finishes below 300')]:
+        fig.text(x,y,title,fontsize=10.4,weight='bold')
+
+    order = ['together','early','insulate','pump_only']
+    bars = scores.loc[order]
+    y = np.arange(4)
+    left = np.zeros(4)
+    for col, label, colour in [('grid','Grid',blue), ('heating','Gas',red), ('instant','Installation','#8495A8')]:
+        a.barh(y,bars[col],height=.62,left=left,color=colour,label=label)
+        left = left + bars[col].values
+    for i, v in enumerate(bars.points):
+        a.text(v+5,i,str(v),va='center',weight='bold')
+    a.set(yticks=y,yticklabels=['Together','Pump first','Insulate first','Pump only'],ylim=(3.53,-.53),
+          xlim=(0,275),xticks=[0,100,200],xlabel='Cumulative points')
+    a.grid(axis='x',color=faint)
+    a.legend(loc='lower left',bbox_to_anchor=(-.465,1.008),borderaxespad=0,frameon=False,
+             ncol=3,fontsize=8.8,handlelength=1,handletextpad=.4,columnspacing=1.1)
+
+    m = grid.pivot(index=['cop','gain'],columns='initial',values='crossover_g')
+    colours = LinearSegmentedColormap.from_list('ties',[red,'#F9D8C6','#F2F4F6','#B1DCD3',green])
+    from matplotlib.colors import TwoSlopeNorm
+    b.imshow(m, cmap=colours,norm=TwoSlopeNorm(vmin=65,vcenter=100,vmax=400),aspect='auto')
+    b.set(yticks=range(6),yticklabels=[f'{cop:.1f}    +{gain}' for cop,gain in m.index],
+          xticks=range(5),xlabel='Initial protection level')
+    b.set_xticks(np.arange(.5,4.5),minor=True)
+    b.set_yticks(np.arange(.5,5.5),minor=True)
+    b.tick_params(which='minor',length=0)
+    b.grid(which='minor',color='white',linewidth=1.2)
+    b.axhline(2.5,color='white',lw=2.6)
+    for (i,j),v in np.ndenumerate(m.values):
+        b.text(j,i,f'{v:.0f}',va='center',ha='center',color='white' if v>=335 else ink,fontsize=9.1)
+    fig.text(.534,.917,'COP   Gain',size=8.4)
+    fig.text(.806,.917,'g CO₂e/kWh',ha='center',size=8.8)
+    for i,j in [(0,0),(2,4)]:
+        b.add_patch(Rectangle((j-.475,i-.42),.95,.84,edgecolor=ink,facecolor='none',lw=1.1))
+
+    c.set(xlim=(0,420),ylim=(-92,152),yticks=[-50,0,50,100,150],xticks=[0,100,200,300,400],
+          xlabel='Grid intensity in round 1 (g CO₂e/kWh)')
+    c.grid(axis='y',color=faint)
+    c.axhline(0,color=ink,lw=.9)
+    c.axvline(100,color=muted,lw=1,ls=':')
+    for w,gain,col,ls in [(0,3,green,'-'),(4,5,red,'--')]:
+        r = grid.query('initial==@w and gain==@gain and efficiency==1').iloc[0]
+        x = np.array([0,420])
+        c.plot(x,r.gas-r.extra_units*x/40,ls,color=col,lw=1.9)
+        c.plot(100,r.gas-r.extra_units*100/40,'o',color=col,ms=5)
+    c.text(132,106,'+95   (0 → 3)',color=green,weight='bold',va='center')
+    c.text(118,-68,'−5   (4 → 9)',color=red,weight='bold')
+
+    rates = (100*stats.target/stats.starts).set_axis(stats.label).loc[
+        ['Pump priority','Pump priority (+1)','Pump priority (+2)','Insulation first','Wait one round']]
+    labels = ['Pump priority','With +1 cost','With +2 cost','Insulate first','Wait a round']
+    d.set(yticks=range(5),yticklabels=labels,xticks=[0,50,100],xlim=(0,135),ylim=(4.55,-.55),
+          xlabel='Share of starts (%)')
+    d.grid(axis='x',color=faint)
+    for i,v in enumerate(rates):
+        colour = [green,blue,blue,red,red][i]
+        d.barh(i,v,color=colour,height=.55)
+        d.text(v+3,i,f'{v:.2f}',va='center',weight='bold',fontsize=9)
+    if write:
+        save(fig,8)
+    else:
+        return fig
+
 if __name__=='__main__':
-    first();technical();timing();outcomes();pairs();choices();contexts()
+    first();technical();timing();outcomes();pairs();choices();contexts();heat_pumps()

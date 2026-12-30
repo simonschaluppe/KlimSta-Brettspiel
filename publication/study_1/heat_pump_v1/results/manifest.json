@@ -1,0 +1,53 @@
+{
+  "version": "heat_pump_v1",
+  "model": "1.1.0",
+  "python": "3.13.6",
+  "seeds": [
+    2100000,
+    2109999
+  ],
+  "rules_and_surcharges": [
+    [
+      "early",
+      0
+    ],
+    [
+      "insulate",
+      0
+    ],
+    [
+      "next_round",
+      0
+    ],
+    [
+      "early",
+      1
+    ],
+    [
+      "early",
+      2
+    ]
+  ],
+  "pass_probability": 0,
+  "additional_starts": 50000,
+  "initial_levels": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "constructed_pairs_per_level": 90,
+  "inputs": {
+    "heat_pump_v1/simulate.py": "0a1cefeb46fe00584335b9be8b5f14e44ce6cd4565cb92a72518f507195e815d",
+    "heat_pump_v1/design.md": "ec5afb36ec2827fe01bad9fb26ac60b417ca5630d95d08c6fcad6c6fc80f7c42",
+    "results/manifest.json": "d2af785c3de78be563649215d37cd181a56d886f518bd47d9faed8da69019617"
+  },
+  "uncompressed_sha256": {
+    "deals.csv.gz": "d127e75c1fab42172b064917b1b3b54b82b6d42d1328b73934f5ded7fa289fe0",
+    "example_common.csv": "303683fcb29bc7efa871345fe4fc0797a7dad70036220c9b7611de9316530036",
+    "example_printed.csv": "f0061e1be599478757443ae6a0f5fb96b3cee36744cfa0fa354b06d0a9472fbe",
+    "orders_common.csv": "1d4ecfb4775f72ba1309ac50a5857b8dc0f781d363a6f68c795a18c61b740c10",
+    "orders_printed.csv": "49111c8eafac130b612c4be807607a7c42308a46ba011b243ed3a0b3e51f089d"
+  }
+}

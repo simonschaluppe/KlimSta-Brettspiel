@@ -1,0 +1,17 @@
+path,round,imports,heating,grid,operating,instant,points,cumulative,funds
+together,1,20,0,50,0,20,70,70,4
+together,2,20,0,25,0,0,25,95,7
+together,3,20,0,15,0,0,15,110,10
+together,4,20,0,8,0,0,8,118,13
+early,1,26,0,65,0,0,65,65,4
+early,2,20,0,25,0,20,45,110,6
+early,3,20,0,15,0,0,15,125,9
+early,4,20,0,8,0,0,8,133,12
+insulate,1,8,140,20,0,20,180,180,5
+insulate,2,20,0,25,0,0,25,205,7
+insulate,3,20,0,15,0,0,15,220,10
+insulate,4,20,0,8,0,0,8,228,13
+pump_only,1,26,0,65,0,0,65,65,4
+pump_only,2,26,0,32,0,0,32,97,6
+pump_only,3,26,0,20,0,0,20,117,8
+pump_only,4,26,0,10,0,0,10,127,10
