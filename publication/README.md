@@ -2,6 +2,16 @@
 
 **Stand 30. Dezember 2026.** [Aktuelles Manuskript (PDF)](study_1/Renovation_Game_IJSG_National.pdf) · [Word](study_1/Renovation_Game_IJSG_National.docx) · [Textquelle](study_1/manuscript.md) · [Protokoll](study_1/protocol.md) · [Supplement und Reproduktion](study_1/README.md) · [Tabelle S1](study_1/Table_S1.csv) · [Hauptergebnisse](study_1/results/summary.csv) · [Gepaarte Vergleiche](study_1/results/paired.csv)
 
+## Neue Auswertung · EU-27, noch außerhalb des Manuskripts
+
+[Notebook 10](study_1/10_european_transferability.ipynb) · [Daten, Versuchsplan und Reproduktion](study_1/europe_v1/README.md) · [Karte](study_1/europe_v1/figures/05_map.png) · [Kaufreihenfolge](study_1/europe_v1/figures/03_order.png) · [Strategien](study_1/europe_v1/figures/06_strategies.png) · [Zielvarianten](study_1/europe_v1/figures/07_budgets.png)
+
+Die vier Experimente variieren Stromnetz, Wärmebedarf, PV-Ertrag und Emissionsgrenze. Das Verhältnis der Heizgradtage zu Österreich skaliert den Nutzwärmebedarf einschließlich der von der Wärmepumpe gelieferten Wärme. Die COP-Stufen bleiben in allen Ländern gleich. Für jede Kombination aus Land, Strompfad und Strategie gelten dieselben 10.000 kooperativen Kartenfolgen. Ein getrennter Satz mit 10.000 weiteren Angeboten prüft die Spielziele.
+
+Bei dezentraler Luftwärmepumpe und konventioneller Passivhaussanierung in Runde 2 und 3 wechselt die günstigere Reihenfolge in acht Ländern mit dem Tempo der Stromdekarbonisierung. Im deutschen Beispiel ergibt sich bei gemeinsamem Wärmebedarf ein Vorteil der frühen Pumpe von +4 bzw. −43 Punkten. Die bisherigen Werte der Abbildung 8 beziehen sich weiter auf die gedruckte WP-Tabelle. In Malta genügen im schnellen Pfad 274 Punkte ohne Kauf. Vor einer Übernahme ins Paper sind besonders die sehr niedrigen Wärmebedarfe und die Bedeutung der 300-Punkte-Grenze zu diskutieren.
+
+**Prüfstand 30. Dezember 2026.** Der komplette Neulauf mit 19,44 Mio. Starts einschließlich Kontrollen, 29.160 konstruierten Paarvergleichen und sieben Grafiken reproduzierte alle Ergebnisdateien und Grafiken bytegleich. Die Referenzläufe, Notebook-Prüfung und der bestehende Modell-Audit mit 17 Tests bestanden. Reproduktion ab `publication/study_1` mit `python -B europe_v1/simulate.py`, `python -B europe_v1/check.py` und `python -B europe_v1/figures.py`. Das Manuskript, die Druckfassung, die Website und alle früheren Experimente bleiben unverändert.
+
 ## Aktuelle Fassung · Deutschland und die Spielziele
 
 [Abbildung 8](study_1/figures/fig8.pdf) · [Notebook 09](study_1/09_grid_sensitivity.ipynb) · [Supplement S1–S10](study_1/Renovation_Game_National_Supplement.pdf) · [Versuchsplan](study_1/grid_v2/design.md) · [Reproduktion](study_1/README.md#national-grids-and-targets) · [Spielziele](study_1/grid_v2/results/targets.csv) · [Alle Vergleiche](study_1/grid_v2/results/performance.csv)
