@@ -1,4 +1,33 @@
-# IJSG-Paper fertigstellen
+# IJSG • The Renovation Game
+
+**Stand 30. Dezember 2026.** [Aktuelles Manuskript](study_1/Renovation_Game_IJSG.docx) · [Textquelle](study_1/manuscript.md) · [Protokoll](study_1/protocol.md) · [Supplement und Reproduktion](study_1/README.md) · [Tabelle S1](study_1/Table_S1.csv) · [Hauptergebnisse](study_1/results/summary.csv) · [Gepaarte Vergleiche](study_1/results/paired.csv)
+
+Die englische Fassung *From Building-Energy Models to Game Mechanics: The Renovation Game* ist zur Autorenprüfung fertig. Keine Einreichung und keine Veröffentlichung. Die ältere DOCX, die Journalvorlage, Modell 1.1.0, Pilot und Website bleiben unverändert. Geändert wurden dieser Index und die neuen Dateien unter study_1/. Das Protokoll wurde nach dem Pilot und vor den Hauptläufen lokal festgehalten. Der Vergleich mit angepassten Stromwerten bei festgehaltenen Aktionen sowie die zwei Gegenbeispiele sind nachträgliche Analysen.
+
+## Ergebnisse und Modellentscheidungen
+
+- Kooperative Hauptstudie mit 10.000 gemeinsamen Kartenauslagen je Bedingung, insgesamt 246.000 Starts einschließlich Sensitivitäten und Nebenmodi. Modellstand 1.1.0 aus e4aece7. Die zusätzliche Kaufgrenze ist eine Versuchsbedingung in study_1/run.py.
+- Bei p = 0,05 erreichen mit Budgetprüfung 9.761 statt 3.328 von 10.000 Spielen solvent weniger als 300 Punkte. Auf 3.345 von 3.366 gemeinsam abgeschlossenen Stapeln sind die Punkte gleich. Die [zwei verlorenen Fälle](study_1/results/exceptions.csv) zeigen die Grenze der Einzelprüfung bei Kartenkombinationen.
+- WP-Tabelle mit 180 statt 200 kWh/m²a Ausgangsbedarf. PV- und Speichergutschrift kann die Erzeugung überschreiten. Die [Diagnose](study_1/results/diagnostic.csv) ändert nur die Wertung bei unverändertem Spielverlauf. Eine geänderte Edition benötigt eine eigene Version und erneute Simulation. Keine Aussage über Lernerfolg oder reale CO₂-Entnahme.
+
+## Vor einer Einreichung
+
+1. Autorenschaft und Reihenfolge bestätigen. Im Entwurf stehen Simon Schneider und Thomas Verweyen sowie ein ungültiger Platzhalter. Die Revision nennt die beiden belegten Namen. Affiliationen, Kontakt der korrespondierenden Person und individuelle Beiträge sind noch zu bestätigen. Das Impressum belegt die Rollen beim Spiel, nicht automatisch beim Artikel.
+2. Förderung von KlimSta durch Stadt Wien, MA 23, gegen die vorgeschriebene Formulierung prüfen. Angaben zu Interessenkonflikten, Rechten an Vorlage, Karten und Daten sowie Umfang der KI-Offenlegung von allen Beteiligten bestätigen lassen. Die Revision enthält die dokumentierte Projektförderung und eine Angabe zur KI-Nutzung. Es wurde keine Erklärung über fehlende Interessenkonflikte vorweggenommen.
+3. [Aktuelle Einreichungsseite](https://journal.seriousgamessociety.org/index.php/IJSG/about/submissions) auf Anonymisierung, Dateiformate und aktuelle Vorgaben prüfen. Sie war nicht vollständig abrufbar. Grundlage waren die [publizierten Hinweise](https://journal.seriousgamessociety.org/index.php/IJSG/announcement/view/4) und die hinterlegte Vorlage. Das Dokument mit Namen und öffentlichen Quelllinks ist nicht anonymisiert. Die technische Zuordnung von Netto- und Bruttofläche sowie die Interpretation der Gutschriften fachlich freigeben.
+4. Archivierung des Supplements und Freigabe zur Einreichung gesondert entscheiden. Originaldateien und historische Daten nicht mit den Hauptläufen mischen.
+
+## Prüfung und Übergabe
+
+Der vollständige Pilotabgleich mit CPython 3.13.6 und den Abhängigkeiten aus requirements-audit.txt lief erfolgreich. 17 Tests, 3.700 reproduzierte Pilotspiele und der Quellenvergleich mit acht historischen Hashes und November-Anleitung bestanden. Ein sauberer Checkout reproduzierte die 246.000 Hauptspiele und alle zugehörigen Tabellen bytegleich. Die nachträglichen Einzelprotokolle wurden separat erneut erzeugt und mit compare.py geprüft. Alle zwölf gerenderten Manuskriptseiten wurden visuell geprüft.
+
+Im Repo-Stamm zuerst `python publication/verify.py --replay --audit` ausführen. Für Hauptlauf, Diagnosen, Auswertung und Dateivergleich die [Befehle im Supplement](study_1/README.md) verwenden. In study_1 erzeugen `python figures.py`, `python cards_en.py` und `python build.py` die vier Abbildungen, Tabelle S1 und das DOCX. Die Zwischenausgaben von LibreOffice und erneute Laufverzeichnisse gehören nicht in Git.
+
+---
+
+## Archivierter Übergabestand vom 23. Dezember 2026
+
+Die folgende Checkliste dokumentiert den damaligen Stand. Für die aktuelle Fassung gilt der Abschnitt darüber.
 
 **Stand nach dem Piloten, 23. Dezember 2026.** Das Manuskript beschreibt ältere Simulationen. Modell 1.1.0 und Pilot sind reproduziert. Hauptstudie, neue Tabellen und finale Manuskriptfassung sind offen. Die **kooperative Variante ist die Hauptanalyse**. Kreativ- und Expertenmodus dienen dem Vergleich.
 

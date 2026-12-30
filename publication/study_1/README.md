@@ -1,0 +1,64 @@
+# The Renovation Game • Supplement to the computational study
+
+Release 1, 30 December 2026. All outcomes are simulations. The primary condition is cooperative play at p = 0.05, with twelve fresh cards per round. This study uses the unmodified KlimSta 1.1.0 game. The archived source revision is [e4aece7](https://github.com/simonschaluppe/KlimSta-Brettspiel/tree/e4aece7ea2dd3221d57c9b1fed2a9cb90e23b991). The release contains the model inputs needed to execute the study. The linked repository also contains the manual, historical sources, pilot and template. Use the November print file for gameplay.
+
+## Reproduction
+
+From the extracted archive, work in study_1 with its sibling directory klimsta_v1_1_0 intact. In the repository both are under publication. CPython 3.13.6 is required for the frozen run. Replaying a game, running the main simulation, tracing exceptions and making technical checks require only the standard library. Run without Python optimisation so assertions remain enabled. The fresh output directory must not already exist.
+
+```sh
+cd study_1
+python -B run.py fresh
+python -B checks.py fresh
+python -B exposure.py fresh
+python -B exceptions.py fresh
+python -B analyze.py fresh
+python -B compare.py fresh
+```
+
+For analyze.py use pandas and NumPy (tested with pandas 2.2.3 and NumPy 2.3.5 on Python 3.12.16). That interpreter can also run compare.py, figures.py (Matplotlib 3.10.8), cards_en.py and build.py (python-docx 1.2.0). The latter three regenerate the figures, Table S1 and the manuscript in place from the archived results. Building the Word manuscript additionally requires IJSGtemplate.docx in the parent folder, available from the source revision. An alternative is to copy the study_1 directory beside the model in a checkout of that revision. Study identifiers, seeds and the uncompressed CSV checksum are in results/manifest.json. Run commands with LF text files. For an individual main trajectory use the following from the study directory.
+
+```python
+from run import simulate
+for r in simulate(2104465, 'decarbonizer', .05).rounds:
+    print(r['played'], r['emissions'], r['income'], r['budget'])
+```
+
+## Input provenance and units
+
+Supplementary Table S1 (Table_S1.csv) retains the original ID, German name, slot, print page and position, and September workbook row for every card. English labels and the flexible charging exception are added for reading. A leading asterisk on a slot permits multiple cards. The other slots allow one current card apiece. Empty conditions mean no restriction. requires_any is an OR list, excludes is a list of incompatible active IDs and min_ws is the minimum protection level. See the model input cards.csv for machine use.
+
+| Variable | Unit and interpretation |
+|---|---|
+| cost, instant | Budget paid once and signed installation points charged once, even on replacement |
+| ws, efficiency | Thermal protection 0–9 and heat-pump efficiency 0–5, with a working pump at 1–5 |
+| demand, pv, storage | Changes to load, production and flexibility markers, each bounded at 0–9 |
+| satisfaction, operating | Satisfaction contributes its level to each budget settlement. Operating contributes 5 × (level − 9) points every round |
+| heat | Empty preserves supply. Gas, BIO, FW, GG and WP denote fossil gas, biomass, district heating, green gas and heat pump in board array order |
+
+The source manifest in klimsta_v1_1_0 identifies the exact rulebook and workbook by digest. The workbook is Versionen/brettspiel-sept-final/game_data.xlsx at 22c02ca. The following crosswalk distinguishes design assumptions from independent calculations.
+
+| Mechanism | Workbook location | Reference and boundary | Game lookup or action |
+|---|---|---|---|
+| Heat | Board Heiztabelle SP, rows 2–11. Mapping RealwerteSpielwerte rows 2–4 and 11 | Five years × (200 − 20w) × scenario factor, nominal kg CO₂e/m² | heating_vp. Standard insulation, measures row 48, adds three steps and 20 installation points |
+| Heat pump | Board WP Netzbezug B2:H11, mapping rows 7 and 30–34 | Compare (200 − 20w)/(5 COP) with the sheet’s (180 − 20w)/(5 COP). COP is 2, 2.5, 3.333, 4.54545 or 6.66 | hp_grid. Measures rows 68 and 25 each add one efficiency level. The radiator requires w ≥ 3 |
+| PV and storage | Mapping rows 8–10, measures rows 30 and 13, Board BaseValues | Small PV and battery each map 10 nominal units per m² to two marker steps. A PV-only shift cannot exceed remaining generation. Storage is an effective credit, without a physical dispatch model | production_grid and storage_grid. Flexible management lifts the PV cap. The grid floor always applies |
+| Grid | Netzbezug Impact rows 2–37 and mapping rows 13–16 | 5 kWh/m² annually per unit × 5 years × scenario factor | grid_vp by round and non-negative import level |
+| Budget and credits | Board Heiztabelle Budget, Netzbezug Impact, Board BaseValues | Use printed entries. No empirical cost, product LCA or floor-area conversion is inferred | heating_budget, grid_budget, satisfaction_budget, operating_vp |
+
+## Outputs and interpretation
+
+All data tables below are in results. Each starts.csv.gz row is one start, keyed by mode, p, policy and seed. cap means cooperative with at most one purchase per round. The labels random, insulator, electrician, people_pleaser, decarbonizer and budget_check correspond to Random, Protection, Grid, Satisfaction, Carbon and Screened carbon. A failed game's score_to_stop and its four additive components describe only the path up to termination. Filter complete = 1 for a final score. Target additionally requires score_to_stop < 300.
+
+| Output | Source, filter and use |
+|---|---|
+| summary.csv | analyze.py groups starts by condition. Mean, quartiles and median use completed scores, quartiles linearly interpolated. Counts and mean purchases use all starts. Table 2 uses cooperative p = 0.05 |
+| paired.csv | analyze.py aligns cooperative policy and base by seed. Difference is policy minus base. Binary results are in percentage points over all starts. Score rows use common completions. Higher and lower are numerical directions. Table 3 uses the target rows comparing budget_check with decarbonizer and rates from summary.csv |
+| negative.csv | analyze.py filters completed scores below zero. Installation credit is the net sum over all purchases. Columns describe component signs and means |
+| timing.csv | checks.py uses legal hands and six controlled schedules per pair. Table 1 selects round 4 cumulative scores. AB and BA are sequential, both means simultaneous. Pump schedules have an identical round 1. All remaining decisions are skipped |
+| heat.csv, grid.csv, hp.csv, pv.csv | checks.py enumerates the scoring domains. The PV bound is evaluated before the grid floor. Restrict flexible to 0 for the ordinary rule. Combinations are equally enumerated, without frequency weights |
+| diagnostic.csv | exposure.py replays all 13,209 Carbon and Screened carbon completions in the primary condition. Post hoc deltas add to score separately. No actions, budgets or pass decisions change. flex_rounds counts rounds exempt from the PV adjustment |
+| exceptions.csv | exceptions.py replays both policies on the two primary seeds where only Carbon completes. Each row gives the hypothetical immediate settlement after a purchase or a round without purchases. Final balances are repeated within rounds |
+| Figures 1–4 | figures.py renders the cooperative rules and two initial moves in figures/fig1.png and fig2.png. Check the latter against timing.csv, pair heat or pv, case A, round 1. Figure 3 uses pair heat, cases AB and BA. Figure 4 uses the Table 2 groups, partitioned into below 300, other completions and failures. The Word tables are populated in build.py |
+
+The file protocol.md records the plan made after the pilot. The fixed-action rescoring and the exception traces were added after seeing results. There is no human sample. None of the scoring tables constitute a certified building assessment.
