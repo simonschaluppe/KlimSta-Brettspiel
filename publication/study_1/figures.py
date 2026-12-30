@@ -225,7 +225,7 @@ def choices():
         for j,v in enumerate(gas[key]*100):b.text(v+.7,j+dy,f'{v:.2f}',va='center',color=col,fontsize=8.4,weight='bold')
     b.set(xlim=(0,76),ylim=(2.49,-.49),yticks=range(3),yticklabels=short[:3],xticks=[])
     b.legend(loc='lower right',fontsize=8.5,frameon=False,handlelength=1.2)
-    save(fig,6)
+    return fig
 def contexts():
     src=Path('context_v1/results')
     summary=pd.read_csv(src/'summary.csv')
@@ -254,7 +254,7 @@ def contexts():
     save(fig,7)
 
 def heat_pumps(write=True):
-    """Figure 8. Separate fixed purchases, continuous scores and expiring hands."""
+    """Supplement S8. Separate fixed purchases, continuous scores and expiring hands."""
     from heat_pump_v1.analyze import RESULTS
     scores = pd.read_csv(RESULTS/'example_printed.csv').groupby('path').sum(numeric_only=True)
     stats = pd.read_csv(RESULTS/'summary.csv')
@@ -298,20 +298,20 @@ def heat_pumps(write=True):
         b.text(j,i,f'{v:.0f}',va='center',ha='center',color='white' if v>=335 else ink,fontsize=9.1)
     fig.text(.534,.917,'COP   Gain',size=8.4)
     fig.text(.806,.917,'g CO₂e/kWh',ha='center',size=8.8)
-    for i,j in [(0,0),(2,4)]:
+    for i,j in [(2,0),(2,4)]:
         b.add_patch(Rectangle((j-.475,i-.42),.95,.84,edgecolor=ink,facecolor='none',lw=1.1))
 
-    c.set(xlim=(0,420),ylim=(-92,152),yticks=[-50,0,50,100,150],xticks=[0,100,200,300,400],
+    c.set(xlim=(0,420),ylim=(-100,123),yticks=[-50,0,50,100],xticks=[0,100,200,300,400],
           xlabel='Grid intensity in round 1 (g CO₂e/kWh)')
     c.grid(axis='y',color=faint)
     c.axhline(0,color=ink,lw=.9)
     c.axvline(100,color=muted,lw=1,ls=':')
-    for w,gain,col,ls in [(0,3,green,'-'),(4,5,red,'--')]:
+    for w,gain,col,ls in [(0,5,green,'-'),(4,5,red,'--')]:
         r = grid.query('initial==@w and gain==@gain and efficiency==1').iloc[0]
         x = np.array([0,420])
         c.plot(x,r.gas-r.extra_units*x/40,ls,color=col,lw=1.9)
         c.plot(100,r.gas-r.extra_units*100/40,'o',color=col,ms=5)
-    c.text(132,106,'+95   (0 → 3)',color=green,weight='bold',va='center')
+    c.text(132,69,'+55   (0 → 5)',color=green,weight='bold',va='center')
     c.text(118,-68,'−5   (4 → 9)',color=red,weight='bold')
 
     rates = (100*stats.target/stats.starts).set_axis(stats.label).loc[
@@ -325,9 +325,102 @@ def heat_pumps(write=True):
         d.barh(i,v,color=colour,height=.55)
         d.text(v+3,i,f'{v:.2f}',va='center',weight='bold',fontsize=9)
     if write:
+        save(fig,'S8')
+    else:
+        return fig
+
+def gas():
+    """Figure 6. Reconcile the green-gas budget and the two sampling denominators."""
+    import json
+    board = json.loads(Path('../klimsta_v1_1_0/board.json').read_text())
+    card = pd.read_csv('Table_S1.csv').set_index('id').loc['green_gas']
+    amounts = [board['start_budget'], -card.cost, board['heating_budget'][3][0],
+               board['grid_budget'][8], board['satisfaction_budget'][3]]
+    assert amounts == [3,-2,-18,-1,3]
+    fig = plt.figure(figsize=(7.35,2.24))
+    a = fig.add_axes([.005,.19,.455,.655])
+    b = fig.add_axes([.634,.19,.361,.655])
+    fig.text(.005,.93,'A   Green gas alone in round one',weight='bold',size=10.4)
+    fig.text(.515,.93,'B   Green gas bought at any time',weight='bold',size=10.4)
+    a.axhline(0,lw=.8,color=muted)
+    end = np.cumsum(amounts)
+    for i,(v,start) in enumerate(zip(amounts+[end[-1]], [0,*end[:-1],0])):
+        col = ink if i in (0,5) else red if v<0 else green
+        a.bar(i,v,bottom=start,width=.63,color=col)
+        if i<5:
+            a.plot([i+.315,i+.685],[end[i]]*2,ls=':',lw=1,color=muted)
+        sign = '+' if i and v>0 else ''
+        a.text(i,start+v/2 if abs(v)>6 else (min(start,start+v)-(3 if i==1 else 2) if v<0 else max(start,start+v)+2),
+               sign+str(v).replace('-','−'),ha='center',va='center',weight='bold',
+               color='white' if abs(v)>6 else col)
+    a.set(yticks=[],xticks=range(6),xticklabels=['Start','Card','Heat','Grid','Users','End'],ylim=(-21,7))
+    a.tick_params(labelsize=8.7)
+    a.text(.5,-.29,'Budget units',transform=a.transAxes,ha='center',color=muted)
+    data = pd.read_csv(V/'cards.csv').query("id=='green_gas'").set_index('policy').loc[policies[:3]]
+    for key,label,col,dy in [('occurrence','All starts',blue,-.17),('occurrence_finished','Completions',red,.17)]:
+        b.barh(np.arange(3)+dy,data[key]*100,color=col,height=.29,label=label)
+        for j,v in enumerate(data[key]*100):
+            b.text(v+1.6,j+dy,f'{v:.2f}%',va='center',color=col,fontsize=8.6,weight='bold')
+    b.set(xlim=(0,89),ylim=(2.49,-.49),yticks=range(3),yticklabels=short[:3],xticks=[])
+    b.legend(loc='upper right',bbox_to_anchor=(1.03,-.028),fontsize=8.9,ncol=2,frameon=False,handlelength=1.1)
+    save(fig,6)
+
+
+def electricity(write=True):
+    """Figure 8. Pair adjacent rounds and keep card identities fixed within a reversal."""
+    src = Path(__file__).resolve().parent/'grid_v1/results'
+    factors = pd.read_csv(src/'lookup.csv').pivot(index='path',columns='round',values='intensity')
+    paths = ['board','AT_fast','AT_slow','PL_fast','PL_slow']
+    labels = ['Printed','AT · fast','AT · slow','PL · fast','PL · slow']
+    data = pd.read_csv(src/'orders.csv')
+    valid = data[(data.second==data['first']+1)&data.demand.eq('printed')].dropna(subset=['saved'])
+    pair = "pump=='decentralized_air_source_heat_pump' and insulation=='insulation_passivehouse_fossil'"
+    delta = valid.query(pair).pivot(index='path',columns='first',values='saved').loc[paths]
+    initial = pd.read_csv(src.parents[1]/'heat_pump_v1/results/orders_printed.csv').query(pair+' and first_round==1')
+    freq = valid.groupby('path').saved.agg(['count',lambda x:(x>0).sum(),lambda x:(x<0).sum()]).loc[paths]
+    assert (freq['count']==85).all() and (freq.iloc[:,1]+freq.iloc[:,2]==85).all()
+    fig=plt.figure(figsize=(7.42,4.76))
+    for x,y,title in [(.008,.965,'A   Grid intensity (g CO₂e/kWh)'),(.525,.965,'B   Points saved by fitting the pump first'),
+                      (.008,.461,'C   Same cards on the printed grid'),(.525,.461,'D   Lower score across 85 comparisons')]:
+        fig.text(x,y,title,fontsize=10.15,weight='bold')
+    a=fig.add_axes([.108,.591,.36,.299])
+    matrix(a,factors.loc[paths].values,['R1','R2','R3','R4'],labels,lambda n:str(int(n)),
+           colors=LinearSegmentedColormap.from_list('grid',['#eef3f8','#96b6cf','#20517b']),hi=640,fs=9.35)
+    b=fig.add_axes([.528,.591,.464,.299])
+    b.set(ylim=(4.5,-.5),xlim=(-.5,2.5),yticks=[],xticks=[0,1,2],xticklabels=['R1 → R2','R2 → R3','R3 → R4'])
+    b.xaxis.tick_top()
+    for (i,j),v in np.ndenumerate(delta.values):
+        colour = green if v>0 else red
+        b.add_patch(Rectangle((j-.5,i-.5),1,1,facecolor=colour,alpha=.07+.24*abs(v)/183,
+                              edgecolor='white',linewidth=1.7))
+        b.text(j,i,f'{v:+.0f}'.replace('-','−'),va='center',ha='center',weight='bold',color='#00524C' if v>0 else '#89320D')
+    fig.text(.009,.536,'R1 → R2 means one purchase per round.',size=8.8,color=muted)
+    fig.text(.529,.536,'+   Pump first',color=green,weight='bold',size=9.2)
+    fig.text(.751,.536,'−   Insulation first',color=red,weight='bold',size=9.2)
+    c=fig.add_axes([.073,.115,.39,.255])
+    for key,col,offset,name in [('pump_first',green,-10,'Pump first'),('insulation_first',red,9,'Insulation first')]:
+        c.plot(initial.initial,initial[key],marker='o' if key=='pump_first' else 's',lw=1.8,color=col,ms=4.2,label=name)
+        for x,v in zip(initial.initial,initial[key]):
+            c.text(x,v+offset*(1 if x!=4 else -1.28),f'{v:.0f}',color=col,weight='bold',va='center',ha='center',size=8.7)
+    c.set(xlim=(-.25,4.25),ylim=(78,217),yticks=[100,150,200],xticks=range(5),xlabel='Starting protection')
+    c.grid(axis='y',color=faint)
+    fig.text(.008,.406,'Four-round totals for purchases in R1 and R2',size=8.8,color=muted)
+    d=fig.add_axes([.632,.105,.36,.269])
+    for i,(_,pump,ins) in enumerate(freq.values):
+        d.barh(i,pump,height=.7,color=green)
+        d.barh(i,ins,left=pump,height=.7,color=red)
+        for count,start in [(pump,0),(ins,pump)]:
+            if count:
+                d.text(start+count/2,i,str(count),weight='bold',color='white',size=9.1,va='center',ha='center')
+    d.set(yticks=range(5),yticklabels=labels,xticks=[],xlim=(0,85),ylim=(4.5,-.5))
+    fig.text(.526,.406,'All card pairs and consecutive purchase rounds',size=8.8,color=muted)
+    d.legend([Rectangle((0,0),1,1,color=c) for c in [green,red]],['Pump first','Insulation first'],
+             ncol=2,frameon=False,loc='upper right',bbox_to_anchor=(1.04,-.05),handlelength=1,fontsize=9.25)
+    if write:
         save(fig,8)
     else:
         return fig
 
+
 if __name__=='__main__':
-    first();technical();timing();outcomes();pairs();choices();contexts();heat_pumps()
+    first();technical();timing();outcomes();pairs();gas();contexts();electricity()

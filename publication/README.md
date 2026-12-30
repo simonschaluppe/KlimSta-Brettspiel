@@ -1,16 +1,32 @@
 # IJSG • The Renovation Game
 
-**Stand 30. Dezember 2026.** [Aktuelles Manuskript (PDF)](study_1/Renovation_Game_IJSG_Heat_Pump.pdf) · [Word](study_1/Renovation_Game_IJSG_Heat_Pump.docx) · [Textquelle](study_1/manuscript.md) · [Protokoll](study_1/protocol.md) · [Supplement und Reproduktion](study_1/README.md) · [Tabelle S1](study_1/Table_S1.csv) · [Hauptergebnisse](study_1/results/summary.csv) · [Gepaarte Vergleiche](study_1/results/paired.csv)
+**Stand 30. Dezember 2026.** [Aktuelles Manuskript (PDF)](study_1/Renovation_Game_IJSG_Grid.pdf) · [Word](study_1/Renovation_Game_IJSG_Grid.docx) · [Textquelle](study_1/manuscript.md) · [Protokoll](study_1/protocol.md) · [Supplement und Reproduktion](study_1/README.md) · [Tabelle S1](study_1/Table_S1.csv) · [Hauptergebnisse](study_1/results/summary.csv) · [Gepaarte Vergleiche](study_1/results/paired.csv)
 
-Die englische Fassung *Computational Playtesting of The Renovation Game: Engineering Fidelity, Strategic Trade-offs and Learning Objectives* ist zur Autorenprüfung fertig. Noch nicht bei der Zeitschrift eingereicht. Die ältere DOCX, die Journalvorlage, Modell 1.1.0, Pilot und Website bleiben unverändert. Geändert wurden dieser Index und die neuen Dateien unter study_1/. Das Protokoll wurde nach dem Pilot und vor den Hauptläufen lokal festgehalten. Der Vergleich mit angepassten Stromwerten bei festgehaltenen Aktionen sowie die zwei Gegenbeispiele sind nachträgliche Analysen.
+## Aktuelle Fassung · Stromnetz und Kaufreihenfolge
 
-## Aktuelle Fassung · Wärmepumpe oder Dämmung zuerst?
+*What Does The Renovation Game Reward? A Computational Playtest* liegt zur Autorenprüfung vor. Die 16 Seiten verknüpfen die Literatur zu Lernzielen, automatisierten Spieltests und Lernerfolg mit drei konkreten Entscheidungen. Abbildung 6 erklärt die beabsichtigte Kostenfalle von grünem Gas. Tabelle 4 leitet aus den Tests mögliche Änderungen ab. Kartenhäufigkeiten, Spielmodi und Aufpreise stehen im [Supplement S1–S9](study_1/Renovation_Game_Supplement.pdf). Abbildung 1 enthält den kommentierten Wertungsbogen.
+
+[Notebook 09](study_1/09_grid_sensitivity.ipynb) · [Abbildung 8](study_1/figures/fig8.pdf) · [A4-Beiblatt](study_1/grid_v1/Grid_Scenarios.pdf) · [Annahmen und Datenquelle](study_1/grid_v1/design.md) · [Vergleiche bei festen Karten](study_1/grid_v1/results/orders.csv) · [Alle Karten](study_1/grid_v1/results/full_summary.csv) · [Reproduktion](study_1/README.md#electricity-system)
+
+Die vier Strompfade kombinieren die EU-Werte für Österreich und Polen aus 2023 mit zwei angenommenen Abnahmen. Die Emissionspunkte ändern sich, der Strompreis bleibt gleich. Das gedruckte Spiel mit 100, 50, 30 und 15 g CO₂e/kWh bleibt als eigene Referenz erhalten. Die Werte für Folgeperioden sind Szenarien. Die Länderwerte enthalten auch Vorketten, die vereinfachten direkten Heizfaktoren haben eine andere Bilanzgrenze.
+
+Abbildung 8 hält Wärmepumpe und Dämmung (+5) konstant. Bei Wärmeschutz null gewinnt die frühere Pumpe auf dem Originalbrett in allen 85 finanzierbaren Paaren. Bei hohem Startwert und langsamer Abnahme gewinnt sie in sechs. Die volle Strategie mit Budgetprüfung unterschreitet dort 300 Punkte in 6,10 % der Starts bei 91,69 % zahlungsfähigen Abschlüssen. Bei wechselnden Angeboten beruhen die 19,89 Prozentpunkte Differenz auf dem Originalbrett ausschließlich auf Partien mit unterschiedlichen gekauften Karten.
+
+Der eigenständige Versuch grid_v1 ergänzt 80.000 Starts auf denselben 10.000 Austeilungen. Insgesamt sind es 616.000 Starts. Die 30.000 Neubewertungen, 20.000 Kontrollwiederholungen und konstruierten Kartenvergleiche zählen nicht zusätzlich. Die ursprüngliche Studie und das eingefrorene Modell 1.1.0 bleiben unverändert.
+
+**Prüfung und Übergabe.** Alle 17 Modelltests, der Pilot mit 3.700 Starts, die Quellenprüfung und die Wärmepumpenchecks bestanden. Der neue Versuch reproduzierte alle sieben Ergebnisdateien bytegleich. Die sieben Codezellen von Notebook 08 und sechs von Notebook 09 liefen in IPython. Word, Manuskript-PDF, Supplement und Beiblatt wurden erzeugt und die PDF-Seiten visuell geprüft. Die Befehle stehen im [Reproduktionsabschnitt](study_1/README.md#electricity-system).
+
+**Offen.** Die Validierung mit Spielenden ist zurückgestellt. Vor einer Übernahme der neuen Tabellen ins Spiel sollte das Team das Ziel je Netzpfad und die Bilanzgrenzen prüfen. Autorenangaben, Abbildungsrechte, Veröffentlichungsform und die formalen Einreichungsschritte bleiben ungeklärt. Keine Änderung der Sichtbarkeit des Repositorys und keine Journaleinreichung.
+
+## Vorige Fassung · Wärmepumpe oder Dämmung zuerst?
+
+[Vorige PDF](study_1/Renovation_Game_IJSG_Heat_Pump.pdf) · [Vorige Word-Datei](study_1/Renovation_Game_IJSG_Heat_Pump.docx)
 
 [Abb. 1 mit Wertungsbogen](study_1/figures/fig1.pdf) zeigt den Gebäudeplan, die Standardsanierung und vier Ablesestellen auf dem Wertungsbogen. Das Beispiel mit Gasheizung ergibt in Runde eins 180 Punkte und fünf verbleibende Budgeteinheiten. Die gekürzten Erläuterungen in Abschnitt 2.1 und 2.2 halten den Umfang bei 18 Seiten. Die Regeln und Simulationen blieben unverändert.
 
 Der neue Druckauszug liegt in study_1/print_assets/scoring.png. Aus study_1 erzeugen `sh print_assets.sh` und `python -B -c "from figures import first; first()"` die Druckauszüge und Abbildung 1. Anschließend die [Manuskriptfassung erzeugen](study_1/README.md#heat-pump-timing). Die drei Druckauszüge ließen sich bytegleich reproduzieren. Modelltests, Pilot, Quellenabgleich und die Wärmepumpenprüfung bestanden. Alle umbrochenen Seiten wurden nach dem PDF-Export geprüft. Die noch offene Abbildungsfreigabe muss auch den Wertungsbogen einschließen.
 
-[Notebook 08](study_1/08_heat_pump_timing.ipynb) · [Abb. 8](study_1/figures/fig8.pdf) · [Versuchsplan](study_1/heat_pump_v1/design.md) · [Kontrollierte Vergleiche](study_1/heat_pump_v1/results/order_summary.csv) · [Strategien](study_1/heat_pump_v1/results/summary.csv) · [Reproduktion](study_1/README.md#heat-pump-timing)
+[Notebook 08](study_1/08_heat_pump_timing.ipynb) · [damalige Abb. 8](study_1/Renovation_Game_IJSG_Heat_Pump.pdf) · [Versuchsplan](study_1/heat_pump_v1/design.md) · [Kontrollierte Vergleiche](study_1/heat_pump_v1/results/order_summary.csv) · [Strategien](study_1/heat_pump_v1/results/summary.csv) · [Reproduktion](study_1/README.md#heat-pump-timing)
 
 Der neue Abschnitt 2.6 beschreibt den Versuch, Abschnitt 3.7 die Ergebnisse. Im Ausgangsgebäude erzielt der frühere Wärmepumpeneinbau in allen 85 beidseitig finanzierbaren Vergleichen 55–130 Punkte weniger, trotz höheren Strombezugs. Bei anfänglichem Wärmeschutz 4 und einer Dämmung um fünf Stufen kann sich die Reihenfolge umkehren. Die Abbildung zeigt, bei welcher Netzintensität beide Reihenfolgen gleichauf liegen. Die Frage zur Wärmepumpe in Tabelle 4 soll zeigen, ob die Spielenden diesen Zusammenhang erklären können.
 
@@ -20,7 +36,7 @@ Für die Übergabe aus study_1 die [Befehle zur Reproduktion](study_1/README.md#
 
 **Prüfung.** Alle 17 Modelltests, der Pilotlauf mit 3.700 Spielen und der Quellenvergleich bestanden. Eine saubere Kopie der vorgemerkten Dateien reproduzierte alle neun Ergebnisdateien des neuen Versuchs nach Dekompression bytegleich, ebenso die PNG-Datei von Abbildung 8. Alle sieben Codezellen des Notebooks liefen in IPython. Für die direkte Ansicht sind die Tabellen und Grafiken eingebettet. Alle 18 Seiten der neuen Fassung wurden nach dem PDF-Export visuell geprüft.
 
-## Vorige Fassung · Lernziele und Kontextvergleich
+## Frühere Fassung · Lernziele und Kontextvergleich
 
 [Vorige PDF](study_1/Renovation_Game_IJSG_Context.pdf) · [Vorige Word-Datei](study_1/Renovation_Game_IJSG_Context.docx)
 

@@ -1,8 +1,8 @@
 # The Renovation Game • Supplement to the computational study
 
-Heat-pump extension of release 1, 30 December 2026. [Manuscript](Renovation_Game_IJSG_Heat_Pump.pdf) · [Word](Renovation_Game_IJSG_Heat_Pump.docx) · [Notebook 08](08_heat_pump_timing.ipynb) · [Figure 8](figures/fig8.pdf)
+Electricity scenarios for release 1, 30 December 2026. [Manuscript](Renovation_Game_IJSG_Grid.pdf) · [Word](Renovation_Game_IJSG_Grid.docx) · [Notebook 09](09_grid_sensitivity.ipynb) · [Supplement S1–S9](Renovation_Game_Supplement.pdf) · [Grid sheet](grid_v1/Grid_Scenarios.pdf) · [Figure 8](figures/fig8.pdf)
 
-All outcomes are simulations. The primary condition is cooperative play at p = 0.05, with twelve fresh cards per round. The original study uses the unmodified KlimSta 1.1.0 game. Separate exploratory extensions examine four contexts in context_v1 and heat-pump timing in heat_pump_v1. The archived source revision is [e4aece7](https://github.com/simonschaluppe/KlimSta-Brettspiel/tree/e4aece7ea2dd3221d57c9b1fed2a9cb90e23b991). The release contains the model inputs needed to execute the study. The linked repository also contains the manual, historical sources, pilot and template. Use the November print file for gameplay.
+All outcomes are simulations. The primary condition is cooperative play at p = 0.05, with twelve fresh cards per round. The original study uses the unmodified KlimSta 1.1.0 game. Separate exploratory extensions examine four contexts in context_v1, heat-pump timing in heat_pump_v1 and alternative electricity tables in [grid_v1](#electricity-system). The archived source revision is [e4aece7](https://github.com/simonschaluppe/KlimSta-Brettspiel/tree/e4aece7ea2dd3221d57c9b1fed2a9cb90e23b991). The release contains the model inputs needed to execute the study. The linked repository also contains the manual, historical sources, pilot and template. Use the November print file for gameplay.
 
 ## Reproduction
 
@@ -62,7 +62,7 @@ All data tables below are in results. Each starts.csv.gz row is one start, keyed
 | diagnostic.csv | exposure.py replays all 13,209 Carbon and Screened carbon completions in the primary condition. Post hoc deltas add to score separately. No actions, budgets or pass decisions change. flex_rounds counts rounds exempt from the PV adjustment |
 | exceptions.csv | exceptions.py replays both policies on the two primary seeds where only Carbon completes. Each row gives the hypothetical immediate settlement after a purchase or a round without purchases. Final balances are repeated within rounds |
 | Figures 1–3 | Archived print material, heat.csv, grid.csv, hp.csv, pv.csv and the AB/BA heat trajectories in timing.csv. The ordinary PV check precedes the grid floor |
-| Figures 4–6 | summary.csv gives the all-start breakdown and score distribution. failures.csv, transitions.csv, categories.csv and cards.csv supply the settlement and purchase panels. Table 2 also uses paired.csv for common finishes vs Random |
+| Figures 4–6 | summary.csv gives the all-start breakdown and score distribution. failures.csv, transitions.csv, board.json, Table_S1.csv and cards.csv supply the settlement and purchase panels. Table 2 also uses paired.csv for common finishes vs Random |
 
 ## Visual analysis
 
@@ -76,7 +76,7 @@ python -B visual_supplement.py
 python -B build.py
 ```
 
-The last step builds Renovation_Game_IJSG_Heat_Pump.docx using the parent IJSGtemplate.docx. Figures are supplied as PNGs and PDFs. Print extracts are cached under print_assets. With Git history and Poppler installed, run `sh print_assets.sh` to re-extract the original German building board, scoring board and card from revision 22c02ca. The annotations in [Figure 1](figures/fig1.pdf) follow the gas-heated example with standard insulation. The A3 scoring sheet comes from website/assets/downloads/wertungsbogen-a3.pdf in the source manifest. Black dots are the printed starting positions. The numbered boxes identify the values read after the purchase. Run `python -B -c "from figures import first; first()"` from study_1 to regenerate just this figure. The script checks the score and budget against Table_S1.csv, board.json and the first round of heat/A in results/timing.csv. The overlay positions refer to this print layout.
+The last step builds Renovation_Game_IJSG_Grid.docx using the parent IJSGtemplate.docx. Figures are supplied as PNGs and PDFs. Print extracts are cached under print_assets. With Git history and Poppler installed, run `sh print_assets.sh` to re-extract the original German building board, scoring board and card from revision 22c02ca. The annotations in [Figure 1](figures/fig1.pdf) follow the gas-heated example with standard insulation. The A3 scoring sheet comes from website/assets/downloads/wertungsbogen-a3.pdf in the source manifest. Black dots are the printed starting positions. The numbered boxes identify the values read after the purchase. Run `python -B -c "from figures import first; first()"` from study_1 to regenerate just this figure. The script checks the score and budget against Table_S1.csv, board.json and the first round of heat/A in results/timing.csv. The overlay positions refer to this print layout.
 
 The following files are in visual_data. No extra starts enter the analysis.
 
@@ -86,7 +86,7 @@ The following files are in visual_data. No extra starts enter the analysis.
 | opportunities.csv | Counts legal availability immediately before actual purchases. A legal card can count repeatedly until bought or discarded. No entry means no opportunity. Passes and stops do not enter this denominator |
 | profiles.csv, failures.csv | Final distributions for completed games (S1–S2), plus solvent counts and newly failed games per round across all starts (Figure 5). Heating at failure is the active system |
 | pairs.csv, transitions.csv | Scores on paired deals and separate 2 × 2 tables for completion and completion below 300. Missing scores remain undefined. Delta is screened minus unscreened |
-| categories.csv, cards.csv | Any purchase per category, card counts by round, purchase rates over starts and completions, and purchases per legal step (Figure 6, S3). Fractions are 0–1 except any_pct, which is 0–100 |
+| categories.csv, cards.csv | Any purchase per category, card counts by round, purchase rates over starts and completions, and purchases per legal step (Figures 6, S3 and S7). Fractions are 0–1 except any_pct, which is 0–100 |
 | cards.csv, score associations | vp_lift is mean points without minus mean with the card among completions. Figure S4 requires 50 per group for that contrast. Enrichment divides prevalence in the lowest 1%, 5% or 10% of scores by prevalence in all completions of the same policy. Ties at the cutoff are included. S4 shows these ratios for Random. Rare purchases can produce unstable ratios |
 | S5 and S6 | S5 compares conditions in results/summary.csv. S6 counts completed primary scores strictly below each integer threshold per 10,000 starts, with actions fixed. Only 300 was the planned benchmark |
 
@@ -118,30 +118,60 @@ python -B build.py
 | paired.csv | Figure 7B selects metric=target and base=decarbonizer. Rows with base=reference compare the same rule across contexts. Differences and 95% Monte Carlo intervals use percentage points |
 | outcomes.csv | Reference cross-tabulation by deal for Carbon and Screened carbon. GG and FW indicate failure with green gas and district heating respectively. The 6,328 and 107 newly successful deals in the below_300 column describe the states at failure |
 
-Figure 2B sums four rounds at fixed protection. For the heat pump it subtracts points for the base load of eight units from points for the base load plus the pump. The calculation isolates operating points and does not model four solvent purchases. Table 4 and the two-part exercise are proposals for a feasibility check. There are no participant observations.
+Figure 2B sums four rounds at fixed protection. For the heat pump it subtracts points for the base load of eight units from points for the base load plus the pump. The calculation isolates operating points and does not model four solvent purchases. Table 4 connects the three design decisions to their tests. The earlier two-part exercise remains a proposal for a feasibility check. There are no participant observations.
 
 ## Heat-pump timing
 
-[Notebook 08](08_heat_pump_timing.ipynb) · [Design](heat_pump_v1/design.md) · [Manifest](heat_pump_v1/results/manifest.json) · [Figure 8](figures/fig8.pdf)
+[Notebook 08](08_heat_pump_timing.ipynb) · [Design](heat_pump_v1/design.md) · [Manifest](heat_pump_v1/results/manifest.json) · [Supplement S8](Renovation_Game_Supplement.pdf#page=8)
 
-From study_1, run the seven notebook cells in order. Change initial protection, insulation gain, pump efficiency, grid intensity or the benchmark to explore alternatives. The last cell rebuilds the published settings in memory. The notebook reads the saved results, checks the simulation input and output hashes and requires IPython, pandas, NumPy and Matplotlib. The simulator uses a separate process and does not change model 1.1.0 or any previous result. The combined count is 536,000 starts across conditions, including 50,000 new policy starts on the same 10,000 cooperative deals. Do not count the constructed pairs or their sensitivity replays as additional sampled starts.
+From study_1, run the seven notebook cells in order. Change initial protection, insulation gain, pump efficiency, grid intensity or the benchmark to explore alternatives. The last cell rebuilds the published settings in memory. The notebook reads the saved results, checks the simulation input and output hashes and requires IPython, pandas, NumPy and Matplotlib. The simulator uses a separate process and does not change model 1.1.0 or any previous result. Before the grid extension the combined count was 536,000 starts across conditions, including 50,000 new policy starts on the same 10,000 cooperative deals. Do not count the constructed pairs or their sensitivity replays as additional sampled starts.
 
-For a fresh replay use a new directory. Use CPython 3.13.6 for simulate.py and the analysis environment above for the remaining commands. Run without optimisation. The check compares all nine files after gzip decompression. Running check.py alone verifies the archived contrasts. The final commands regenerate just Figure 8 and the current manuscript. Use LibreOffice for the PDF.
+For a fresh replay use a new directory. Use CPython 3.13.6 for simulate.py and the analysis environment above for the remaining commands. Run without optimisation. The check compares all nine files after gzip decompression. Running check.py alone verifies the archived contrasts. The final commands regenerate the supplement and current manuscript. Use LibreOffice for the PDF.
 
 ```sh
 python -B heat_pump_v1/simulate.py fresh_heat
 python -B heat_pump_v1/analyze.py fresh_heat
 python -B heat_pump_v1/check.py fresh_heat
-python -B -c "from figures import heat_pumps; heat_pumps()"
+python -B visual_supplement.py
 python -B build.py
-soffice --headless --convert-to pdf --outdir . Renovation_Game_IJSG_Heat_Pump.docx
+soffice --headless --convert-to pdf --outdir . Renovation_Game_IJSG_Grid.docx
 ```
 
 | File in heat_pump_v1/results | Interpretation |
 |---|---|
 | orders_printed.csv and orders_common.csv | One row per starting level, first round, pump and insulation card. The 450 rows per table include 425 matched pairs. Blank fields mark unaffordable sequences. Positive saved values favour installing the pump earlier. The common table repeats settlements after changing only the heat-demand equation. |
 | order_summary.csv | Counts of wins on points, ties and transitions across 300 for the 85 matched pairs per starting building. The marker levels above zero are hypothetical. |
-| example_printed.csv and example_common.csv | Round scores, components, grid units and funds for the four schedules using standard insulation and a decentralised air-source pump. Figure 8A sums the printed components over rounds. |
-| grid.csv | 60 analytical comparisons, crossing five starting levels, three insulation gains, two nominal COPs and two demand equations. Figure 8B–C uses printed demand and continuous grid intensity. Panel C uses the outlined settings at COP 2. |
+| example_printed.csv and example_common.csv | Round scores, components, grid units and funds for the four schedules using standard insulation and a decentralised air-source pump. Figure S8A sums the printed components over rounds. |
+| grid.csv | 60 analytical comparisons, crossing five starting levels, three insulation gains, two nominal COPs and two demand equations. Figure S8B–C uses printed demand and continuous grid intensity. Panel C uses the same +5 card at COP 2 with initial protection zero and four. |
 | deals.csv.gz | One row per rule, surcharge and seed. Pump priority is early, Insulation first is insulate and Wait a round is next_round. A zero purchase round means the card was never installed. Surcharge is the scenario amount and paid is the amount incurred. |
-| summary.csv | Figure 8D uses target divided by starts. Both denotes purchase of both card types. Gains, losses, differences and approximate 95% Monte Carlo intervals use the same seeds against insulate without a surcharge. The +1 and +2 cases change only the early pump price. |
+| summary.csv | Figure S8D uses target divided by starts. Both denotes purchase of both card types. Gains, losses, differences and approximate 95% Monte Carlo intervals use the same seeds against insulate without a surcharge. The +1 and +2 cases change only the early pump price. |
+
+## Electricity system
+
+[Notebook 09](09_grid_sensitivity.ipynb) · [Design and source](grid_v1/design.md) · [Manifest](grid_v1/results/manifest.json) · [Figure 8](figures/fig8.pdf) · [Optional sheet](grid_v1/Grid_Scenarios.pdf) · [Supplement S9](Renovation_Game_Supplement.pdf#page=9)
+
+The notebook reads the archived data and supports user-defined intensities for the three restricted rules. These rules ignore emissions when choosing cards. The full-deck rules use the emissions tables in their rankings and require a new simulation if the path changes. Start from the repository root or study_1 with IPython, pandas, NumPy and Matplotlib. The simulation changes only a process-local copy of the grid lookup. Do not mix simulations of different versions in a running notebook kernel.
+
+For a fresh replay, run the first two commands below in separate CPython 3.13.6 processes from study_1, passing the same new output path to both. The first command requires an unused destination. The second extends that directory. Use the analysis environment for the remaining commands. The comparison checks the seven files including the manifest. Without an argument the check validates the archived inputs, outputs, paired contrasts and reference results. Both notebooks 08 and 09 have stored outputs.
+
+```sh
+python -B grid_v1/run_grid.py fresh_grid
+python -B grid_v1/full_deck.py fresh_grid
+python -B grid_v1/check.py fresh_grid
+python -B grid_v1/sheet.py
+python -B -c "from figures import gas, electricity; gas(); electricity()"
+python -B visual_supplement.py
+python -B build.py
+soffice --headless --convert-to pdf --outdir . Renovation_Game_IJSG_Grid.docx
+```
+
+| File in grid_v1/results | Interpretation |
+|---|---|
+| lookup.csv | Grid intensity and points for 0–35 imports, five paths and four rounds. The printed lookup remains authoritative for board. The other four paths cross the two 2023 anchors with assumed rates of decline. The optional sheet changes only these points. |
+| orders.csv | 1,800 paired tests before affordability checks. In 1,650 both orders were feasible. First and second are distinct rounds. The saved column is insulation first minus pump first. Figure 8A–B uses the lookup and consecutive rounds for a decentralised air-source pump with conventional passive-house insulation at zero initial protection. C uses the same cards in heat_pump_v1/results/orders_printed.csv. D uses the 85 affordable consecutive pairs on each printed-demand grid. |
+| scores.csv.gz | Components of 30,000 original restricted starts without surcharge, with totals by path. Other includes all points except grid emissions. Grid columns are units imported in each round. |
+| summary.csv | All scores over the same 10,000 seeds per rule and grid. Positive mean_saved favours the named rule relative to insulate. The card-set check joins heat_pump_v1/results/deals.csv.gz on seed. All 3,682 sets matching between early and insulate also matched in dates. |
+| full.csv.gz | Adaptive choices by seed, rule and path. Includes 20,000 reference replays and 80,000 additional starts. Points to stop include partial failures. Only completed games can qualify. Pump round is the first settlement with a pump in service, or zero. Adjusted is a fixed-action diagnostic using both the common pump demand and a cap on ordinary PV use. |
+| full_summary.csv | Full-deck comparison at p = 0.05. Target counts solvent finishes below 300. Paired percentage-point differences use Screened carbon minus Carbon. Supplement S9 shows both rules, restricted priorities and the joint diagnostic. |
+
+Across the study 616,000 starts reuse many of the same deals. This includes 246,000 in the original protocol, 240,000 context starts, 50,000 heat-pump starts and 80,000 new adaptive starts. Replays, rescoring and constructed reversals add no sampled starts. The electricity paths are exploratory sensitivity assumptions. The printed game is unchanged. No player data are included.

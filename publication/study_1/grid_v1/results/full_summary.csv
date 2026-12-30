@@ -1,0 +1,11 @@
+path,rule,n,finished,target,adjusted_target,pump_r1,difference_pp,lo,hi
+board,decarbonizer,10000,3368,3328,3327,5355,,,
+board,budget_check,10000,9841,9761,9760,6839,64.33,63.39025,65.26975
+AT_fast,decarbonizer,10000,3049,2989,2986,5355,,,
+AT_fast,budget_check,10000,9835,9715,9705,6839,67.26,66.33894,68.18106
+AT_slow,decarbonizer,10000,2813,2675,2638,5355,,,
+AT_slow,budget_check,10000,9802,9488,9405,6839,68.13,67.21539,69.04461
+PL_fast,decarbonizer,10000,2892,305,255,2868,,,
+PL_fast,budget_check,10000,9225,1392,1187,3715,10.87,10.2599,11.4801
+PL_slow,decarbonizer,10000,2912,127,66,493,,,
+PL_slow,budget_check,10000,9169,610,307,650,4.83,4.40976,5.25024

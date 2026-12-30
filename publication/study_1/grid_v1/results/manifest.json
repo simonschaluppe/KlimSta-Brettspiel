@@ -1,0 +1,85 @@
+{
+  "version": "grid_v1",
+  "model": "1.1.0",
+  "python": "3.13.6",
+  "anchors_g_MJ": {
+    "AT": 43.8,
+    "PL": 174.8
+  },
+  "shares_pct": {
+    "fast": [
+      100,
+      50,
+      30,
+      15
+    ],
+    "slow": [
+      100,
+      80,
+      60,
+      40
+    ]
+  },
+  "factors_g_kWh": {
+    "board": [
+      100,
+      50,
+      30,
+      15
+    ],
+    "AT_fast": [
+      158,
+      79,
+      47,
+      24
+    ],
+    "AT_slow": [
+      158,
+      126,
+      95,
+      63
+    ],
+    "PL_fast": [
+      629,
+      315,
+      189,
+      94
+    ],
+    "PL_slow": [
+      629,
+      503,
+      378,
+      252
+    ]
+  },
+  "repriced": 30000,
+  "new_sampled_deals": 0,
+  "inputs": {
+    "grid_v1/design.md": "7faceaa9f0dbfdaedadb95e98c50c8ea0579689b4ba8c345254527080cd59eb5",
+    "grid_v1/run_grid.py": "54a11c096627773d9674414c39b2daed19815120039c3ceaabcf10715b7efdcf",
+    "results/manifest.json": "d2af785c3de78be563649215d37cd181a56d886f518bd47d9faed8da69019617",
+    "heat_pump_v1/results/manifest.json": "896b79a1e1d2c510a989ad36b4fe0618b1ea849e5438f54ff50f7627c39bf32d",
+    "grid_v1/full_deck.py": "2a5ff08aebe67dc7e38738699c3ddedc798aa6a4e8574cc660a7932faa167d8d"
+  },
+  "outputs": {
+    "lookup.csv": "413b421ed41e32bea470afd0a3b410b8e5f271dcf4c7d4bde002dc16d8278610",
+    "orders.csv": "2113e1a30f0a4f7890aacfeb3168a3a1a2545761733a8b2f4ba8c8504e74036c",
+    "scores.csv.gz": "68b591c2ebe74457b867387784a931a71d4767a04b4dcdcaab1feea7db24e288",
+    "summary.csv": "f5fb25c4dd8f9c959cf79345666ec78a101a0814d240309f9ddef79c7fd75e68",
+    "full.csv.gz": "faecc9fba26ae9815b4cde960f28f02ad5ce91cd6d3f205eb9c9dc6c86975361",
+    "full_summary.csv": "597d9a106240b78b18ad051e945123099b17e81f3167069cb5b84675bf972be0"
+  },
+  "full_deck": {
+    "seed_range": [
+      2100000,
+      2109999
+    ],
+    "pass_probability": 0.05,
+    "rules": [
+      "decarbonizer",
+      "budget_check"
+    ],
+    "reference_replays": 20000,
+    "additional_policy_starts": 80000
+  }
+}
