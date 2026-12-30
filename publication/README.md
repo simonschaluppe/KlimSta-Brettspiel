@@ -1,0 +1,59 @@
+# IJSG-Paper fertigstellen
+
+**Stand nach dem Piloten, 23. Dezember 2026.** Das Manuskript beschreibt ältere Simulationen. Modell 1.1.0 und Pilot sind reproduziert. Hauptstudie, neue Tabellen und finale Manuskriptfassung sind offen. Die **kooperative Variante ist die Hauptanalyse**. Kreativ- und Expertenmodus dienen dem Vergleich.
+
+> **Auftrag für die Übernahme**
+> Reproduziere den Pilotstand, prüfe die technische Modellreduktion und lege das Studiendesign vor dem Hauptlauf fest. Erstelle dann eine separate englische IJSG-Fassung mit nachrechenbaren Tabellen, Abbildungen und Supplement. Halte die Pilot- und Hauptdaten getrennt. Dokumentiere Entscheidungen, offene Autorenfragen und den Stand der Einreichung hier.
+
+## In fünf Minuten starten
+
+1. [Agentenhinweise](../AGENTS.md) und [IJSG-Entwurf](IJSG_draft.docx) lesen. Arbeitstitel *From Building-Energy Models to Game Mechanics: The Renovation Game*. [Journalvorlage](IJSGtemplate.docx) als Ausgangspunkt verwenden und die aktuellen Vorgaben vor Abgabe prüfen.
+2. [November-Anleitung](../print/261121-FHTW-Brettspiel-Anleitung.pdf) und [Modellannahmen](klimsta_v1_1_0/README.md) abgleichen. Für das Spiel gelten die gedruckten Seiten 6–21, für die Modi Kapitel 9 auf Seite 20. Die Website enthält eine andere Anleitung.
+3. [Pilotbericht](klimsta_v1_1_0/PILOT.md), [Kennzahlen](klimsta_v1_1_0/results/summary.csv) und [Einzelspiele](klimsta_v1_1_0/results/games.csv) lesen. Mit Python 3.13.6 im Repo-Stamm prüfen.
+
+```bash
+python publication/verify.py
+python publication/verify.py --replay
+```
+
+Der erste Aufruf prüft DOCX-Struktur, Regelquelle, Modell- und Ergebnishashes, Fallzahlen, gepaarte Spiele und 17 Tests. Der zweite simuliert zusätzlich alle 3.700 Spiele neu. Für den Excel-Abgleich in einer virtuellen Umgebung mit vollständiger Git-Historie ergänzen:
+
+```bash
+python -m pip install -r publication/requirements-audit.txt
+python publication/verify.py --replay --audit
+```
+
+Der Audit benötigt den Basiskommit `22c02ca`. Bei einem flachen Clone zuerst `git fetch --unshallow` ausführen. Für diese Prüfungen sind die historischen Parquet-Dateien entbehrlich. Falls die alten Zahlen nachvollzogen werden sollen, die entsprechenden Daten mit Git LFS laden. [CI](../.github/workflows/publication.yml) führt dieselbe vollständige Prüfung aus.
+
+## Welche Ergebnisse gehören wohin?
+
+| Stand | Verwendungszweck |
+|---|---|
+| [Historische Paper-Experimente](../Versionen/paper_draft_v1/) und [altes Modell](../model/) | Designgeschichte. Regelvergleich mit 200.000, Strategievergleich mit 50.000 und separater Kontextvergleich mit 150.000 Spielen. Abweichende Zugregeln und teils geänderte Strategien. |
+| [1.0.0](klimsta_v1_0_0/README.md), `276b6f0` | Abgleich mit Druckkarten und September-Excel. Preisänderungen bei ambitionierter Sanierung und Lift sowie erweiterte Voraussetzung für bidirektionales Laden. Kooperatives Modell. |
+| [1.1.0](klimsta_v1_1_0/README.md), `ca00c4e` | Aktuelle Referenz für alle drei Modi, [Eingabequellen](klimsta_v1_1_0/sources.json), [Strategien](klimsta_v1_1_0/strategies.py) und [Laufmanifest](klimsta_v1_1_0/results/manifest.json). Nur Pilotdaten. |
+| Hauptstudie | Noch kein eingefrorenes Protokoll und keine Hauptläufe. Bei Änderungen eine neue Modellversion mit eigenen Tests, Skripten und Ergebnissen anlegen. |
+
+**Im Entwurf zu korrigieren.** Das Abstract nennt 10.000 Spiele. Die Methoden nennen vier Strategien und listen fünf auf. Im alten Regelvergleich stimmen die 178.702 Abschlüsse mit den Daten überein. Im alten Strategievergleich stehen 45.905 Abschlüsse im Text und 46.168 im gespeicherten Datensatz. Dort liegt der mittlere Netzbezugswert des Electrician bei 1,71 gegenüber 1,56 beim Decarbonizer. Die Aussage zum niedrigsten Netzbezug des Electrician ist somit nicht belegt. Die Bewertungsfunktion wurde zwischen `1da2340` und `12e1418` verändert. Die Draft-Zahlen lassen sich damit nur teilweise erklären. Abstract, Methoden, Results, Diskussion, Fazit und Supplement konsistent aus dem neuen Lauf aktualisieren. Frühere Drafts und die leere Datei `draft 3.docx` sind keine Arbeitsgrundlage.
+
+## Was der Pilot zeigt
+
+Die 3.700 Spiele verwenden die Seeds 1100000–1100199, für die Nebenmodi nur die ersten 50. Der kooperative Kern umfasst fünf Strategien auf 200 gemeinsamen Kartenfolgen mit drei Passwahrscheinlichkeiten (0, 0,05 und 0,25). Hinzu kommen 500 Spiele der Nebenmodi sowie 200 nachträgliche kooperative Tests mit Budgetprüfung bei 0,05.
+
+- **Finanzielle Selektion.** Bei 0,05 schließen 69 von 200 CO₂-Spielen ab. In 128 von 131 Insolvenzen ist zuletzt grünes Gas installiert. Die zusätzlich geprüfte Regel verwirft Käufe, wenn die sofortige Rundenwertung das Budget negativ machen würde. Sie erreicht 198 Abschlüsse. Auf den 69 gemeinsam abgeschlossenen Stapeln stimmen alle Endwerte überein. Der niedrigere Mittelwert der zweiten Gruppe allein belegt keine Emissionsverbesserung.
+- **Negative Punkte.** 22 von 69 bzw. 56 von 198 abgeschlossenen Spielen liegen unter null. Betriebs- und Einbaugutschriften, Skalen und Systemgrenze prüfen. Negative Spielpunkte sind kein Nachweis realer CO₂-Entnahme. Die Grenze unter 300 ist eine Spielorientierung.
+- **Strategien.** Die gerichteten Heuristiken hören bei fehlendem positivem Zielbeitrag auf. Unterschiede können auch aus unterschiedlich vielen Käufen entstehen. Der reine CO₂-Ansatz erreicht im Kreativmodus 0 von 50 und im Expertenmodus 12 von 50 Abschlüssen. Bei null Abschlüssen bleibt der Mittelwert undefiniert.
+- **Regelprüfung.** In allen Modi reproduzieren die Tests die Beispiele auf S. 15–19 mit 177 und 19 Punkten, kumuliert 196, sowie Budgets 4 und 6. Offene Expertenregeln wie Reststapel und weitere Züge sind in der Modell-README als Annahmen dokumentiert. Die fehlerhaften Illustrationen auf S. 11 und 18 sind dort aufgelöst.
+
+## Arbeitsplan bis zur Abgabe
+
+Die folgenden Schritte sind Vorschläge für die Hauptstudie. Die Entscheidung für den kooperativen Schwerpunkt und die November-Anleitung steht fest.
+
+- [ ] **Beitrag und Forschungsfragen festlegen.** Schwerpunkt ist die Reduktion technischer Zusammenhänge auf spielbare Regeln. RQ1 behandelt die erhaltenen Beziehungen, RQ2 Strategie, Reihenfolge und Insolvenz. Ein Modusvergleich ist optional. Lernwirkung und menschliches Verhalten benötigen eigene empirische Daten.
+- [ ] **Technische Evidenz ergänzen.** Für Wärmeschutz × Heizung, PV × Speicher und WP × Effizienz Ausgangsgröße, Umrechnung, Quelle, Spielwert und Grenzfälle dokumentieren. Mit unabhängigen Referenzrechnungen Richtung, Größenordnung, Rangwechsel und Rundungsverluste prüfen. Wenn eine Referenz fehlt, Aussagen auf interne Konsistenz beschränken.
+- [ ] **Hauptlauf vorab spezifizieren.** Hypothesen, gemeinsame Angebote, eigenständige Seeds außerhalb des Piloten, Abbruchregeln, Entscheidung bei Gleichstand und Behandlung der Budgetprüfung festhalten. Vergleichbare Stoppregeln testen. Das Modell kennt keine künftigen Angebote bei der Auswahl. Pilotbeobachtungen ausdrücklich als explorativ kennzeichnen.
+- [ ] **Umfang begründen.** Ausgangsvorschlag sind 10.000 gemeinsame Stapel × fünf Strategien bei 0,05 und zwei weitere Passwerte. Anhand der gewünschten Präzision und gepaarten Streuung entscheiden. Läufe für Kreativ und Experte separat planen. Im Kreativmodus zählen nur tatsächliche Zufallsentscheidungen als Variationsquelle.
+- [ ] **Timing direkt testen.** Dämmung und Heizungswechsel, PV und Speicher sowie Wärmepumpe und Wärmeabgabe bei sonst identischen Bedingungen in beiden Reihenfolgen prüfen. Beidseitige Zulässigkeit, gleiche Endzustände und zwischenzeitliche Zahlungsfähigkeit dokumentieren. Für Wechselwirkungen zusätzlich ohne Maßnahme, A, B und A+B vergleichen. Deskriptiver VP-Lift allein beantwortet diese Frage nicht.
+- [ ] **Ergebnisse aus Laufdaten erzeugen.** Abschlussquote und Anteil erfolgreicher Spiele unter 300 jeweils über alle Starts, Punkteverteilung über erfolgreiche Spiele, gepaarte Differenzen über gemeinsame Abschlüsse samt Fallzahlen. Unsicherheit über ganze Kartenfolgen schätzen. Abbruchwerte nicht als vollständige Endwerte auswerten. Zu jeder Abbildung und Tabelle Lauf, Filter, Quellskript und Ausgabepfad festhalten.
+- [ ] **Manuskript abschließen.** Original bewahren, separate Revision erstellen. Modellübersetzung, Spielablauf, Strategieergebnisse und Timing-Beispiel visualisieren. Literatur, technische Annahmen, Seitenverweise, Zahlen und Supplement abgleichen. Platzhalter für Autoren, Kontakte und Institutionen klären. Förderung, Interessenkonflikte, Beiträge, Datenverfügbarkeit, Nutzungsrechte und ggf. KI-Offenlegung mit den Autoren prüfen. Keine fehlenden Angaben erfinden.
+- [ ] **Abnahme.** Neue Ergebnisse aus sauberem Checkout reproduzieren, DOCX rendern und visuell prüfen. Abgabefassung, Versionskennung und offene Entscheidungen oben verlinken. Eine Einreichung selbst erfordert einen gesonderten Auftrag.

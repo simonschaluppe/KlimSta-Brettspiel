@@ -1,15 +1,10 @@
-
 # The Renovation Game
 
-**Ein Serious Game des MA23 Kompetenzteams für klimafitte Stadtsanierung**
-|                |                                                                                                  |
-| -------------- | ------------------------------------------------------------------------------------------------ |
-| **Zielgruppe** | Ab 14 Jahren                                                                                      |
-| **Dauer**      | 30–90 Minuten                                                                                     |
-| **Sprachen**   | Deutsch, Englisch                                                                  |
-| **Themen**     | Umwelt, Nachhaltigkeit, Bauen, Klimaschutz, Gebäudesanierung, CO₂, Energie, Klimaanpassung |
+Ein kooperatives Brettspiel des MA23-Kompetenzteams für klimafitte Stadtsanierung an der FH Technikum Wien. Ab 14 Jahren, ca. 60–120 Minuten.
 
- <img width="931" height="596" alt="image" src="https://github.com/user-attachments/assets/e4c8c7f1-b11e-4761-8706-c1a8b6cd8508" />
+[Spielwebsite](https://simonschaluppe.github.io/KlimSta-Brettspiel/) · [Verbindliche Anleitung](print/261121-FHTW-Brettspiel-Anleitung.pdf) · [Druckmaterial](website/assets/downloads/) · [Paper und Forschungsstand](publication/README.md) · [Hinweise für Agenten](AGENTS.md)
+
+<img width="931" height="596" alt="image" src="https://github.com/user-attachments/assets/e4c8c7f1-b11e-4761-8706-c1a8b6cd8508" />
 
 
 ## Wie wird ein Haus klimafit?
@@ -46,37 +41,11 @@ Das Spiel unterstützt Diskussion, Perspektivenwechsel und gemeinsames Lernen. E
 
 ## Ziel des Spiels
 
-Die Spieler:innen entwickeln ein bestehendes Gebäude über mehrere Runden weiter.
-
-Dabei sollen sie:
-
-* den Energiebedarf reduzieren,
-* die Wärmeversorgung dekarbonisieren,
-* erneuerbaren Strom erzeugen,
-* den Netzbezug verringern,
-* Emissionen aus Errichtung und Betrieb berücksichtigen,
-* Komfort und Zufriedenheit erhalten oder verbessern,
-* mit einem begrenzten Budget auskommen,
-* möglichst viele Siegpunkte erreichen.
-
-Die höchste Punktzahl entsteht durch eine ausgewogene Kombination sinnvoller Maßnahmen.
+Ihr startet mit einer Gasheizung und drei Budgetpunkten. In vier Runden entscheidet ihr gemeinsam, welche Maßnahmen ihr finanziert. Im Standardmodus liegen je Runde zwölf neue Karten aus. Bei negativem Budget nach der Wertung endet die Partie. **Je niedriger die Summe der vier CO₂-Rundenwerte, desto besser.** Unter 300 Punkten liegt die Orientierungsmarke aus dem Regelheft.
 
 ## Spielmaterial
 
-Die druckfertigen Spielmaterialien befinden sich im Ordner:
-
-```text
-print/
-```
-
-Dort befinden sich je nach Spielversion unter anderem:
-
-* Spielplan,
-* Maßnahmenkarten,
-* Kartenrückseiten,
-* Marker,
-* Punkteleisten,
-* Kurzregeln und ergänzende Drucksorten.
+Verwendet die [Anleitung vom November](print/261121-FHTW-Brettspiel-Anleitung.pdf) mit den [56 Karten](website/assets/downloads/karten-a4-duplex-1mm.pdf), dem [Gebäudeplan](website/assets/downloads/gebaeudeplan-a3.pdf), dem [Wertungsbogen](website/assets/downloads/wertungsbogen-a3.pdf) und den [Markern](website/assets/downloads/marker-a4.pdf). Die Anleitung im bisherigen Download-ZIP ist eine frühere Ausgabe.
 
 Für den Ausdruck sollten PDF-Dateien möglichst in Originalgröße und ohne automatische Seitenanpassung gedruckt werden.
 <img width="879" height="636" alt="image" src="https://github.com/user-attachments/assets/7ab8637c-1678-4bd8-9f8b-935383563b2b" />
@@ -119,47 +88,21 @@ Zusätzlich können die Teilnehmer:innen Rückmeldungen zu Spielablauf, Karten, 
 Der Vergleich der Antworten vor und nach dem Spielen ermöglicht eine erste Einschätzung der Lern- und Vermittlungswirkung. Die Befragung ist als begleitendes Instrument zur Wirkungsmessung und Spielentwicklung angelegt.
 
 
-Die QR-Codes zu den Fragebögen befinden sich direkt auf der Spielanleitung:
-<img width="1984" height="1403" alt="image" src="https://github.com/user-attachments/assets/8e1dd3a0-790a-46f6-8162-b9c4aff1e321" />
+## Simulation und Publikation
 
-
-## Simulation und Balancing
-
-Zur Weiterentwicklung des Spiels können automatisierte Spielverläufe mit `MonteCarloSim.py` erzeugt werden.
-
-Die Simulation bildet zentrale Regeln des Spiels ab und hilft dabei zu untersuchen:
-
-* welche Karten besonders häufig gespielt werden,
-* welche Maßnahmen häufig in erfolgreichen Spielen vorkommen,
-* wie sich der Einbauzeitpunkt einer Karte auswirkt,
-* ob einzelne Karten ungewöhnlich stark oder schwach sind,
-* ob Kosten und Wirkung der Karten ausgewogen sind.
-
-Die Ergebnisse können im Jupyter Notebook `analysis.ipynb` ausgewertet und visualisiert werden.
-
-Diese Analysen unterstützen das Balancing des Spiels. Sie ersetzen keine fachliche Bewertung oder praktische Spielerprobung, sondern helfen dabei, auffällige Karten und Kombinationen gezielt zu identifizieren.
-
-## Technische Nutzung
-
-Python-Abhängigkeiten installieren:
+Der [Einstieg zum IJSG-Paper](publication/README.md) führt zum Manuskript, zu den Spielregeln, zum aktuellen Simulator und zu den Ergebnissen des Piloten. Die Hauptanalyse steht noch aus. Für den schnellen Test aus dem Repo-Stamm genügt Python 3.13.6 ohne Zusatzpakete.
 
 ```bash
-pip install pandas matplotlib pyarrow jupyter
+python publication/verify.py
 ```
 
-Simulation starten:
-
-```bash
-python MonteCarloSim.py
-```
-
-Analyse öffnen:
-
-```bash
-jupyter notebook analysis.ipynb
-```
-
-Große Simulationsdateien wie `History.parquet` werden über Git LFS verwaltet.
+| Bereich | Zweck |
+|---|---|
+| [publication/](publication/) | IJSG-Entwurf, versionierte Modelle und Nachweise |
+| [print/](print/) | November-Anleitung und frühere Druckentwürfe |
+| [website/](website/) | Quarto-Website und Downloads |
+| [Versionen/](Versionen/) | Historische Eingaben und Simulationen, teilweise Git LFS |
+| [model/](model/), [simulation/](simulation/) und Skripte im Hauptordner | Frühere Entwicklungsstände und Analysen |
 
 ## Entwicklungsstand
 
@@ -172,7 +115,7 @@ Hinweise, Rückmeldungen und dokumentierte Spielerfahrungen sind besonders hilfr
 * die Ausgewogenheit der Maßnahmen,
 * die Eignung für unterschiedliche Alters- und Zielgruppen,
 * die Weiterentwicklung der Lern- und Wirkungsziele.
-* 
+
 ## Kontakt und kostenlose Workshops
 Das Team bietet kostenlose Workshops mit **The Renovation Game** an. Schulen, Bildungseinrichtungen, Unternehmen, Gemeinden und andere interessierte Organisationen können sich gerne melden.
 
