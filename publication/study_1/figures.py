@@ -34,19 +34,82 @@ def matrix(ax,m,cols,rows,fmt,colors=cmap,lo=0,hi=100,fs=9):
     ax.tick_params(which='minor',length=0)
     ax.grid(which='minor',color='white',linewidth=1.2)
 def first():
-    fig=plt.figure(figsize=(7.1,3.8))
-    for x,w,title,src in [(.005,.656,'A   Building board','board'),(.703,.28,'B   Standard insulation','standard')]:
-        ax=fig.add_axes([x,.32,w,.605])
-        ax.imshow(plt.imread('print_assets/'+src+'.png'));ax.axis('off')
-        ax.set_title(title,pad=7)
-    fig.text(.005,.267,'Six single slots at left, three stackable groups at right.',fontsize=8.7)
-    fig.text(.636,.267,'Cost 1   •   +3 protection   •   +20 points',color='#6C3883',weight='bold',fontsize=8.7)
-    for j,(label,sub) in enumerate([('1   Reveal','12 fresh cards'),('2   Install','Pay for each card'),('3   Score','Add one-off and\nrecurring points'),('4   Settle','Carry funds forward\nor stop if negative')]):
-        x=.006+j*.25
-        fig.add_artist(Line2D([x,x+.23],[.21,.21],transform=fig.transFigure,color=blue if j<2 else green,lw=2))
-        fig.text(x,.144,label,weight='bold',color=blue if j<2 else green,fontsize=10)
-        fig.text(x,.106,sub,va='top',fontsize=9)
+    """Figure 1. Register the annotations to the unaltered A3 scoring sheet."""
+    import json
+    from matplotlib.patches import Circle
+    board = json.loads(Path('../klimsta_v1_1_0/board.json').read_text())
+    card = pd.read_csv('Table_S1.csv').set_index('id').loc['insulation_standard_fossil']
+    r = pd.read_csv('results/timing.csv').query("pair=='heat' and case=='A' and round==1").iloc[0]
+    assert (card.cost, card.ws, card.instant) == (1, 3, 20)
+    assert (r.ws,r.heat,r.heat_score,r.imports,r.grid_score,r.install,r.points,r.budget) == (
+        3,'Gas',140,8,20,20,180,5)
+    assert (board['start_budget'],board['satisfaction_budget'][r.satisfaction],
+            board['heating_budget'][0][r.ws],board['grid_budget'][r.imports]) == (3,3,1,-1)
+    assert 3-card.cost+3+1-1 == r.budget and r.install+r.heat_score+r.grid_score == r.points
+
+    # Page coordinates in hundredths of an inch, with the origin at top left.
+    W,H = 730,545
+    fig = plt.figure(figsize=(W/100,H/100))
+    page = fig.add_axes([0,0,1,1], xlim=(0,W), ylim=(H,0))
+    page.axis('off')
+    def text(x,y,label,size=9.6,bold=False,col=ink):
+        page.text(x,y,label,va='center',fontsize=size,color=col,weight='bold' if bold else 'normal')
+    def badge(x,y,n,colour):
+        page.add_patch(Circle((x,y),11.4,fc=colour,ec='white',lw=1,zorder=6))
+        page.text(x,y,str(n),color='white',ha='center',va='center',fontsize=9.4,weight='bold',zorder=7)
+    def artwork(name,x,y,width,height):
+        img = plt.imread(f'print_assets/{name}.png')
+        page.imshow(img,extent=(x,x+width,y+height,y),interpolation='none',aspect='auto',zorder=0)
+
+    text(0,10,'A   Building board',10.6,True)
+    text(276,10,'B   Insulation card',10.6,True)
+    artwork('board',0,29,245,173.3)
+    artwork('standard',280,29,124,173.3)
+    text(452,10,'Playing the first round',10.6,True)
+    for i,(verb,detail) in enumerate([
+        ('Reveal','Draw 12 cards for the team.'),
+        ('Install','Spend 1 unit on standard insulation.'),
+        ('Score','Add 20 points once for installation.'),
+        ('Settle','Carry the remaining funds forward.')]):
+        y=41+44*i
+        text(452,y,verb,9.7,True,blue if i<2 else green)
+        text(452,y+18,detail,9.2)
+    page.plot([0,W],[214,214],color=light,lw=1)
+    text(0,234,'C   Scoring board for round 1',10.6,True)
+    text(452,234,'Reading the board',10.6,True)
+
+    # Reference positions on a 1344 × 951 rendering of wertungsbogen-a3.pdf.
+    x0,y0,width = 0,254,411
+    z = width/1344
+    artwork('scoring',x0,y0,width,951*z)
+    def mark(n,colour,box,anchor):
+        x,y,w,h = box
+        x,y,w,h = x0+z*x,y0+z*y,z*w,z*h
+        bx,by = x0+z*anchor[0],y0+z*anchor[1]
+        for c,lw in [('white',2.9),(colour,1.55)]:
+            page.plot([bx,np.clip(bx,x,x+w)],[by,np.clip(by,y,y+h)],color=c,lw=lw,zorder=2)
+            page.add_patch(Rectangle((x,y),w,h,fill=False,ec=c,lw=lw,zorder=3))
+        badge(bx,by,n,colour)
+    mark(1,green,(137,330,76,39),(112,417))
+    mark(2,red,(276,330,102,39),(243,245))
+    mark(3,blue,(808,291,76,39),(758,208))
+    mark(4,'#65468A',(489,673,37,115),(508,604))
+    for i,(colour,title,detail) in enumerate([
+        (green,'Satisfaction','Level 3 adds 3 budget units.'),
+        (red,'Protection rises from 0 to 3','Gas now adds 140 points and\n1 budget unit.'),
+        (blue,'Electricity demand','All 8 units come from the grid.'),
+        ('#65468A','Round 1 grid lookup','Column 8 gives 20 points and\ncosts 1 budget unit.')]):
+        y = [267,312,374,418][i]
+        badge(462,y,i+1,colour)
+        text(482,y,title,9.6,True,colour)
+        text(482, y + (26 if '\n' in detail else 18), detail, 9.2)
+    page.add_patch(Rectangle((448,473),282,70,fc='#EDF3F7',ec='none'))
+    text(459,492,'Points',9.4,True)
+    text(527,492,'20 + 140 + 20 = 180',10,True)
+    text(459,523,'Funds',9.4,True)
+    text(527,523,'3 − 1 + 3 + 1 − 1 = 5',10,True)
     save(fig,1)
+
 def technical():
     fig,axes=plt.subplots(2,2,figsize=(7.55,5.55))
     fig.subplots_adjust(hspace=.60,wspace=.36)

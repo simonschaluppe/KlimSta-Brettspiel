@@ -6,6 +6,10 @@ Die englische Fassung *Computational Playtesting of The Renovation Game: Enginee
 
 ## Aktuelle Fassung · Wärmepumpe oder Dämmung zuerst?
 
+[Abb. 1 mit Wertungsbogen](study_1/figures/fig1.pdf) zeigt den Gebäudeplan, die Standardsanierung und vier Ablesestellen auf dem Wertungsbogen. Das Beispiel mit Gasheizung ergibt in Runde eins 180 Punkte und fünf verbleibende Budgeteinheiten. Die gekürzten Erläuterungen in Abschnitt 2.1 und 2.2 halten den Umfang bei 18 Seiten. Die Regeln und Simulationen blieben unverändert.
+
+Der neue Druckauszug liegt in study_1/print_assets/scoring.png. Aus study_1 erzeugen `sh print_assets.sh` und `python -B -c "from figures import first; first()"` die Druckauszüge und Abbildung 1. Anschließend die [Manuskriptfassung erzeugen](study_1/README.md#heat-pump-timing). Die drei Druckauszüge ließen sich bytegleich reproduzieren. Modelltests, Pilot, Quellenabgleich und die Wärmepumpenprüfung bestanden. Alle umbrochenen Seiten wurden nach dem PDF-Export geprüft. Die noch offene Abbildungsfreigabe muss auch den Wertungsbogen einschließen.
+
 [Notebook 08](study_1/08_heat_pump_timing.ipynb) · [Abb. 8](study_1/figures/fig8.pdf) · [Versuchsplan](study_1/heat_pump_v1/design.md) · [Kontrollierte Vergleiche](study_1/heat_pump_v1/results/order_summary.csv) · [Strategien](study_1/heat_pump_v1/results/summary.csv) · [Reproduktion](study_1/README.md#heat-pump-timing)
 
 Der neue Abschnitt 2.6 beschreibt den Versuch, Abschnitt 3.7 die Ergebnisse. Im Ausgangsgebäude erzielt der frühere Wärmepumpeneinbau in allen 85 beidseitig finanzierbaren Vergleichen 55–130 Punkte weniger, trotz höheren Strombezugs. Bei anfänglichem Wärmeschutz 4 und einer Dämmung um fünf Stufen kann sich die Reihenfolge umkehren. Die Abbildung zeigt, bei welcher Netzintensität beide Reihenfolgen gleichauf liegen. Die Frage zur Wärmepumpe in Tabelle 4 soll zeigen, ob die Spielenden diesen Zusammenhang erklären können.

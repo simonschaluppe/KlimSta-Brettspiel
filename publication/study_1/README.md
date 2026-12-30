@@ -76,7 +76,7 @@ python -B visual_supplement.py
 python -B build.py
 ```
 
-The last step builds Renovation_Game_IJSG_Heat_Pump.docx using the parent IJSGtemplate.docx. Figures are supplied as PNGs and PDFs. Print extracts are cached under print_assets. With Git history and Poppler installed, run `sh print_assets.sh` to re-extract the original German board and card from revision 22c02ca. The diagrams identify the prices and markers in English.
+The last step builds Renovation_Game_IJSG_Heat_Pump.docx using the parent IJSGtemplate.docx. Figures are supplied as PNGs and PDFs. Print extracts are cached under print_assets. With Git history and Poppler installed, run `sh print_assets.sh` to re-extract the original German building board, scoring board and card from revision 22c02ca. The annotations in [Figure 1](figures/fig1.pdf) follow the gas-heated example with standard insulation. The A3 scoring sheet comes from website/assets/downloads/wertungsbogen-a3.pdf in the source manifest. Black dots are the printed starting positions. The numbered boxes identify the values read after the purchase. Run `python -B -c "from figures import first; first()"` from study_1 to regenerate just this figure. The script checks the score and budget against Table_S1.csv, board.json and the first round of heat/A in results/timing.csv. The overlay positions refer to this print layout.
 
 The following files are in visual_data. No extra starts enter the analysis.
 
