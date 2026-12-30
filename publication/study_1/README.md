@@ -1,10 +1,12 @@
 # The Renovation Game • Supplement to the computational study
 
-National electricity scenarios for release 1, 30 December 2026. [Manuscript](Renovation_Game_IJSG_National.pdf) · [Word](Renovation_Game_IJSG_National.docx) · [Notebook 09](09_grid_sensitivity.ipynb) · [Supplement S1–S10](Renovation_Game_National_Supplement.pdf) · [A4 kit](../../print/Stromnetz/Stromnetz_A4.pdf) · [A3 overlays](../../print/Stromnetz/Stromnetz_A3.pdf) · [Figure 8](figures/fig8.pdf)
+National electricity scenarios for release 1, 30 December 2026. [Notebook 09](09_grid_sensitivity.ipynb) · [Supplement S1–S10](Renovation_Game_National_Supplement.pdf) · [A4 kit](../../print/Stromnetz/Stromnetz_A4.pdf) · [A3 overlays](../../print/Stromnetz/Stromnetz_A3.pdf) · [Figure 8](figures/fig8.pdf)
 
 All outcomes are simulations. The primary condition is cooperative play at p = 0.05, with twelve fresh cards per round. The original study uses the unmodified KlimSta 1.1.0 game. Separate exploratory extensions examine four contexts in context_v1, heat-pump timing in heat_pump_v1 and electricity scenarios in [grid_v1](#electricity-system) and [grid_v2](#national-grids-and-targets). The archived source revision is [e4aece7](https://github.com/simonschaluppe/KlimSta-Brettspiel/tree/e4aece7ea2dd3221d57c9b1fed2a9cb90e23b991). The release contains the model inputs needed to execute the study. The linked repository also contains the manual, historical sources, pilot and template. Use the November print file for gameplay.
 
 ## Reproduction
+
+The public study contains the model, simulation sources, results and supplementary analyses. Manuscript drafts and exports are kept separately. The optional Word builder requires a local manuscript.md.
 
 From the extracted archive, work in study_1 with its sibling directory klimsta_v1_1_0 intact. In the repository both are under publication. CPython 3.13.6 is required for the frozen run. Replaying a game, running the main simulation, tracing exceptions and making technical checks require only the standard library. Run without Python optimisation so assertions remain enabled. The fresh output directory must not already exist.
 
@@ -18,7 +20,7 @@ python -B analyze.py fresh
 python -B compare.py fresh
 ```
 
-For analyze.py use pandas and NumPy (tested with pandas 2.2.3 and NumPy 2.3.5 on Python 3.12.16). That interpreter can also run compare.py, figures.py (Matplotlib 3.10.8), cards_en.py and build.py (python-docx 1.2.0). The latter three regenerate the figures, Table S1 and the manuscript in place from the archived results. Building the Word manuscript additionally requires IJSGtemplate.docx in the parent folder, available from the source revision. An alternative is to copy the study_1 directory beside the model in a checkout of that revision. Study identifiers, seeds and the uncompressed CSV checksum are in results/manifest.json. Run commands with LF text files. For an individual main trajectory use the following from the study directory.
+For analyze.py use pandas and NumPy (tested with pandas 2.2.3 and NumPy 2.3.5 on Python 3.12.16). That interpreter can also run compare.py, figures.py (Matplotlib 3.10.8), cards_en.py and build.py (python-docx 1.2.0). The plotting and card scripts reproduce the figures and Table S1 from the archived results. The optional Word builder uses the template in the parent folder and a separately held manuscript source. Study identifiers, seeds and the uncompressed CSV checksum are in results/manifest.json. Run commands with LF text files. For an individual main trajectory use the following from the study directory.
 
 ```python
 from run import simulate
@@ -73,10 +75,9 @@ python -B trace_play.py
 python -B visual_analysis.py
 python -B figures.py
 python -B visual_supplement.py
-python -B build.py
 ```
 
-The last step builds Renovation_Game_IJSG_National.docx using the parent IJSGtemplate.docx. Figures are supplied as PNGs and PDFs. Print extracts are cached under print_assets. With Git history and Poppler installed, run `sh print_assets.sh` to re-extract the original German building board, scoring board and card from revision 22c02ca. The annotations in [Figure 1](figures/fig1.pdf) follow the gas-heated example with standard insulation. The A3 scoring sheet comes from website/assets/downloads/wertungsbogen-a3.pdf in the source manifest. Black dots are the printed starting positions. The numbered boxes identify the values read after the purchase. Run `python -B -c "from figures import first; first()"` from study_1 to regenerate just this figure. The script checks the score and budget against Table_S1.csv, board.json and the first round of heat/A in results/timing.csv. The overlay positions refer to this print layout.
+Figures are supplied as PNGs and PDFs. Print extracts are cached under print_assets. With Git history and Poppler installed, run `sh print_assets.sh` to re-extract the original German building board, scoring board and card from revision 22c02ca. The annotations in [Figure 1](figures/fig1.pdf) follow the gas-heated example with standard insulation. The A3 scoring sheet comes from website/assets/downloads/wertungsbogen-a3.pdf in the source manifest. Black dots are the printed starting positions. The numbered boxes identify the values read after the purchase. Run `python -B -c "from figures import first; first()"` from study_1 to regenerate just this figure. The script checks the score and budget against Table_S1.csv, board.json and the first round of heat/A in results/timing.csv. The overlay positions refer to this print layout.
 
 The following files are in visual_data. No extra starts enter the analysis.
 
@@ -108,7 +109,6 @@ python -c "from pathlib import Path as P; assert all((P('fresh_context')/n).read
 python -B context_v1/analyze.py
 python -B context_v1/exercise.py
 python -B figures.py
-python -B build.py
 ```
 
 | File in context_v1/results | Interpretation |
@@ -126,15 +126,13 @@ Figure 2B sums four rounds at fixed protection. For the heat pump it subtracts p
 
 From study_1, run the seven notebook cells in order. Change initial protection, insulation gain, pump efficiency, grid intensity or the benchmark to explore alternatives. The last cell rebuilds the published settings in memory. The notebook reads the saved results, checks the simulation input and output hashes and requires IPython, pandas, NumPy and Matplotlib. The simulator uses a separate process and does not change model 1.1.0 or any previous result. Before the grid extension the combined count was 536,000 starts across conditions, including 50,000 new policy starts on the same 10,000 cooperative deals. Do not count the constructed pairs or their sensitivity replays as additional sampled starts.
 
-For a fresh replay use a new directory. Use CPython 3.13.6 for simulate.py and the analysis environment above for the remaining commands. Run without optimisation. The check compares all nine files after gzip decompression. Running check.py alone verifies the archived contrasts. The final commands regenerate the supplement and current manuscript. Use LibreOffice for the PDF.
+For a fresh replay use a new directory. Use CPython 3.13.6 for simulate.py and the analysis environment above for the remaining commands. Run without optimisation. The check compares all nine files after gzip decompression. Running check.py alone verifies the archived contrasts. The final commands regenerate the figures and supplement.
 
 ```sh
 python -B heat_pump_v1/simulate.py fresh_heat
 python -B heat_pump_v1/analyze.py fresh_heat
 python -B heat_pump_v1/check.py fresh_heat
 python -B visual_supplement.py
-python -B build.py
-soffice --headless --convert-to pdf --outdir . Renovation_Game_IJSG_National.docx
 ```
 
 | File in heat_pump_v1/results | Interpretation |
@@ -148,7 +146,7 @@ soffice --headless --convert-to pdf --outdir . Renovation_Game_IJSG_National.doc
 
 ## Electricity system
 
-[Historical Notebook 09](https://github.com/simonschaluppe/KlimSta-Brettspiel/blob/0581664/publication/study_1/09_grid_sensitivity.ipynb) · [Design and source](grid_v1/design.md) · [Manifest](grid_v1/results/manifest.json) · [Previous Figure 8](Renovation_Game_IJSG_Grid.pdf#page=12) · [Optional sheet](grid_v1/Grid_Scenarios.pdf) · [Supplement S9](Renovation_Game_Supplement.pdf#page=9)
+[Historical Notebook 09](https://github.com/simonschaluppe/KlimSta-Brettspiel/blob/0581664/publication/study_1/09_grid_sensitivity.ipynb) · [Design and source](grid_v1/design.md) · [Manifest](grid_v1/results/manifest.json) · [Optional sheet](grid_v1/Grid_Scenarios.pdf) · [Supplement S9](Renovation_Game_Supplement.pdf#page=9)
 
 The previous notebook reads the archived data and supports user-defined intensities for the three restricted rules. These rules ignore emissions when choosing cards. The full-deck rules use the emissions tables in their rankings and require a new simulation if the path changes. Start from the repository root or study_1 with IPython, pandas, NumPy and Matplotlib. The simulation changes only a process-local copy of the grid lookup. Do not mix simulations of different versions in a running notebook kernel.
 
@@ -187,8 +185,6 @@ python -B grid_v2/print_tables.py
 python -B grid_v2/check_print.py
 python -B -c "from figures import electricity; electricity()"
 python -B visual_supplement.py
-python -B build.py
-soffice --headless --convert-to pdf --outdir . Renovation_Game_IJSG_National.docx
 ```
 
 | File in grid_v2/results | Unit and use |

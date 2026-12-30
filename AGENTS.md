@@ -11,7 +11,7 @@
 
 1. [November manual](print/261121-FHTW-Brettspiel-Anleitung.pdf) governs gameplay. Chapter 9 defines the modes. The cooperative game is primary. The website PDF, ZIP and print/Anleitung.pdf are older references.
 2. [Model 1.1.0](publication/klimsta_v1_1_0/README.md) documents the implemented assumptions, cards and score tables. [Pilot](publication/klimsta_v1_1_0/PILOT.md) is exploratory. Preserve this reproducible baseline. Put changed rules or strategies in a new version with independent results and manifest.
-3. [IJSG draft](publication/IJSG_draft.docx) is the manuscript starting point. Its numerical results describe earlier experiments. Keep the source and journal template intact when creating a revision. Update the publication index with the new active draft and its evidence.
+3. Keep unpublished manuscript sources and exports in the private working copy. Preserve the journal template. See [the publication index](publication/README.md) for the public study materials.
 4. Root scripts, model/, simulation/, Versionen/ and older notebooks support historical work. Their defaults differ from the current pilot. Do not mix their rows, seeds or scores into new experiments.
 
 ## Verify from the repository root

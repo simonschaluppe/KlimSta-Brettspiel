@@ -1,6 +1,6 @@
 # IJSG • The Renovation Game
 
-**Stand 30. Dezember 2026.** [Aktuelles Manuskript (PDF)](study_1/Renovation_Game_IJSG_National.pdf) · [Word](study_1/Renovation_Game_IJSG_National.docx) · [Textquelle](study_1/manuscript.md) · [Protokoll](study_1/protocol.md) · [Supplement und Reproduktion](study_1/README.md) · [Tabelle S1](study_1/Table_S1.csv) · [Hauptergebnisse](study_1/results/summary.csv) · [Gepaarte Vergleiche](study_1/results/paired.csv)
+**Stand 30. Dezember 2026.** Die Manuskriptentwürfe sind aus dem aktuellen Stand entfernt. [Protokoll](study_1/protocol.md) · [Supplement und Reproduktion](study_1/README.md) · [Tabelle S1](study_1/Table_S1.csv) · [Hauptergebnisse](study_1/results/summary.csv) · [Gepaarte Vergleiche](study_1/results/paired.csv)
 
 ## When should a player wait for insulation? · follow-up
 
@@ -24,7 +24,7 @@ Card pairs averages 148.87 points against 154.03 for Horizon. The 5.16-point sav
 
 [Abbildung 8](study_1/figures/fig8.pdf) · [Notebook 09](study_1/09_grid_sensitivity.ipynb) · [Supplement S1–S10](study_1/Renovation_Game_National_Supplement.pdf) · [Versuchsplan](study_1/grid_v2/design.md) · [Reproduktion](study_1/README.md#national-grids-and-targets) · [Spielziele](study_1/grid_v2/results/targets.csv) · [Alle Vergleiche](study_1/grid_v2/results/performance.csv)
 
-Das englische Manuskript *What Does The Renovation Game Reward? A Computational Playtest* bleibt bei 16 Seiten. Der zusätzliche deutsche Startwert von 373,68 g CO₂e/kWh liegt zwischen Österreich und Polen. Grundlage sind die mittleren Emissionen für Stromerzeugung und Nettoimporte von 2023 aus Tabelle 5 der EU-Kommission. Alle weiteren Runden sind angenommene Verläufe. Die Faktoren enthalten Vorketten, die direkten Heizfaktoren im Spiel haben eine andere Bilanzgrenze.
+Der zusätzliche deutsche Startwert von 373,68 g CO₂e/kWh liegt zwischen Österreich und Polen. Grundlage sind die mittleren Emissionen für Stromerzeugung und Nettoimporte von 2023 aus Tabelle 5 der EU-Kommission. Alle weiteren Runden sind angenommene Verläufe. Die Faktoren enthalten Vorketten, die direkten Heizfaktoren im Spiel haben eine andere Bilanzgrenze.
 
 Die neue Abbildung 8 zeigt für dieselbe dezentrale Luftwärmepumpe und die konventionelle Passivhaussanierung (+5) einen Wechsel bei Käufen in Runde 2 und 3. Bei schnellem Rückgang ab dem deutschen Startwert gewinnt die frühere Pumpe um 15 Punkte, bei langsamem die frühere Dämmung um 34. Das Ergebnis gilt für diese Karten. Über alle 85 bezahlbaren Paare liegt die Pumpe in 66 bzw. 48 Fällen vorne. Mit der einheitlichen Wärmebedarfsformel sind es 60 bzw. 38.
 
@@ -36,11 +36,10 @@ Die optionalen [A4-Streifen mit Anleitung](../print/Stromnetz/Stromnetz_A4.pdf) 
 
 ## Vorige Fassung · Stromnetz und Kaufreihenfolge
 
-[Vorige PDF](study_1/Renovation_Game_IJSG_Grid.pdf) · [Vorige Word-Datei](study_1/Renovation_Game_IJSG_Grid.docx)
 
 *What Does The Renovation Game Reward? A Computational Playtest* liegt zur Autorenprüfung vor. Die 16 Seiten verknüpfen die Literatur zu Lernzielen, automatisierten Spieltests und Lernerfolg mit drei konkreten Entscheidungen. Abbildung 6 erklärt die beabsichtigte Kostenfalle von grünem Gas. Tabelle 4 leitet aus den Tests mögliche Änderungen ab. Kartenhäufigkeiten, Spielmodi und Aufpreise stehen im [Supplement S1–S9](study_1/Renovation_Game_Supplement.pdf). Abbildung 1 enthält den kommentierten Wertungsbogen.
 
-[Früheres Notebook 09](https://github.com/simonschaluppe/KlimSta-Brettspiel/blob/0581664/publication/study_1/09_grid_sensitivity.ipynb) · [Frühere Abbildung 8](study_1/Renovation_Game_IJSG_Grid.pdf#page=12) · [A4-Beiblatt](study_1/grid_v1/Grid_Scenarios.pdf) · [Annahmen und Datenquelle](study_1/grid_v1/design.md) · [Vergleiche bei festen Karten](study_1/grid_v1/results/orders.csv) · [Alle Karten](study_1/grid_v1/results/full_summary.csv) · [Reproduktion](study_1/README.md#electricity-system)
+[Früheres Notebook 09](https://github.com/simonschaluppe/KlimSta-Brettspiel/blob/0581664/publication/study_1/09_grid_sensitivity.ipynb) · [A4-Beiblatt](study_1/grid_v1/Grid_Scenarios.pdf) · [Annahmen und Datenquelle](study_1/grid_v1/design.md) · [Vergleiche bei festen Karten](study_1/grid_v1/results/orders.csv) · [Alle Karten](study_1/grid_v1/results/full_summary.csv) · [Reproduktion](study_1/README.md#electricity-system)
 
 Die vier Strompfade kombinieren die EU-Werte für Österreich und Polen aus 2023 mit zwei angenommenen Abnahmen. Die Emissionspunkte ändern sich, der Strompreis bleibt gleich. Das gedruckte Spiel mit 100, 50, 30 und 15 g CO₂e/kWh bleibt als eigene Referenz erhalten. Die Werte für Folgeperioden sind Szenarien. Die Länderwerte enthalten auch Vorketten, die vereinfachten direkten Heizfaktoren haben eine andere Bilanzgrenze.
 
@@ -54,25 +53,23 @@ Der eigenständige Versuch grid_v1 ergänzt 80.000 Starts auf denselben 10.000 A
 
 ## Frühere Fassung · Wärmepumpe oder Dämmung zuerst?
 
-[Vorige PDF](study_1/Renovation_Game_IJSG_Heat_Pump.pdf) · [Vorige Word-Datei](study_1/Renovation_Game_IJSG_Heat_Pump.docx)
 
 [Abb. 1 mit Wertungsbogen](study_1/figures/fig1.pdf) zeigt den Gebäudeplan, die Standardsanierung und vier Ablesestellen auf dem Wertungsbogen. Das Beispiel mit Gasheizung ergibt in Runde eins 180 Punkte und fünf verbleibende Budgeteinheiten. Die gekürzten Erläuterungen in Abschnitt 2.1 und 2.2 halten den Umfang bei 18 Seiten. Die Regeln und Simulationen blieben unverändert.
 
-Der neue Druckauszug liegt in study_1/print_assets/scoring.png. Aus study_1 erzeugen `sh print_assets.sh` und `python -B -c "from figures import first; first()"` die Druckauszüge und Abbildung 1. Anschließend die [Manuskriptfassung erzeugen](study_1/README.md#heat-pump-timing). Die drei Druckauszüge ließen sich bytegleich reproduzieren. Modelltests, Pilot, Quellenabgleich und die Wärmepumpenprüfung bestanden. Alle umbrochenen Seiten wurden nach dem PDF-Export geprüft. Die noch offene Abbildungsfreigabe muss auch den Wertungsbogen einschließen.
+Der neue Druckauszug liegt in study_1/print_assets/scoring.png. Aus study_1 erzeugen `sh print_assets.sh` und `python -B -c "from figures import first; first()"` die Druckauszüge und Abbildung 1.  Die drei Druckauszüge ließen sich bytegleich reproduzieren. Modelltests, Pilot, Quellenabgleich und die Wärmepumpenprüfung bestanden. Alle umbrochenen Seiten wurden nach dem PDF-Export geprüft. Die noch offene Abbildungsfreigabe muss auch den Wertungsbogen einschließen.
 
-[Notebook 08](study_1/08_heat_pump_timing.ipynb) · [damalige Abb. 8](study_1/Renovation_Game_IJSG_Heat_Pump.pdf) · [Versuchsplan](study_1/heat_pump_v1/design.md) · [Kontrollierte Vergleiche](study_1/heat_pump_v1/results/order_summary.csv) · [Strategien](study_1/heat_pump_v1/results/summary.csv) · [Reproduktion](study_1/README.md#heat-pump-timing)
+[Notebook 08](study_1/08_heat_pump_timing.ipynb) · [Versuchsplan](study_1/heat_pump_v1/design.md) · [Kontrollierte Vergleiche](study_1/heat_pump_v1/results/order_summary.csv) · [Strategien](study_1/heat_pump_v1/results/summary.csv) · [Reproduktion](study_1/README.md#heat-pump-timing)
 
 Der neue Abschnitt 2.6 beschreibt den Versuch, Abschnitt 3.7 die Ergebnisse. Im Ausgangsgebäude erzielt der frühere Wärmepumpeneinbau in allen 85 beidseitig finanzierbaren Vergleichen 55–130 Punkte weniger, trotz höheren Strombezugs. Bei anfänglichem Wärmeschutz 4 und einer Dämmung um fünf Stufen kann sich die Reihenfolge umkehren. Die Abbildung zeigt, bei welcher Netzintensität beide Reihenfolgen gleichauf liegen. Die Frage zur Wärmepumpe in Tabelle 4 soll zeigen, ob die Spielenden diesen Zusammenhang erklären können.
 
 Der gesonderte Versuch heat_pump_v1 ergänzt 30.000 Spiele mit drei Kaufregeln sowie 20.000 Spiele mit hypothetischem Aufpreis vor Dämmung. Die 536.000 Starts insgesamt nutzen zum Teil dieselben Kartenstapel. Die zusätzlich konstruierten Reihenfolgen sind darin nicht enthalten. Die Preissensitivität ist keine Änderung des gedruckten Spiels. Der ursprüngliche Versuchsplan, die bisherigen Ergebnisse und die Modellversion 1.1.0 bleiben unverändert.
 
-Für die Übergabe aus study_1 die [Befehle zur Reproduktion](study_1/README.md#heat-pump-timing) verwenden. Die neue Fassung entsteht aus manuscript.md, build.py, figures.py und den Ergebnissen in heat_pump_v1/results. Offene Punkte bleiben die fachliche Bewertung von Vorlauftemperatur, Dimensionierung und Kosten sowie die Frage, wie Spielende die Reihenfolge begründen. Veröffentlichungsfragen bleiben zurückgestellt.
+Für die Übergabe aus study_1 die [Befehle zur Reproduktion](study_1/README.md#heat-pump-timing) verwenden. Der DOCX-Export erfordert zusätzlich die lokale Manuskriptquelle. Offene Punkte bleiben die fachliche Bewertung von Vorlauftemperatur, Dimensionierung und Kosten sowie die Frage, wie Spielende die Reihenfolge begründen. Veröffentlichungsfragen bleiben zurückgestellt.
 
 **Prüfung.** Alle 17 Modelltests, der Pilotlauf mit 3.700 Spielen und der Quellenvergleich bestanden. Eine saubere Kopie der vorgemerkten Dateien reproduzierte alle neun Ergebnisdateien des neuen Versuchs nach Dekompression bytegleich, ebenso die PNG-Datei von Abbildung 8. Alle sieben Codezellen des Notebooks liefen in IPython. Für die direkte Ansicht sind die Tabellen und Grafiken eingebettet. Alle 18 Seiten der neuen Fassung wurden nach dem PDF-Export visuell geprüft.
 
 ## Frühere Fassung · Lernziele und Kontextvergleich
 
-[Vorige PDF](study_1/Renovation_Game_IJSG_Context.pdf) · [Vorige Word-Datei](study_1/Renovation_Game_IJSG_Context.docx)
 
 [Abb. 2](study_1/figures/fig2.pdf) · [Abb. 7](study_1/figures/fig7.pdf) · [Kontext-Notebook](study_1/07_context_sensitivity.ipynb) · [Versuchsplan](study_1/context_v1/design.md) · [Ergebnisse](study_1/context_v1/results/summary.csv) · [Aufgaben und Lösungsschlüssel](study_1/context_v1/Renovation_Game_Player_Exercise.pdf)
 
@@ -84,9 +81,8 @@ Aus study_1 die [Reproduktionsschritte](study_1/README.md#context-experiment) ve
 
 ## Grafische Überarbeitung · vorige Fassung
 
-[Vorige PDF](study_1/Renovation_Game_IJSG_Visual.pdf) · [Vorige Word-Datei](study_1/Renovation_Game_IJSG_Visual.docx)
 
-[Redaktionelle Prüfung](study_1/review.md) · [Analyse-Notebook](study_1/06_visual_analysis.ipynb) · [Zusatzabbildungen S1–S6](study_1/Renovation_Game_Visual_Supplement.pdf) · [Vorige Fassung](study_1/Renovation_Game_IJSG.docx)
+[Redaktionelle Prüfung](study_1/review.md) · [Analyse-Notebook](study_1/06_visual_analysis.ipynb) · [Zusatzabbildungen S1–S6](study_1/Renovation_Game_Visual_Supplement.pdf)
 
 Sechs Abbildungen im Artikel verbinden Spielmaterial, physikalische Grenzen, Reihenfolge, Punktestreuung, Zahlungsfähigkeit und Kartenwahl. Das Supplement zeigt zusätzlich alle 56 Karten und die Abhängigkeit der Rangfolge vom Grenzwert. Dafür wurden die 60.000 kooperativen Hauptspiele mit unveränderten Entscheidungen erneut protokolliert. Die nachträgliche Auswertung verwendet keine historischen Notebook-Ergebnisse. Vor der Weitergabe insbesondere die Abbildungsrechte für Plan und Karte in Abb. 1 klären.
 
@@ -107,7 +103,7 @@ Sechs Abbildungen im Artikel verbinden Spielmaterial, physikalische Grenzen, Rei
 
 Der vollständige Pilotabgleich mit CPython 3.13.6 und den Abhängigkeiten aus requirements-audit.txt lief erfolgreich. 17 Tests, 3.700 reproduzierte Pilotspiele und der Quellenvergleich mit acht historischen Hashes und November-Anleitung bestanden. Ein sauberer Checkout reproduzierte die 246.000 Hauptspiele und alle zugehörigen Tabellen bytegleich. Die nachträglichen Einzelprotokolle wurden separat erneut erzeugt und mit compare.py geprüft. Alle 14 Manuskriptseiten und sechs Seiten der Zusatzabbildungen wurden visuell geprüft. Die acht Dateien in visual_data ließen sich bytegleich reproduzieren. Alle sieben Codezellen des Notebooks wurden der Reihe nach in IPython ausgeführt. Der lokale Jupyter-Kernel konnte hier keine Socket-Verbindung herstellen.
 
-Im Repo-Stamm zuerst `python publication/verify.py --replay --audit` ausführen. Für Hauptlauf, Diagnosen, Auswertung und Dateivergleich die [Befehle im Supplement](study_1/README.md) verwenden. In study_1 erzeugen `python -B trace_play.py` und `python -B visual_analysis.py` die zusätzlichen Tabellen. Anschließend erzeugen `python figures.py`, `python visual_supplement.py` und `python build.py` die Abbildungen, das Supplement und die DOCX. Die Zwischenausgaben von LibreOffice und erneute Laufverzeichnisse gehören nicht in Git.
+Im Repo-Stamm zuerst `python publication/verify.py --replay --audit` ausführen. Für Hauptlauf, Diagnosen, Auswertung und Dateivergleich die [Befehle im Supplement](study_1/README.md) verwenden. In study_1 erzeugen `python -B trace_play.py` und `python -B visual_analysis.py` die zusätzlichen Tabellen. Anschließend erzeugen `python figures.py` und `python visual_supplement.py` die Abbildungen und das Supplement. Die Zwischenausgaben von LibreOffice und erneute Laufverzeichnisse gehören nicht in Git.
 
 ---
 
@@ -122,7 +118,7 @@ Die folgende Checkliste dokumentiert den damaligen Stand. Für die aktuelle Fass
 
 ## In fünf Minuten starten
 
-1. [Agentenhinweise](../AGENTS.md) und [IJSG-Entwurf](IJSG_draft.docx) lesen. Arbeitstitel *From Building-Energy Models to Game Mechanics: The Renovation Game*. [Journalvorlage](IJSGtemplate.docx) als Ausgangspunkt verwenden und die aktuellen Vorgaben vor Abgabe prüfen.
+1. [Agentenhinweise](../AGENTS.md) lesen. Arbeitstitel *From Building-Energy Models to Game Mechanics: The Renovation Game*. [Journalvorlage](IJSGtemplate.docx) als Ausgangspunkt verwenden und die aktuellen Vorgaben vor Abgabe prüfen.
 2. [November-Anleitung](../print/261121-FHTW-Brettspiel-Anleitung.pdf) und [Modellannahmen](klimsta_v1_1_0/README.md) abgleichen. Für das Spiel gelten die gedruckten Seiten 6–21, für die Modi Kapitel 9 auf Seite 20. Die Website enthält eine andere Anleitung.
 3. [Pilotbericht](klimsta_v1_1_0/PILOT.md), [Kennzahlen](klimsta_v1_1_0/results/summary.csv) und [Einzelspiele](klimsta_v1_1_0/results/games.csv) lesen. Mit Python 3.13.6 im Repo-Stamm prüfen.
 

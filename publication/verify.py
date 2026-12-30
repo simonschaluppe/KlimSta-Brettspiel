@@ -21,9 +21,9 @@ def require(condition, message):
 
 
 def check_files():
-    for name in ("IJSG_draft.docx", "IJSGtemplate.docx"):
-        with zipfile.ZipFile(HERE / name) as doc:
-            require("word/document.xml" in doc.namelist() and doc.testzip() is None, name)
+    template = HERE / "IJSGtemplate.docx"
+    with zipfile.ZipFile(template) as doc:
+        require("word/document.xml" in doc.namelist() and doc.testzip() is None, template.name)
     sources = json.loads((MODEL / "sources.json").read_text(encoding="utf-8"))
     book = sources["rulebook"]
     digest = hashlib.sha256((HERE.parent / book["path"]).read_bytes()).hexdigest()
