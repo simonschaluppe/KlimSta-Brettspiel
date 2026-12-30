@@ -1,8 +1,8 @@
 # IJSG • The Renovation Game
 
-**Stand 30. Dezember 2026.** [Aktuelles Manuskript](study_1/Renovation_Game_IJSG_Visual.docx) · [Textquelle](study_1/manuscript.md) · [Protokoll](study_1/protocol.md) · [Supplement und Reproduktion](study_1/README.md) · [Tabelle S1](study_1/Table_S1.csv) · [Hauptergebnisse](study_1/results/summary.csv) · [Gepaarte Vergleiche](study_1/results/paired.csv)
+**Stand 30. Dezember 2026.** [Aktuelles Manuskript (PDF)](study_1/Renovation_Game_IJSG_Visual.pdf) · [Word](study_1/Renovation_Game_IJSG_Visual.docx) · [Textquelle](study_1/manuscript.md) · [Protokoll](study_1/protocol.md) · [Supplement und Reproduktion](study_1/README.md) · [Tabelle S1](study_1/Table_S1.csv) · [Hauptergebnisse](study_1/results/summary.csv) · [Gepaarte Vergleiche](study_1/results/paired.csv)
 
-Die englische Fassung *From Building-Energy Models to Game Mechanics: The Renovation Game* ist zur Autorenprüfung fertig. Keine Einreichung und keine Veröffentlichung. Die ältere DOCX, die Journalvorlage, Modell 1.1.0, Pilot und Website bleiben unverändert. Geändert wurden dieser Index und die neuen Dateien unter study_1/. Das Protokoll wurde nach dem Pilot und vor den Hauptläufen lokal festgehalten. Der Vergleich mit angepassten Stromwerten bei festgehaltenen Aktionen sowie die zwei Gegenbeispiele sind nachträgliche Analysen.
+Die englische Fassung *From Building-Energy Models to Game Mechanics: The Renovation Game* ist zur Autorenprüfung fertig. Noch nicht bei der Zeitschrift eingereicht. Die ältere DOCX, die Journalvorlage, Modell 1.1.0, Pilot und Website bleiben unverändert. Geändert wurden dieser Index und die neuen Dateien unter study_1/. Das Protokoll wurde nach dem Pilot und vor den Hauptläufen lokal festgehalten. Der Vergleich mit angepassten Stromwerten bei festgehaltenen Aktionen sowie die zwei Gegenbeispiele sind nachträgliche Analysen.
 
 ## Grafische Überarbeitung
 
