@@ -1,0 +1,11 @@
+{
+  "model": "1.1.0",
+  "status": "exploratory",
+  "decoded_sha256": {
+    "replay.py": "eb913a5f84bdf733d87283cea01113e98d6a8828360dc56c42e54fa1a92c2196",
+    "results/deal_2100724.csv": "d7170b8b2a5db8e78bf50829f495d85894744edd8ef11e354e1450423d50888a",
+    "results/decisions.csv.gz": "b92315fec3d980623d65501e2cab495d304f682957da96f8adb2c679ef29f455",
+    "results/offers_fresh.csv.gz": "e2a876b5461df95872f8eddf0003bb661b65e8e71378b69d6f5af4d1bde96279",
+    "results/offers_original.csv.gz": "1b7abe96235f5d6564c3018911e6719a41456cddb6efac9c14c4f9b7a70e4caa"
+  }
+}

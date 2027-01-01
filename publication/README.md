@@ -1,6 +1,12 @@
 # IJSG • The Renovation Game
 
-**Stand 30. Dezember 2026.** Die Manuskriptentwürfe sind aus dem aktuellen Stand entfernt. [Protokoll](study_1/protocol.md) · [Supplement und Reproduktion](study_1/README.md) · [Tabelle S1](study_1/Table_S1.csv) · [Hauptergebnisse](study_1/results/summary.csv) · [Gepaarte Vergleiche](study_1/results/paired.csv)
+**1 January 2027 · WP9 working manuscript for author review**
+
+[Manuscript PDF](study_1/wp9/review/IJSG_WP9_Manuscript.pdf) · [Supplement PDF](study_1/wp9/review/IJSG_WP9_Supplement.pdf) · [Notebook 12](study_1/12_diagnostic_decisions.ipynb) · [Data and replay](study_1/decision_checks/README.md)
+
+Which decisions distinguish a team checking the next bill from one remembering a costly card? The revised computational playtest identifies opening hands where the two rules diverge and tests how later offers change the cost of waiting for insulation. All results concern simulations.
+
+**Earlier studies** · [Protocol](study_1/protocol.md) · [Reproduction](study_1/README.md) · [Table S1](study_1/Table_S1.csv) · [Primary results](study_1/results/summary.csv) · [Paired comparisons](study_1/results/paired.csv)
 
 ## When should a player wait for insulation? · follow-up
 
@@ -20,7 +26,7 @@ Card pairs averages 148.87 points against 154.03 for Horizon. The 5.16-point sav
 
 **Verification.** From `publication/study_1`, run `python -B europe_v2/simulate.py`, `python -B europe_v2/check.py` and `python -B europe_v2/figures.py`. The two simulations reproduced all six aggregate tables byte for byte. The replay matched 1,800 earlier result digests. The notebook, eight figures and the 17 baseline tests were checked.
 
-## Aktuelle Fassung · Deutschland und die Spielziele
+## Frühere Analyse · Deutschland und die Spielziele
 
 [Abbildung 8](study_1/figures/fig8.pdf) · [Notebook 09](study_1/09_grid_sensitivity.ipynb) · [Supplement S1–S10](study_1/Renovation_Game_National_Supplement.pdf) · [Versuchsplan](study_1/grid_v2/design.md) · [Reproduktion](study_1/README.md#national-grids-and-targets) · [Spielziele](study_1/grid_v2/results/targets.csv) · [Alle Vergleiche](study_1/grid_v2/results/performance.csv)
 

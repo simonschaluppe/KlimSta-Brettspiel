@@ -1,12 +1,20 @@
 # The Renovation Game • Supplement to the computational study
 
+## WP9 · What Does The Renovation Game Reward?
+
+[Manuscript](wp9/review/IJSG_WP9_Manuscript.pdf) · [Supplement](wp9/review/IJSG_WP9_Supplement.pdf) · [Notebook 12](12_diagnostic_decisions.ipynb) · [Data and replay](decision_checks/README.md)
+
+Working version for author review, 1 January 2027. Supplement pages S20–S21 document opening-hand selection, a worked decision, random-choice controls and matched offers under two insulation rules. The analyses are exploratory. Human validation remains open.
+
+## Earlier studies
+
 National electricity scenarios for release 1, 30 December 2026. [Notebook 09](09_grid_sensitivity.ipynb) · [Supplement S1–S10](Renovation_Game_National_Supplement.pdf) · [A4 kit](../../print/Stromnetz/Stromnetz_A4.pdf) · [A3 overlays](../../print/Stromnetz/Stromnetz_A3.pdf) · [Figure 8](figures/fig8.pdf)
 
 All outcomes are simulations. The primary condition is cooperative play at p = 0.05, with twelve fresh cards per round. The original study uses the unmodified KlimSta 1.1.0 game. Separate exploratory extensions examine four contexts in context_v1, heat-pump timing in heat_pump_v1 and electricity scenarios in [grid_v1](#electricity-system) and [grid_v2](#national-grids-and-targets). The archived source revision is [e4aece7](https://github.com/simonschaluppe/KlimSta-Brettspiel/tree/e4aece7ea2dd3221d57c9b1fed2a9cb90e23b991). The release contains the model inputs needed to execute the study. The linked repository also contains the manual, historical sources, pilot and template. Use the November print file for gameplay.
 
 ## Reproduction
 
-The public study contains the model, simulation sources, results and supplementary analyses. Manuscript drafts and exports are kept separately. The optional Word builder requires a local manuscript.md.
+The public study contains the model, simulation sources, results and supplementary analyses. The optional legacy Word builder requires a local manuscript.md.
 
 From the extracted archive, work in study_1 with its sibling directory klimsta_v1_1_0 intact. In the repository both are under publication. CPython 3.13.6 is required for the frozen run. Replaying a game, running the main simulation, tracing exceptions and making technical checks require only the standard library. Run without Python optimisation so assertions remain enabled. The fresh output directory must not already exist.
 
